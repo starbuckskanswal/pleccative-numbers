@@ -1,7 +1,6 @@
 # Positive, Negative... Pleccative????
 
-**Sarthak Kanswal**  
-St. Stephen’s College, University of Delhi  
+**Sarthak **  
 30 December 2026
 
 [Read the paper (PDF, 119 pages)](Positive_Negative_Pleccative_Checked.pdf) · [LaTeX source](Positive_Negative_Pleccative_Checked.tex) · [Browse the project](Pleccative_Research/) · [Verification report](Pleccative_119_Page_Audit.pdf)
