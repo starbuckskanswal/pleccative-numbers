@@ -1,0 +1,41 @@
+n=2 trees=6 max_forms=1 bound=1 refined=0
+n=3 trees=18 max_forms=2 bound=4 refined=0
+n=4 trees=75 max_forms=3 bound=9 refined=0
+n=5 trees=333 max_forms=5 bound=20 refined=0
+n=6 trees=1620 max_forms=8 bound=40 refined=0
+n=7 trees=8208 max_forms=13 bound=78 refined=0
+n=8 trees=43188 max_forms=21 bound=147 refined=0
+n=9 trees=232947 max_forms=34 bound=201 refined=174
+0 138
+1 25554
+2 27372
+3 43494
+4 30180
+5 29538
+6 16491
+7 17838
+8 9690
+9 8694
+10 6348
+11 4920
+12 3159
+13 2421
+14 1554
+15 1548
+16 1101
+17 816
+18 639
+19 417
+20 96
+21 306
+22 150
+23 123
+24 114
+25 72
+26 72
+27 36
+28 18
+29 24
+30 6
+31 12
+34 6

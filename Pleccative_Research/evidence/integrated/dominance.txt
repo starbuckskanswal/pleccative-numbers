@@ -1,0 +1,24 @@
+2 leaves, tree count 1 largest score 1 attaining trees 1
+3 leaves, tree count 3 largest score 3 attaining trees 2
+4 leaves, tree count 15 largest score 6 attaining trees 4
+5 leaves, tree count 105 largest score 11 attaining trees 8
+6 leaves, tree count 945 largest score 19 attaining trees 16
+7 leaves, tree count 10395 largest score 32 attaining trees 32
+8 leaves, tree count 135135 largest score 53 attaining trees 64
+9 leaves, tree count 2027025 largest score 87 attaining trees 128
+Normalized assignments checked 279936 maximizers 16 including six ray permutations 96
+Direct endpoint verification: 16 folds, 87 disjoint brackets in each, 1392 roots certified.
+symmetric 5 46 81 80 23 [16, 11, 19]
+symmetric 6 94 209 208 39 [32, 27, 19]
+symmetric 7 190 513 512 65 [32, 53, 45]
+symmetric 8 382 1217 1216 107 [74, 53, 87]
+sparse_scale 5 46 75 75 23 [16, 11, 19]
+sparse_scale 6 94 187 187 39 [32, 27, 19]
+sparse_scale 7 190 467 467 65 [32, 53, 45]
+sparse_scale 8 382 1123 1123 107 [74, 53, 87]
+quartic 5 46 79 79 23 [16, 11, 19]
+quartic 6 94 199 199 39 [32, 27, 19]
+quartic 7 190 491 491 65 [32, 53, 45]
+quartic 8 382 1171 1171 107 [74, 53, 87]
+Verified the displayed equality table, all 36 families, peak counts and boundary tests.
+All commands passed.

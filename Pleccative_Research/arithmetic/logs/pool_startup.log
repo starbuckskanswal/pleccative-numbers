@@ -1,0 +1,7 @@
+         n  start method   transfer  start-up ms (median of 3)
+ 1,000,000          fork  inherited                       78.0
+ 1,000,000         spawn    pickled                      348.3
+ 1,000,000         spawn     shared                      336.6
+ 4,000,000          fork  inherited                      156.8
+ 4,000,000         spawn    pickled                      519.8
+ 4,000,000         spawn     shared                      375.7

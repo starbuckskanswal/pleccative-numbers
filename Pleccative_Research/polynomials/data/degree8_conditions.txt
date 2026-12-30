@@ -1,0 +1,36 @@
+Find positive weights w0,...,w8 and radii as follows.
+0 < r1 < r2 < r3 < r4 < r5 < r6 < r7 < r8 < r9 < r10 < r11 < r12 < r13 < r14
+A(t) = w0 + w3 t^3 + w6 t^6
+B(t) = w1 t + w4 t^4 + w7 t^7
+C(t) = w2 t^2 + w5 t^5 + w8 t^8
+A(r1) > B(r1)
+A(r1) > C(r1)
+B(r2) > A(r2)
+B(r2) > C(r2)
+A(r3) > B(r3)
+A(r3) > C(r3)
+B(r4) > A(r4)
+B(r4) > C(r4)
+A(r5) > B(r5)
+A(r5) > C(r5)
+C(r6) > A(r6)
+C(r6) > B(r6)
+A(r7) > B(r7)
+A(r7) > C(r7)
+C(r8) > A(r8)
+C(r8) > B(r8)
+A(r9) > B(r9)
+A(r9) > C(r9)
+C(r10) > A(r10)
+C(r10) > B(r10)
+B(r11) > A(r11)
+B(r11) > C(r11)
+C(r12) > A(r12)
+C(r12) > B(r12)
+B(r13) > A(r13)
+B(r13) > C(r13)
+C(r14) > A(r14)
+C(r14) > B(r14)
+For real feasibility one may fix w0 = w8 = 1 by scaling.
+Divide all weights by w0 and substitute t = (w0/w8)^(1/8) u.
+The check accepts unscaled rational solutions as well.

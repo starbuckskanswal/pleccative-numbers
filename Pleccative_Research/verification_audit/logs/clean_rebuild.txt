@@ -1,0 +1,28 @@
+Wed Dec 30 05:07:54 UTC 2026
+share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/symbols/msbm10.pfb>
+Output written on Positive_Negative_Pleccative_Integrated.pdf (119 pages, 12337
+85 bytes).
+Transcript written on Positive_Negative_Pleccative_Integrated.log.
+Source 6f52fa97ece17f4a9c20a8af028c38a46401885a1a3b2f33b6394499da38c9ee
+Labels and reference calls 245 427
+Bibliography entries 27 calls including group members 59 unused set()
+Literal paths 19 unresolved []
+PDF 9d8bf3a3aa47c924fecef1559d3e29666d35ead35b5139e339ff420161ab6ad2
+Title Positive, Negative... Pleccative???? by Sarthak Kanswal
+Pages 119 bookmarks 155
+Text margins in points, including running heads/feet [74.42, 32.41, 74.3, 41.43]
+Internal links 517 web annotations 30 distinct URLs 29
+Addresses only in the source set() only in PDF set()
+Numbered tables 65 figures 17
+Labels for named statements Counter({'proof': 84, 'theorem': 26, 'lemma': 26, 'proposition': 20, 'corollary': 9, 'example': 9, 'definition': 2, 'conjecture': 1})
+Rebuilt PDF c8cc129dcdbf712e7f6b1efd115e2560b3d9b58e8375d03e951ed437899d96d6
+Text differences by page [] pixel differences at 72 dpi []
+Structural checks complete.
+Wed Dec 30 05:08:15 UTC 2026
+COMPLETE clean_rebuild

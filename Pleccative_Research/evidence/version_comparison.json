@@ -1,0 +1,25 @@
+{
+  "matched": {
+    "arithmetic_pairs": 8836,
+    "policy_inputs": 4368,
+    "strict_rejections": 1080,
+    "table_configurations": 16,
+    "operations_per_configuration": 239
+  },
+  "earlier": {
+    "zero": "False",
+    "fraction": "0",
+    "tag": "3",
+    "suffix": "+1",
+    "unknown": "+1",
+    "full": "1"
+  },
+  "revised": {
+    "zero": "True",
+    "fraction": "ValueError",
+    "tag": "ValueError",
+    "suffix": "PlecError",
+    "unknown": "PlecError",
+    "full": "ValueError"
+  }
+}

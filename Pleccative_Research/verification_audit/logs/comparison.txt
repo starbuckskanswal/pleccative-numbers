@@ -1,0 +1,8 @@
+Wed Dec 30 05:08:45 UTC 2026
+Original cfaa65a47c729b8ab3c2febb7022b0fb05e1af495d8a3343d4e58e6cf86b980c
+Checked 9d8bf3a3aa47c924fecef1559d3e29666d35ead35b5139e339ff420161ab6ad2
+Pages with text changes [96, 98, 119] and with rendered changes at 144 dpi [96, 98, 119]
+All bookmarks match and all 547 link targets have the same destination page or URL.
+All changed text accounted for on the three pages.
+Wed Dec 30 05:08:47 UTC 2026
+COMPLETE comparison

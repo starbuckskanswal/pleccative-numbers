@@ -1,0 +1,21 @@
+test_algebra (test_lab.GridTest.test_algebra) ... ok
+test_mobius (test_lab.GridTest.test_mobius) ... ok
+test_mobius_symbolic (test_lab.GridTest.test_mobius_symbolic) ... ok
+test_nonic_lower (test_lab.GridTest.test_nonic_lower) ... ok
+test_small_grid (test_lab.GridTest.test_small_grid) ... ok
+test_contact_and_triple (test_lab.OcticTest.test_contact_and_triple) ... ok
+test_exact_tie (test_lab.OcticTest.test_exact_tie) ... ok
+test_filter_lower_ties (test_lab.OcticTest.test_filter_lower_ties) ... ok
+test_reconstruct (test_lab.OcticTest.test_reconstruct) ... ok
+test_reject_mutations (test_lab.OcticTest.test_reject_mutations) ... ok
+test_signed_matrix (test_lab.OcticTest.test_signed_matrix) ... ok
+test_chain (test_lab.OrdersTest.test_chain) ... ok
+test_incomplete_coverage (test_lab.OrdersTest.test_incomplete_coverage) ... ok
+test_independent_enumerator (test_lab.OrdersTest.test_independent_enumerator) ... ok
+test_reversal_symmetry (test_lab.OrdersTest.test_reversal_symmetry) ... ok
+test_tampered_successor (test_lab.OrdersTest.test_tampered_successor) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.626s
+
+OK

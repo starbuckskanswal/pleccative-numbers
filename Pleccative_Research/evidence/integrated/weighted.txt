@@ -1,0 +1,37 @@
+All intervals and states on the normalized small corpus {'query': 354070, 'run': 12341, 'words': 2461, 'departure': 9534}
+Seeded rational corpus {'query': 43568, 'words': 240, 'run': 316}
+Decreasing cyclic lengths {'words': 2366, 'maximizers': 270} and two sharp families through n=20
+Partial runs {'query': 117772, 'run': 29443, 'words': 130}
+Cell budget, replay, and 8192 consecutive 901-bit magnitudes passed.
+All 32896 nonempty zero-start intervals on the 256-step sharp word passed.
+Turn criterion versus direct intervals and optimal partitions {'words': 18663, 'valid': 11983, 'valid_with_drop': 8730}
+Checking frequency.csv
+Checking counts.csv
+Block density bounds, displayed approximately 0.15087752442622374 0.150877853296597
+Exact rational comparison of both density bounds passed.
+Native replay checks passed: 1878213
+Run scan checks passed: 441747; decreasing totals rejected.
+Checked prefix decisions and output vectors: 56707
+All requested checks passed. Medians below use the archived measurements.
+Times in milliseconds; all ratios compare the same number of query workers.
+bounded  random n=32768, Q=16384, workers=4, reps=8, cells=279371, payload=23.70 MiB
+  build 17.7594 | single replay 265.9031, index 11.7883, incl. build 32.3715 | parallel replay 82.1023, index 2.1807, incl. build 21.7879
+  replay / (build + index): single 8.214, parallel 3.768 | parallel replay / parallel lookup only 37.649 | single index / parallel index 5.406
+bounded  short  n=32768, Q=16384, workers=4, reps=8, cells=279371, payload=23.70 MiB
+  build 15.5775 | single replay 1.3907, index 4.5768, incl. build 20.4362 | parallel replay 0.4299, index 1.2136, incl. build 16.7595
+  replay / (build + index): single 0.068, parallel 0.026 | parallel replay / parallel lookup only 0.354 | single index / parallel index 3.771
+mixed    random n=1536, Q=16384, workers=4, reps=8, cells=297639, payload=19.57 MiB
+  build 13.0480 | single replay 11.8806, index 4.9029, incl. build 17.6846 | parallel replay 3.8420, index 1.4036, incl. build 14.3905
+  replay / (build + index): single 0.672, parallel 0.267 | parallel replay / parallel lookup only 2.737 | single index / parallel index 3.493
+rising   random n=32768, Q=16384, workers=4, reps=8, cells=32768, payload=6.88 MiB
+  build 2.0142 | single replay 196.6614, index 6.3660, incl. build 8.4362 | parallel replay 84.3704, index 1.4070, incl. build 3.5913
+  replay / (build + index): single 23.312, parallel 23.493 | parallel replay / parallel lookup only 59.964 | single index / parallel index 4.524
+sharp    random n=24, Q=16384, workers=4, reps=8, cells=317784, payload=19.64 MiB
+  build 12.4617 | single replay 0.3318, index 0.4168, incl. build 12.8986 | parallel replay 0.1352, index 0.2199, incl. build 12.7340
+  replay / (build + index): single 0.026, parallel 0.011 | parallel replay / parallel lookup only 0.615 | single index / parallel index 1.895
+prefixes: n=24576, workers=4, reps=10
+  serial_ms 0.050251 | scan1_ms 0.659989 | scan_p_ms 0.278525 | turn1_ms 0.119355 | turn_p_ms 0.039895
+  serial / checked parallel 1.260
+prefixes: n=393216, workers=4, reps=10
+  serial_ms 0.826199 | scan1_ms 10.426290 | scan_p_ms 5.484882 | turn1_ms 1.640872 | turn_p_ms 0.663660
+  serial / checked parallel 1.245

@@ -1,0 +1,1 @@
+words=88573 intervals=5380840 both indices match replay

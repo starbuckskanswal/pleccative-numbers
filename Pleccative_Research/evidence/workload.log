@@ -1,0 +1,5 @@
+Ray indices 0,1,2 stand for +, bar, minus.
+Totals [42710638, 42760478, 42528213] Left (0, 459) Tree (1, 43403) Balance (1, 49840)
+Independent output comparison passed, batch 1
+Independent output comparison passed, batch 2
+Independent output comparison passed, batch 3

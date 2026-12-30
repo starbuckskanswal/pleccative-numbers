@@ -1,0 +1,585 @@
+
+Checking . independent.py
+42 binary entries agree with archived transcription. Triples: [['+10 −1 |1', '+9', '+8', '+10'], ['+10 −2 |5', '+5', '+3', '+7'], ['+4 −7 |9', '|2', '|6', '+2'], ['+5 −5 |5', '0', '|5', '+5'], ['+10 −2 +3', '+11', '+11', '+11'], ['|4 |6 −3', '|7', '|7', '|7'], ['+9 −16 |16', '0', '|9', '+9']]
+All nonempty unit multisets through mass 14: 679
+Extrema on all multisets of 1 to 6 terms with radii in {1,2,3}: 5004
+Ordered n= 0: 1 of 1 attain zero
+Ordered n= 1: 0 of 3 attain zero
+Ordered n= 2: 6 of 9 attain zero
+Ordered n= 3: 0 of 27 attain zero
+Ordered n= 4: 54 of 81 attain zero
+Ordered n= 5: 0 of 243 attain zero
+Ordered n= 6: 510 of 729 attain zero
+Ordered n= 7: 0 of 2187 attain zero
+Ordered n= 8: 4830 of 6561 attain zero
+Ordered n= 9: 0 of 19683 attain zero
+Ordered n=10: 45486 of 59049 attain zero
+Ordered totals including empty word: 88573 50887
+
+Checking folds intervals.py
+words=1093 seed_interval_pairs=433024 suffixes=7108
+weighted_words=512 weighted_seed_interval_pairs=16384 all matched
+
+Checking folds results.py
+family,length,threads,method,bytes,build_ms,batch_ms,min_ms,max_ms,build_plus_batch_ms,checksum
+uniform,16,1,replay,0,0.0,0.341952,0.318046,0.344684,0.341952,35048
+uniform,16,1,paths,1900588,1.075815,0.458642,0.419525,0.487375,1.534457,35048
+uniform,16,1,doubling,5308564,0.930536,1.111891,1.108644,1.183777,2.112004,35048
+uniform,16,4,replay,0,0.0,0.092986,0.090843,0.099877,0.092986,35048
+uniform,16,4,paths,1900588,1.075815,0.135108,0.127878,0.148638,1.210923,35048
+uniform,16,4,doubling,5308564,0.930536,0.370553,0.351265,0.410873,1.302201,35048
+uniform,256,1,replay,0,0.0,4.100786,3.830379,4.215985,4.100786,40279
+uniform,256,1,paths,1900588,1.075815,0.676753,0.643974,1.057108,1.769476,40279
+uniform,256,1,doubling,5308564,0.930536,1.470977,1.22672,2.836545,2.401513,40279
+uniform,256,4,replay,0,0.0,1.268731,1.08389,1.2767,1.268731,40279
+uniform,256,4,paths,1900588,1.075815,0.179594,0.176088,0.195266,1.271081,40279
+uniform,256,4,doubling,5308564,0.930536,0.392456,0.319999,0.406375,1.322992,40279
+uniform,4096,1,replay,0,0.0,46.486375,46.153957,49.161839,46.486375,39017
+uniform,4096,1,paths,1900588,1.075815,1.333092,1.21999,1.511778,2.408907,39017
+uniform,4096,1,doubling,5308564,0.930536,3.047473,2.306113,3.651166,4.050833,39017
+uniform,4096,4,replay,0,0.0,15.711249,13.249796,15.958662,15.711249,39017
+uniform,4096,4,paths,1900588,1.075815,0.290006,0.283976,0.390462,1.382729,39017
+uniform,4096,4,doubling,5308564,0.930536,0.583364,0.557718,0.596735,1.488254,39017
+uniform,16384,1,replay,0,0.0,162.458456,160.957137,189.959839,162.458456,37274
+uniform,16384,1,paths,1900588,1.075815,1.413593,1.395594,1.436267,2.471409,37274
+uniform,16384,1,doubling,5308564,0.930536,3.08788,3.07244,3.724642,4.0758,37274
+uniform,16384,4,replay,0,0.0,53.88424,41.954765,55.73667,53.88424,37274
+uniform,16384,4,paths,1900588,1.075815,0.397282,0.350935,0.416822,1.443658,37274
+uniform,16384,4,doubling,5308564,0.930536,0.694447,0.557427,1.320487,1.697807,37274
+cyclic,16,1,replay,0,0.0,0.064374,0.064004,0.066598,0.064374,0
+cyclic,16,1,paths,1900588,0.592209,0.288624,0.283455,0.305348,0.891077,0
+cyclic,16,1,doubling,5308564,0.820503,0.980356,0.972126,1.057341,1.869923,0
+cyclic,16,4,replay,0,0.0,0.017796,0.017525,0.033689,0.017796,0
+cyclic,16,4,paths,1900588,0.592209,0.078535,0.069953,0.098324,0.664264,0
+cyclic,16,4,doubling,5308564,0.820503,0.307341,0.281433,0.350774,1.119923,0
+cyclic,256,1,replay,0,0.0,0.884278,0.879298,0.902484,0.884278,0
+cyclic,256,1,paths,1900588,0.592209,0.475948,0.431372,0.479723,1.071932,0
+cyclic,256,1,doubling,5308564,0.820503,1.032363,1.018034,1.117817,1.852866,0
+cyclic,256,4,replay,0,0.0,0.451832,0.251599,0.453194,0.451832,0
+cyclic,256,4,paths,1900588,0.592209,0.119104,0.098394,0.126025,0.711754,0
+cyclic,256,4,doubling,5308564,0.820503,0.357424,0.234594,0.358636,1.179139,0
+cyclic,4096,1,replay,0,0.0,14.314974,14.241785,15.732749,14.314974,0
+cyclic,4096,1,paths,1900588,0.592209,0.706584,0.687398,0.823919,1.416128,0
+cyclic,4096,1,doubling,5308564,0.820503,1.519629,1.494339,1.751189,2.403341,0
+cyclic,4096,4,replay,0,0.0,6.99629,6.982917,7.701198,6.99629,0
+cyclic,4096,4,paths,1900588,0.592209,0.203648,0.187044,0.244519,0.836728,0
+cyclic,4096,4,doubling,5308564,0.820503,0.472773,0.458422,0.759674,1.381775,0
+cyclic,16384,1,replay,0,0.0,56.295405,56.282868,57.700646,56.295405,0
+cyclic,16384,1,paths,1900588,0.592209,0.960319,0.943642,0.997452,1.583181,0
+cyclic,16384,1,doubling,5308564,0.820503,3.051617,2.395518,3.308732,3.864199,0
+cyclic,16384,4,replay,0,0.0,23.932547,14.663374,27.95475,23.932547,0
+cyclic,16384,4,paths,1900588,0.592209,0.282835,0.190789,0.290636,0.882845,0
+cyclic,16384,4,doubling,5308564,0.820503,0.549065,0.365295,0.844879,1.369568,0
+single,16,1,replay,0,0.0,0.115939,0.11586,0.141427,0.115939,393216
+single,16,1,paths,1900588,0.670033,0.127006,0.11581,0.184581,0.854614,393216
+single,16,1,doubling,5308564,0.811781,1.13236,1.109735,2.335466,1.93002,393216
+single,16,4,replay,0,0.0,0.029643,0.029574,0.058506,0.029643,393216
+single,16,4,paths,1900588,0.670033,0.027209,0.023374,0.045107,0.71514,393216
+single,16,4,doubling,5308564,0.811781,0.27332,0.271959,0.392896,1.091389,393216
+single,256,1,replay,0,0.0,1.782654,1.779326,1.79288,1.782654,6291456
+single,256,1,paths,1900588,0.670033,0.117372,0.091184,0.180114,0.850147,6291456
+single,256,1,doubling,5308564,0.811781,1.223003,1.190714,1.550003,2.020663,6291456
+single,256,4,replay,0,0.0,0.502265,0.452954,0.900821,0.502265,6291456
+single,256,4,paths,1900588,0.670033,0.033329,0.024136,0.049984,0.720017,6291456
+single,256,4,doubling,5308564,0.811781,0.300251,0.292448,0.562746,1.110517,6291456
+single,4096,1,replay,0,0.0,28.403268,27.931115,28.562556,28.403268,100663296
+single,4096,1,paths,1900588,0.670033,0.50459,0.427486,0.521625,1.191658,100663296
+single,4096,1,doubling,5308564,0.811781,2.974052,2.322171,3.185353,3.771712,100663296
+single,4096,4,replay,0,0.0,8.109607,7.954134,14.089288,8.109607,100663296
+single,4096,4,paths,1900588,0.670033,0.091474,0.040449,0.120897,0.79093,100663296
+single,4096,4,doubling,5308564,0.811781,0.420525,0.412044,0.674159,1.238594,100663296
+single,16384,1,replay,0,0.0,118.015626,113.292098,122.010119,118.015626,402653184
+single,16384,1,paths,1900588,0.670033,0.528534,0.51803,0.531459,1.201492,402653184
+single,16384,1,doubling,5308564,0.811781,3.548935,3.383505,3.769988,4.346595,402653184
+single,16384,4,replay,0,0.0,29.648176,29.117583,30.32088,29.648176,402653184
+single,16384,4,paths,1900588,0.670033,0.091774,0.089371,0.106145,0.759404,402653184
+single,16384,4,doubling,5308564,0.811781,0.620931,0.527222,0.642863,1.418591,402653184
+
+Checking . benchmark_summary.py
+AMD EPYC 9V74 80-Core Processor 9 usable CPUs
+packed results {'left': 459, 'tree': 1073785227, 'totals': [42710638, 42760478, 42528213], 'balance': 1073791664}
+Trials: 648
+left python 0 257.406 244.474 260.372
+tree python 0 338.710 328.425 341.512
+totals python 0 103.314 98.812 110.471
+tree numpy 0 26.696 26.156 27.454
+totals numpy 0 16.188 15.692 18.332
+left native 0 6.004 5.937 6.381
+tree native 0 8.798 8.723 9.311
+totals native 0 0.945 0.871 1.158
+tree numpy 1 22.676 21.157 25.976 1.211 1.028 1.236
+balance numpy 1 16.482 15.943 17.669 1.111 0.895 1.168
+tree numpy 2 15.723 14.908 16.439 1.746 1.624 1.754
+balance numpy 2 9.181 9.032 9.595 2.027 1.649 2.028
+tree numpy 4 16.249 15.797 16.344 1.656 1.643 1.680
+balance numpy 4 5.148 5.105 5.445 3.362 3.099 3.617
+tree numpy 8 32.149 29.731 43.438 0.830 0.632 0.880
+balance numpy 8 5.174 4.254 6.059 3.598 3.021 3.718
+tree native 1 8.953 8.447 9.025 1.040 0.967 1.042
+balance native 1 1.181 1.083 1.233 0.794 0.729 0.848
+tree native 2 4.694 4.648 5.325 1.893 1.638 1.984
+balance native 2 0.744 0.736 1.051 1.158 0.995 1.168
+tree native 4 3.173 2.753 3.203 2.907 2.749 3.196
+balance native 4 0.718 0.578 0.982 1.457 0.876 1.489
+tree native 8 2.151 1.738 2.332 4.056 3.993 5.062
+balance native 8 0.725 0.544 0.847 1.235 1.185 1.582
+Scaling run 1 passed invariance checks: 16
+numpy process 8192 3.836
+numpy thread 8192 0.778
+python process 8192 4.956
+Scaling run 2 passed invariance checks: 16
+numpy process 8192 4.865
+numpy thread 8192 0.774
+python process 8192 5.03
+
+Checking arithmetic review/check_catalan_certificate.py
+PASS. The even limit is strictly between 0.2674346277 and 0.2674346281.
+Rational lower endpoint 7454989363419762445426727642496213621089285596434287488653772764960252793/27875931498163278926919647840810451882475520000000000000000000000000000000
+Rational upper endpoint 17891974491737212464078307637160471828329906199620383185648299865292964803/66902235595591869424607154817945084517941248000000000000000000000000000000
+
+Checking arithmetic code/round7.py limit
+Verified 0.2674346277 < even Catalan limit < 0.2674346281
+
+Checking crossings audit.py
+Verified 12 distinct positive roots by strict probes.
+degree / candidate paths / survivors / upper bound
+8 11 2 12
+9 13 2 14
+10 13 0 15
+11 15 0 17
+12 17 0 19
+13 17 0 21
+14 19 0 23
+15 21 0 25
+16 21 0 27
+17 23 0 29
+18 25 0 31
+All requested upper-bound certificates passed.
+
+Checking roots/extremal check.py
+Simple witness: 25 disjoint signalled intervals
+Dominant witness: 87 roots after checking 1024 signed candidates
+Counts by cell: [34, 21, 13, 8, 5, 3, 2, 1]
+Smallest gap lower bound: 2.2478495538173844611963066086645E-23
+Verified 25 disjoint ray changes for the small witness.
+Verified 87 rational isolators. Correct binary64 rounding gives 74 values.
+The 13 pairs that round together all occur in cell zero.
+Python upper enumeration matches the certificate.
+Saved C++ output agrees on the full histogram and ungrouped bound.
+Verified 6,920,673 grouped cases on 531 trees. Only six cyclic colourings exceed 131.
+Grouped maximum 141. All 26 orders up to reversal and ray relabelling verified.
+Saved C++ output agrees on all grouped maxima and the distribution above 131.
+Verified the 224 local sign configurations, endpoint rule and crossing parity.
+Verified 12,995,817 cases above 124. The opposite-tail calculation covers 198,612 cases.
+Saved C++ output agrees on all shared-cut counts and the three score histograms. Upper bound 124.
+Verified 18,280,515 cases above 120. The opposite-tail calculation covers 383,280 cases.
+Saved C++ output agrees on the counts at 120 and the five score histograms. Upper bound 122.
+Verified 118 exclusions, 59 orders at 121 and 46 at 122.
+After splitting and endpoint signs, 20 orders score 121 and 24 score 122.
+Five further exclusions. Verified 4,680 rational signs on 39 orders, including 19 at 122.
+Verified 28,080 rational interval signs on 39 rows, including both later zeros of g.
+Verified disjoint groups, pair parity and the first-zero deductions. Intermediate upper bound 120.
+Verified all 19,896,828 orders above 119. Local tests leave 509,928 in five folds and 204 extra cases.
+Verified the additional 48, 36 and 120 cases with respective bounds 116, 118 and 107.
+Saved C++ output agrees on the screen and all five complete score distributions at 119.
+Verified 1,223 cyclic orders. Six final cases use Descartes and two use scaled derivatives.
+Final upper bound 119.
+
+Checking roots/extremal check.py --cpp
+Simple witness: 25 disjoint signalled intervals
+Dominant witness: 87 roots after checking 1024 signed candidates
+Counts by cell: [34, 21, 13, 8, 5, 3, 2, 1]
+Smallest gap lower bound: 2.2478495538173844611963066086645E-23
+Verified 25 disjoint ray changes for the small witness.
+Verified 87 rational isolators. Correct binary64 rounding gives 74 values.
+The 13 pairs that round together all occur in cell zero.
+Python upper enumeration matches the certificate.
+Fresh C++ run agrees on the full histogram and ungrouped bound.
+Verified 6,920,673 grouped cases on 531 trees. Only six cyclic colourings exceed 131.
+Grouped maximum 141. All 26 orders up to reversal and ray relabelling verified.
+Fresh C++ run agrees on all grouped maxima and the distribution above 131.
+Verified the 224 local sign configurations, endpoint rule and crossing parity.
+Verified 12,995,817 cases above 124. The opposite-tail calculation covers 198,612 cases.
+Fresh C++ run agrees on all shared-cut counts and the three score histograms. Upper bound 124.
+Verified 18,280,515 cases above 120. The opposite-tail calculation covers 383,280 cases.
+Fresh C++ run agrees on the counts at 120 and the five score histograms. Upper bound 122.
+Verified 118 exclusions, 59 orders at 121 and 46 at 122.
+After splitting and endpoint signs, 20 orders score 121 and 24 score 122.
+Five further exclusions. Verified 4,680 rational signs on 39 orders, including 19 at 122.
+Verified 28,080 rational interval signs on 39 rows, including both later zeros of g.
+Verified disjoint groups, pair parity and the first-zero deductions. Intermediate upper bound 120.
+Verified all 19,896,828 orders above 119. Local tests leave 509,928 in five folds and 204 extra cases.
+Verified the additional 48, 36 and 120 cases with respective bounds 116, 118 and 107.
+Fresh C++ run agrees on the screen and all five complete score distributions at 119.
+Verified 1,223 cyclic orders. Six final cases use Descartes and two use scaled derivatives.
+Final upper bound 119.
+
+Checking roots/census -m unittest -v
+test_indexing (test_solver.TestRoots.test_indexing) ... ok
+test_input_rays (test_solver.TestRoots.test_input_rays) ... ok
+test_repeated_root (test_solver.TestRoots.test_repeated_root) ... ok
+test_shared_signed_candidate (test_solver.TestRoots.test_shared_signed_candidate) ... ok
+test_spurious_candidate (test_solver.TestRoots.test_spurious_candidate) ... ok
+test_visualizer_quadratic (test_solver.TestRoots.test_visualizer_quadratic) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.174s
+
+OK
+
+Checking roots/census census.py --jobs 4 --out replica.json
+{'free': [(1, 165988), (2, 159546), (3, 567868), (4, 428662), (5, 374961), (6, 166164), (7, 108456), (8, 29498), (9, 15874), (10, 4914), (11, 3640), (12, 256), (13, 478), (14, 430), (15, 222), (16, 16), (17, 2), (19, 2), (21, 48)], 'ordered': [(1, 358), (3, 420), (5, 528), (7, 80), (9, 12), (11, 16), (13, 8), (15, 4), (21, 4)], 'incidences': 8022315, 'ordered_incidences': 5350, 'distinct': 286, 'ordered_distinct': 76} {'index': 212, 'tree': ((((((8, (7, 6)), 5), (4, 3)), 2), 1), 0), 'ids': [130]} {'index': 0, 'tree': ((((((((8, 7), 6), 5), 4), 3), 2), 1), 0), 'ids': [185, 238, 239, 280, 281, 282, 283, 284, 303, 304, 305, 306, 307, 312, 313, 314, 315, 316, 319, 320, 321]} 11.36
+zero 0.46412395576397514 3.6535543403382107
+zero 0.4824878077769731 22.677929713831283
+corner 0.624895289153793 93.38792418472978
+zero 0.8197053122630951 55.874571487304515
+zero 0.8900705607215297 4.686734157594581
+zero 0.9486073057409107 109.9310380998319
+zero 1.0 18.0
+corner 1.0246857433982766 12.341601440453042
+zero 1.0262252228046576 7.186963965135257
+zero 1.1238964646354013 140.839010229188
+zero 1.1490739219583204 280.4071746548405
+corner 1.1508820679745702 397.4228513064604
+zero 1.1553174545416942 592.3185448637774
+zero 1.1678390600259743 491.48661194926353
+zero 2.4451371035620215 176007.13343319326
+
+Checking roots/census audit.py replica.json
+All 256 signed polynomials checked by Sturm counts. All 768 gcds are constant.
+All flat zeros and lower ties verified.
+C++ enumeration matches the complete histogram and all 358 unrestricted counts.
+All 511,940 ordered tree and candidate decisions match.
+The two folds, one-root example, separation, overlaps and incidences agree.
+
+Checking roots/census build_view.py
+Flat, right and left counts [5, 10, 12, 12, 12, 12, 12, 12, 12] [6, 7, 9, 11, 13, 14, 16, 21, 21] [4, 5, 5, 6, 7, 9, 13, 16, 20]
+50 735 3952
+100 813 4163
+500 965 4574
+1000 1045 4722
+2000 1099 4809
+10000 1191 4961
+100000 1287 5136
+1000000 1374 5278
+10000000 1412 5332
+
+Checking folds native_check.py
+words=88573 intervals=5380840 both indices match replay
+words=95 prefix_configurations=3003135 largest_team=4 all matched
+
+Checking . check_workload.py
+Ray indices 0,1,2 stand for +, bar, minus.
+Totals [42710638, 42760478, 42528213] Left (0, 459) Tree (1, 43403) Balance (1, 49840)
+Independent output comparison passed, batch 1
+Independent output comparison passed, batch 2
+Independent output comparison passed, batch 3
+
+Checking arithmetic/code build_native.py
+arithmetic/code/native/libpleccative_native.so
+
+Checking . replay_tests.py
+K3,3 with 9 edges: Euler characteristic frequencies {0: 40, -2: 24}
+K3,3 with 8 edges: Euler characteristic frequencies {0: 14, 2: 2}
+test_algebra_checks.py {'passed': 5, 'replacement_passed': 1}
+test_compiler_review.py {'passed': 17}
+test_extensions.py {'passed': 18}
+test_hash_ext.py {'passed': 8}
+test_hash_review.py {'passed': 12}
+test_multicore_tools.py {'passed': 5}
+test_numpy.py {'passed': 18}
+test_parallel_review.py {'passed': 39}
+test_psi.py {'passed': 8}
+test_requirements.py {'passed': 60}
+test_round6.py {'passed': 27}
+test_round7.py {'passed': 30}
+test_theory.py {'passed': 16}
+TOTAL {'passed': 263, 'replacement_passed': 1}
+
+Checking arithmetic code/round7_experiments.py --cutoff 1024
+Exact laws through n=64 complete
+size 32 even-zero proxy 0.3487222559727555
+size 64 even-zero proxy 0.3303543451445031
+size 128 even-zero proxy 0.3152506824323612
+size 256 even-zero proxy 0.30314773264845885
+size 1024 even-zero proxy 0.28646865619219425
+Ordered words 88573 certificates 50887
+{'catalan_cutoff': 1024, 'exact_cutoff': 64, 'max_mass_error': 2.5979218776228663e-14, 'max_probability_error_through_64': 1.2212453270876722e-15, 'unit_words': 88573, 'unit_zero_witnesses': 50887, 'seed': 20261223, 'draws_per_size': 20000, 'tent_depth': 12}
+
+Checking arithmetic code/track1_compiler.py
+==========================================================================
+source: +1 <+> -1 <+> |1
+
+[LEFT  ] ((+1 <+> -1) <+> |1)   =>  |1
+          (.)
+          |-- (.)
+          |   |-- +1
+          |   `-- -1
+          `-- |1
+
+[RIGHT ] (+1 <+> (-1 <+> |1))   =>  +1
+          (.)
+          |-- +1
+          `-- (.)
+              |-- -1
+              `-- |1
+
+[STRICT] SyntaxError: ambiguous chain of non-associative (.): add parentheses, e.g. (a <+> b) <+> c  or  a <+> (b <+> c) (at offset 10)
+
+[FLAT  ] balance(+1, -1, |1)   =>  0
+          balance
+          |-- +1
+          |-- -1
+          `-- |1
+
+--------------------------------------------------------------------------
+explicit parentheses are honoured by EVERY policy (even FLAT):
+  strict (+1 <+> -1) <+> |1     => ((+1 <+> -1) <+> |1)       = |1
+  flat   (+1 <+> -1) <+> |1     => ((+1 <+> -1) <+> |1)       = |1
+  strict +1 <+> (-1 <+> |1)     => (+1 <+> (-1 <+> |1))       = +1
+  flat   +1 <+> (-1 <+> |1)     => (+1 <+> (-1 <+> |1))       = +1
+
+the flatten-then-fold BUG:
+  correct   +1     unsafe-flatten   |1
+
+bytecode (postfix encodes the tree):
+  (+1 <+> -1) <+> |1     -> ['+1', '-1', 'COMBINE', '|1', 'COMBINE']
+  +1 <+> (-1 <+> |1)     -> ['+1', '-1', '|1', 'COMBINE', 'COMBINE']
+
+program with variables:
+  results: [|5, +3, |1, 0, |12]
+
+deep chain (50 000 nested (.)) via the iterative evaluator:
+  value: |1
+
+self-test / fuzz:
+  5000 random trees: recursive == iterative == bytecode VM == const-fold == canonical  [OK]
+  trees containing (.): 3697
+    flatten-then-fold evaluator wrong on 1753 (47.4%)
+    unsafe re-association wrong on      1365 (36.9%)
+    full right-association wrong on     1763 (47.7%)
+  Monte-Carlo P[(x.y).z == x.(y.z)] on 3 distinct rays = 0.1660   (theory 1/6 = 0.1667)
+  unparse -> parse (STRICT) round-trips the exact tree shape on every random tree  [OK]
+  selftest passed
+
+Checking arithmetic code/track3_hashtable.py --n-mags 2000
+selftest: 8 table configurations agree with a dict oracle over 60,000 random ops each; zero-normalisation, reserved-tag and orbit queries OK
+
+=== probe statistics: 6,000 keys (2,000 magnitudes x 3 rays), max load 0.5 ===
+
+ probing = linear
+ family   hash       load  hit probes  miss probes  max probe  longest run
+ dense    identity   0.37     2001.00      3001.50       5978         6000
+ dense    mag        0.37        2.94         2.77         31           36
+ dense    split      0.37        1.30         1.79         11           15
+ dense    full       0.37        1.31         1.77         15           18
+ dense    ORBIT      0.49        1.59         2.57          -           32
+ strided  identity   0.37      188.00         1.00        375          375
+ strided  mag        0.37        3.00         2.77         39           45
+ strided  split      0.37        1.30         1.74         14           17
+ strided  full       0.37        1.31         1.81         13           18
+ strided  ORBIT      0.49        1.51         2.50          -           28
+ random   identity   0.37        1.29         1.72         10           16
+ random   mag        0.37        1.27         1.75         11           15
+ random   split      0.37        1.31         1.75         11           15
+ random   full       0.37        1.28         1.71         12           14
+ random   ORBIT      0.37        1.27         1.75          -           15
+
+ probing = triangular
+ family   hash       load  hit probes  miss probes  max probe  longest run
+ dense    identity   0.37       51.66        77.15        111         5662
+ dense    mag        0.37        2.56         1.94         17           25
+ dense    split      0.37        1.28         1.68          8           14
+ dense    full       0.37        1.29         1.66         11           15
+ dense    ORBIT      0.49        1.46         2.14          -           24
+ strided  identity   0.37      188.00         1.00        375            9
+ strided  mag        0.37        2.54         1.91         17           21
+ strided  split      0.37        1.27         1.65          8           17
+ strided  full       0.37        1.28         1.68         11           13
+ strided  ORBIT      0.49        1.43         2.12          -           16
+ random   identity   0.37        1.27         1.66          8           11
+ random   mag        0.37        1.26         1.66          7           15
+ random   split      0.37        1.28         1.66          7           13
+ random   full       0.37        1.26         1.65          8           13
+ random   ORBIT      0.37        1.26         1.66          -           15
+
+ textbook, ideal hash, linear probing, a=0.5: hit 1.50, miss 2.50
+
+=== churn: 6,000 live keys, 60,000 steps of (delete random key, insert fresh key), max load 0.5 ===
+ family   hash      rehashes  slot visits/op  end load  tomb frac    hit   miss  longest run
+ dense    mag              5            2.46      0.28       0.09   2.08   1.75           20
+ dense    split            5            2.46      0.31       0.13   1.18   1.54           10
+ dense    full             5            2.46      0.31       0.13   1.19   1.53           10
+ random   mag              5            2.46      0.30       0.12   1.17   1.49           10
+ random   split            5            2.46      0.30       0.12   1.18   1.51           11
+ random   full             5            2.46      0.30       0.12   1.18   1.52           13
+
+Checking arithmetic review/check_kompleccative.py
+Prop 7.3 (explicit Cos/Sin) vs brute-force projection: mismatches 0 / 400
+Thm 5.6 / Cor 7.2 (x = R(x) (+) j*S, |x|^2 = |R|^2+|I|^2): failures 0 / 2000
+Thm 7.5 angle addition: failures 0 / 3000
+Thm 6.3 (A+jB)(C+jD) = (AC+qBD) + j(AD+BC): failures 0 / 3000
+Prop 2.4 associativity in a half-plane: failures 0 / 3000
+generic triples that are NOT associative in K: 1877 / 3000
+Prop 3.5 distributivity: failures 0 / 3000
+mu (+) mu^2 = (1.7320508075688772, 0.5)  expected (1.7320508075688772, 0.5)
+Prop 4.8 (every point = av (+) bw, v,w adjacent nine-direction rays): failures 0 / 2000
+Prop 3.3 d(x^-1,y^-1) = d(x,y)/(|x||y|): failures 0 / 2000
+
+Checking arithmetic review/check_linear_equation_and_fusion.py
+counts: {'case1_two': 30, 'case1_coincide': 75, 'case2': 210, 'c_zero': 15, 'b_zero': 22}
+Case 1 breakdown: two distinct solutions when |c|<|b|; the two 'solutions' coincide when |c|>=|b| -> 30 vs 75
+genuine mismatches with the screenshot's formulas (excluding b=0): 0
+b=0 example (sigma(b) undefined): ('b=0: sigma(b) undefined, annihilator set empty', '0', '0', ['0'], [])
+(y (+) b) (+) d == y fails for 144/432 (y,b,d): adding the annihilator to both sides is not a valid inverse step
+fusion = mul: commutative, associative, distributes over (+): failures 0 / 20000
+
+Checking polynomials verify.py
+Checking positive roots and flat examples
+Checking direct bracket evaluations
+Checking generating functions
+{
+  "flat_through_degree_7": 38,
+  "quadratic_checks": 135,
+  "cover_degree_12": {
+    "flat": 1,
+    "right": 1,
+    "left": 144
+  },
+  "ordered": [
+    {
+      "degree": 2,
+      "ordered_cases": 18,
+      "histogram": {
+        "0": 12,
+        "1": 6
+      }
+    },
+    {
+      "degree": 3,
+      "ordered_cases": 135,
+      "histogram": {
+        "0": 93,
+        "1": 36,
+        "2": 6
+      }
+    },
+    {
+      "degree": 4,
+      "ordered_cases": 1134,
+      "histogram": {
+        "0": 792,
+        "1": 270,
+        "2": 60,
+        "3": 12
+      }
+    },
+    {
+      "degree": 5,
+      "ordered_cases": 10206,
+      "histogram": {
+        "0": 7182,
+        "1": 2268,
+        "2": 564,
+        "3": 168,
+        "4": 12,
+        "5": 12
+      }
+    }
+  ],
+  "all_labelled_trees_degree_4": 8505,
+  "shuffled": 400,
+  "seed": 20261225,
+  "exported_comb_intervals": 1136,
+  "moment_series_in_T": [
+    "-2*t**3*(t - 1)*(2*t - 3)/(3*(4*t - 3))",
+    "-2*t**3*(t - 3)*(t - 1)*(2*t - 3)/(3*(8*t**2 - 21*t + 9))",
+    "2*t**3*(t - 1)*(t + 3)*(2*t - 3)/(3*(t - 3)*(8*t - 3))"
+  ]
+}
+All checks passed.
+
+Checking crossings rebuild.py
+Exact reconstruction, 13 probes, 15 pair crossings and 12 top roots verified.
+Degree 9 lower certificate has 13 strict changes.
+Verified 12 distinct positive roots by strict probes.
+degree / candidate paths / survivors / upper bound
+8 11 2 12
+9 13 2 14
+10 13 0 15
+11 15 0 17
+12 17 0 19
+13 17 0 21
+14 19 0 23
+15 21 0 25
+16 21 0 27
+17 23 0 29
+18 25 0 31
+All requested upper-bound certificates passed.
+Finite nonic grid: 3312400 trials, 0 hits.
+
+Checking crossings -m unittest discover -s tests -v
+test_algebra (test_lab.GridTest.test_algebra) ... ok
+test_mobius (test_lab.GridTest.test_mobius) ... ok
+test_mobius_symbolic (test_lab.GridTest.test_mobius_symbolic) ... ok
+test_nonic_lower (test_lab.GridTest.test_nonic_lower) ... ok
+test_small_grid (test_lab.GridTest.test_small_grid) ... ok
+test_contact_and_triple (test_lab.OcticTest.test_contact_and_triple) ... ok
+test_exact_tie (test_lab.OcticTest.test_exact_tie) ... ok
+test_filter_lower_ties (test_lab.OcticTest.test_filter_lower_ties) ... ok
+test_reconstruct (test_lab.OcticTest.test_reconstruct) ... ok
+test_reject_mutations (test_lab.OcticTest.test_reject_mutations) ... ok
+test_signed_matrix (test_lab.OcticTest.test_signed_matrix) ... ok
+test_chain (test_lab.OrdersTest.test_chain) ... ok
+test_incomplete_coverage (test_lab.OrdersTest.test_incomplete_coverage) ... ok
+test_independent_enumerator (test_lab.OrdersTest.test_independent_enumerator) ... ok
+test_reversal_symmetry (test_lab.OrdersTest.test_reversal_symmetry) ... ok
+test_tampered_successor (test_lab.OrdersTest.test_tampered_successor) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.464s
+
+OK
+
+Checking crossings audit.py
+Verified 12 distinct positive roots by strict probes.
+degree / candidate paths / survivors / upper bound
+8 11 2 12
+9 13 2 14
+10 13 0 15
+11 15 0 17
+12 17 0 19
+13 17 0 21
+14 19 0 23
+15 21 0 25
+16 21 0 27
+17 23 0 29
+18 25 0 31
+All requested upper-bound certificates passed.
+Completed all requested checks.
+{
+  "matched": {
+    "arithmetic_pairs": 8836,
+    "policy_inputs": 4368,
+    "strict_rejections": 1080,
+    "table_configurations": 16,
+    "operations_per_configuration": 239
+  },
+  "earlier": {
+    "zero": "False",
+    "fraction": "0",
+    "tag": "3",
+    "suffix": "+1",
+    "unknown": "+1",
+    "full": "1"
+  },
+  "revised": {
+    "zero": "True",
+    "fraction": "ValueError",
+    "tag": "ValueError",
+    "suffix": "PlecError",
+    "unknown": "PlecError",
+    "full": "ValueError"
+  }
+}
+BASE DONE

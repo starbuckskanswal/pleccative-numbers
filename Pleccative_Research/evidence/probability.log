@@ -1,0 +1,8 @@
+Exact laws through n=64 complete
+size 32 even-zero proxy 0.3487222559727555
+size 64 even-zero proxy 0.3303543451445031
+size 128 even-zero proxy 0.3152506824323612
+size 256 even-zero proxy 0.30314773264845885
+size 1024 even-zero proxy 0.28646865619219425
+Ordered words 88573 certificates 50887
+{'catalan_cutoff': 1024, 'exact_cutoff': 64, 'max_mass_error': 2.5979218776228663e-14, 'max_probability_error_through_64': 1.2212453270876722e-15, 'unit_words': 88573, 'unit_zero_witnesses': 50887, 'seed': 20261223, 'draws_per_size': 20000, 'tent_depth': 12}

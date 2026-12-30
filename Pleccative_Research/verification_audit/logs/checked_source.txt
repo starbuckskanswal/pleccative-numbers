@@ -1,0 +1,232 @@
+Wed Dec 30 05:05:38 UTC 2026
+Exact bounds and integrated tables agree with the archived counts.
+
+Checking roots/dominance witnesses.py
+Direct endpoint verification: 16 folds, 87 disjoint brackets in each, 1392 roots certified.
+
+Checking roots/fiveterm quick_check.py
+symmetric 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+weak_dominance_fails 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+quartic_extension 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+even_seed 76 disjoint intervals with different end rays. Missing rays {'B': 29, 'A': 47}
+
+Checking roots/octics verify_fold.py
+degree 3: 6 simple roots, 198 cells, missing A/B/C: [0, 4, 2]
+degree 4: 11 simple roots, 2001 cells, missing A/B/C: [4, 0, 7]
+degree 5: 19 simple roots, 7234 cells, missing A/B/C: [12, 7, 0]
+degree 6: 32 simple roots, 20396 cells, missing A/B/C: [0, 20, 12]
+degree 7: 53 simple roots, 50220 cells, missing A/B/C: [20, 0, 33]
+degree 8: 87 simple roots, 111984 cells, missing A/B/C: [54, 33, 0]
+All endpoint signs and exact counts agree with roots.csv.
+
+Checking weighted plec_index.py
+Mode index cells 7 grid bound 21
+[0,5) from (None, 0) gives ('B', 3)
+[1,5) from ('C', Fraction(3, 2)) gives ('B', Fraction(5, 2))
+[0,3) from ('A', 2) gives ('C', 3)
+Boundary 1 right endpoints [4, 7]
+Boundary 2 right endpoints [4]
+Boundary 3 right endpoints [3, 8]
+Boundary 4 right endpoints [3]
+Boundary 5 right endpoints [5]
+
+Checking weighted turn_check.py
+Turn criterion versus direct intervals and optimal partitions {'words': 18663, 'valid': 11983, 'valid_with_drop': 8730}
+
+Checking weighted summarize.py
+Times in milliseconds; all ratios compare the same number of query workers.
+bounded  random n=32768, Q=16384, workers=4, reps=8, cells=279371, payload=23.70 MiB
+  build 17.7594 | single replay 265.9031, index 11.7883, incl. build 32.3715 | parallel replay 82.1023, index 2.1807, incl. build 21.7879
+  replay / (build + index): single 8.214, parallel 3.768 | parallel replay / parallel lookup only 37.649 | single index / parallel index 5.406
+bounded  short  n=32768, Q=16384, workers=4, reps=8, cells=279371, payload=23.70 MiB
+  build 15.5775 | single replay 1.3907, index 4.5768, incl. build 20.4362 | parallel replay 0.4299, index 1.2136, incl. build 16.7595
+  replay / (build + index): single 0.068, parallel 0.026 | parallel replay / parallel lookup only 0.354 | single index / parallel index 3.771
+mixed    random n=1536, Q=16384, workers=4, reps=8, cells=297639, payload=19.57 MiB
+  build 13.0480 | single replay 11.8806, index 4.9029, incl. build 17.6846 | parallel replay 3.8420, index 1.4036, incl. build 14.3905
+  replay / (build + index): single 0.672, parallel 0.267 | parallel replay / parallel lookup only 2.737 | single index / parallel index 3.493
+rising   random n=32768, Q=16384, workers=4, reps=8, cells=32768, payload=6.88 MiB
+  build 2.0142 | single replay 196.6614, index 6.3660, incl. build 8.4362 | parallel replay 84.3704, index 1.4070, incl. build 3.5913
+  replay / (build + index): single 23.312, parallel 23.493 | parallel replay / parallel lookup only 59.964 | single index / parallel index 4.524
+sharp    random n=24, Q=16384, workers=4, reps=8, cells=317784, payload=19.64 MiB
+  build 12.4617 | single replay 0.3318, index 0.4168, incl. build 12.8986 | parallel replay 0.1352, index 0.2199, incl. build 12.7340
+  replay / (build + index): single 0.026, parallel 0.011 | parallel replay / parallel lookup only 0.615 | single index / parallel index 1.895
+prefixes: n=24576, workers=4, reps=10
+  serial_ms 0.050251 | scan1_ms 0.659989 | scan_p_ms 0.278525 | turn1_ms 0.119355 | turn_p_ms 0.039895
+  serial / checked parallel 1.260
+prefixes: n=393216, workers=4, reps=10
+  serial_ms 0.826199 | scan1_ms 10.426290 | scan_p_ms 5.484882 | turn1_ms 1.640872 | turn_p_ms 0.663660
+  serial / checked parallel 1.245
+All requested extension checks passed.
+
+== tables ==
+refined 4 rows agree
+grouped 12 rows agree
+filter124 13 rows agree
+filter120 14 rows agree
+filter119 14 rows agree
+comb124 3 maxima and frequencies agree
+fivefolds 5 maxima and frequencies agree
+binaryhist 21 frequencies for each convention agree
+rootworkers 12 observations, medians and speedups agree
+
+== flat ==
+2/5 A 5.862362
+47/100 B 0.066523
+3/5 A 8.775334
+17/20 C 0.027641
+23/25 A 0.009105
+49/50 C 0.009759
+51/50 A 0.032620
+53/50 B 0.525843
+57/50 A 0.063881
+23/20 B 0.011967
+29/25 C 0.013110
+2 B 5132.000000
+3 C 277587.000000
+operators () order ABC counts [5, 5, 5] paths ['CCCCABBBBBCAAAA']
+operators (0,) order BCA counts [5, 4, 4] paths ['ACCCBACBBBAAA', 'ACCCBBBACBAAA', 'ACCCBBBBCAAAA', 'ACCCBBCABBAAA', 'ACCCCABBBBAAA']
+operators (0, 2) order ACB counts [4, 3, 3] paths ['ACCCBBBAAA']
+operators (0, 2, 3) order BCA counts [3, 2, 2] paths []
+
+== words ==
+Unit multisets, size 1 to 16: 968
+Weighted multisets, size 1 to 6: 5004
+Ordered unit words, size 1 to 10: 88572
+PARTITION multisets of sizes 1 to 6: 209
+Inverse fibres versus forward evaluation, n=1 to 5: 66429
+n, cells 5 26
+n, cells 24 317784
+Single-equality boundary checks passed.
+
+== small ==
+M, maximum length, words including empty 1 7 3280
+M, maximum length, words including empty 2 6 55987
+M, maximum length, words including empty 3 5 66430
+M, maximum length, words including empty 4 4 22621
+Total words 148318
+
+== counts ==
+n, prefix probability, all-interval probability, mean minimum block count
+4 0.8036747685185185 0.7646122685185185 1.2353877314814814
+8 0.47791926940936286 0.3246449518541686 1.8228828836969988
+16 0.1498582505627848 0.038945521416515964 3.0286621628046726
+24 0.044492891976686336 0.0037801786869140347 4.235675722017537
+32 0.012934607197110372 0.00033157980757682137 5.442697573938316
+48 0.0010663184251289244 2.179712701876315e-06 7.856741125247579
+Bounds (rounded) 0.15087752442622374 0.150877853296597
+Every count in all 129 rows of counts.csv agrees.
+
+== probability ==
+Driving deficit 3.641777143677988e-12
+Enclosure 88870398562190096079496767823929694092111212070834253063542569157715509544163169601389573/332306998946228968225951765070086144000000000000000000000000000000000000000000000000000000 5332223919551733229241076604881815894890992978533485997336171078332685688893767655870691119/19938419936773738093557105904205168640000000000000000000000000000000000000000000000000000000
+Rounded decimal endpoints 0.2674346277508598 0.26743462804277496
+Moment 1 generating function -2*u**3*(u - 1)*(2*u - 3)/(3*(4*u - 3))
+Limiting moment 7/12
+ degree 5 rounded 0.39271017048794826
+ degree 12 rounded 0.46158425338656117
+ degree 30 rounded 0.5192062719704724
+ degree 100 rounded 0.5604761502548427
+ degree 512 rounded 0.5785401124587096
+Moment 2 generating function -2*u**3*(u - 3)*(u - 1)*(2*u - 3)/(3*(8*u**2 - 21*u + 9))
+Limiting moment 143/12
+ degree 5 rounded 0.6396237507348619
+ degree 12 rounded 1.2086057155888679
+ degree 30 rounded 2.2879864420699594
+ degree 100 rounded 4.645790059285113
+ degree 512 rounded 8.571412450094734
+Moment 3 generating function 2*u**3*(u - 1)*(u + 3)*(2*u - 3)/(3*(u - 3)*(8*u - 3))
+Pole coefficient 243/28672
+ degree 5 rounded 1.3309817754262199
+ degree 12 rounded 6.53209347047215
+ degree 30 rounded 76.05932328167154
+ degree 100 rounded 41167.34800720615
+ degree 512 rounded 1.6686943471076294e+17
+
+== screen ==
+n, trees, maximum signed words 2 6 1
+n, trees, maximum signed words 3 18 2
+n, trees, maximum signed words 4 75 3
+n, trees, maximum signed words 5 333 5
+n, trees, maximum signed words 6 1620 8
+n, trees, maximum signed words 7 8208 13
+n, trees, maximum signed words 8 43188 21
+n, trees, maximum signed words 9 232947 34
+N, trees, max path, max spanning tree, selected at 119, orders >119, >120, >124, >131
+19 417 119 121 0 0 0 0 0
+20 96 122 125 63 4212 294 0 0
+21 306 130 130 294 90438 58086 5796 0
+22 150 134 136 150 260766 200166 57594 222
+23 123 141 142 123 677103 538866 221688 23832
+24 114 146 149 114 1627494 1357074 662100 150030
+25 72 150 155 72 1990032 1763406 989964 283806
+26 72 157 160 72 3568593 3198309 2004993 743013
+27 36 163 165 36 2690214 2488704 1743108 770886
+28 18 166 166 18 1895430 1776966 1341330 733146
+29 24 173 176 24 3076470 2943312 2333916 1359156
+30 6 178 181 6 905034 881544 759120 504324
+31 12 185 185 12 2024706 1988622 1800336 1334832
+34 6 201 201 6 1086336 1085166 1075872 1017426
+Total trees, selected, above thresholds (119,120,124,131)
+1452 990 19896828 18280515 12995817 6920673
+Row 3 scaled coefficients by increasing power [2, 1, 0, -1, 2, 3, 4, -5, 6]
+Row 8 scaled coefficients by increasing power [0, 0, 4, 6, 0, -20, 60, 126, 224]
+24 variations checked.
+
+== endpoints ==
+Assignments, maximum, number attaining it: 279936 87 16
+Strict dominance comparisons 256 disjoint brackets 1392 rational endpoint evaluations 2784
+
+== compare ==
+Flat pair ties (decimal locators only)
+0.464123955764 AB top
+0.482487807777 AB top
+0.624895289154 BC hidden
+0.819705312263 AC top
+0.890070560722 AC top
+0.948607305741 AC top
+1.000000000000 AC top
+1.024685743398 BC hidden
+1.026225222805 AB top
+1.123896464635 AB top
+1.149073921958 AB top
+1.150882067975 AC hidden
+1.155317454542 BC top
+1.167839060026 BC top
+2.445137103562 BC top
+256 irreducible octics. Unique signed candidates 358 proper signs decided 182580
+Ordered trees / union / #sets / incidences / maximum / attaining it
+1430 76 334 5350 21 4
+Histogram from 1 to 21: [358, 0, 420, 0, 528, 0, 80, 0, 12, 0, 16, 0, 8, 0, 4, 0, 0, 0, 0, 0, 4]
+Free order trees / union / #sets / incidences / maximum / attaining it
+2027025 286 135853 8022315 21 48
+Histogram from 1 to 21: [165988, 159546, 567868, 428662, 374961, 166164, 108456, 29498, 15874, 4914, 3640, 256, 478, 430, 222, 16, 2, 0, 2, 0, 48]
+Every root set and its multiplicity agree for both ordering conventions.
+Distinct sets 334 135853
+
+== folds ==
+S added power 5 peaks 11 maxima A,B,C [16, 11, 19]
+  two smallest C thresholds (rounded): 305739.83721763256 1942443.6791318276
+S added power 6 peaks 19 maxima A,B,C [32, 27, 19]
+S added power 7 peaks 32 maxima A,B,C [32, 53, 45]
+S added power 8 peaks 53 maxima A,B,C [74, 53, 87]
+  two smallest C thresholds (rounded): 1.4113359164993489 6.3817348325821195
+S successive root counts [1, 3, 6, 11, 19, 32, 53, 87]
+Minimum gap lower bound (display rounded) 2.2478495538173844e-23
+Distinct values rounded to double 74
+T added power 5 peaks 11 maxima A,B,C [16, 11, 19]
+  two smallest C thresholds (rounded): 1.419704201469486e-12 1.257402146297789e-06
+T added power 6 peaks 19 maxima A,B,C [32, 27, 19]
+T added power 7 peaks 32 maxima A,B,C [32, 53, 45]
+T added power 8 peaks 53 maxima A,B,C [74, 53, 87]
+T successive root counts [1, 3, 6, 11, 19, 32, 53, 87]
+U added power 5 peaks 11 maxima A,B,C [16, 11, 19]
+  two smallest C thresholds (rounded): 0.028420137109668744 0.11973200358549273
+U added power 6 peaks 19 maxima A,B,C [32, 27, 19]
+U added power 7 peaks 32 maxima A,B,C [32, 53, 45]
+U added power 8 peaks 53 maxima A,B,C [74, 53, 87]
+U successive root counts [1, 3, 6, 11, 19, 32, 53, 87]
+even successive root counts [1, 3, 6, 11, 18, 29, 47, 76]
+Total number of peaks 345
+All mathematical audit programs passed.
+Wed Dec 30 05:08:07 UTC 2026
+COMPLETE checked_source

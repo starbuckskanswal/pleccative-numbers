@@ -1,0 +1,126 @@
+correctness: parallel results == single-process reference for all tested (n, P), python AND numpy backends, incl. n=0,1 and P>n  [OK]
+
+=== EXPERIMENT 1: benchmark  (cores visible: 1, workers: 4, backend: python, data: uniform, |mag| <= 255, block = 1024) ===
+
+ n =    10,000   pool start-up (all workers answered, data shipped):    50.7 ms
+ strategy                        cpu/crit.path ms    vs A  self-speedup     result    d(.,A)
+ A  LEFT (sequential)                        2.66   1.00x            -       |492         0
+ C0 CANON-TREE (sequential)                  3.37   0.79x            -      |5578      5086
+ B  CHUNKED-LEFT (parallel)                  0.65   4.09x        4.09x       +170       662
+ C  CANON-TREE  (parallel)                   1.10   2.42x        3.06x      |5578      5086
+ D  BALANCE     (parallel)                   0.25  10.73x            -      |9999      9507
+ E  RAY-GROUPED (parallel)                   0.31   8.64x            -    -409910    410402
+
+ n = 1,000,000   pool start-up (all workers answered, data shipped):    74.2 ms
+ strategy                        cpu/crit.path ms    vs A  self-speedup     result    d(.,A)
+ A  LEFT (sequential)                      262.65   1.00x            -       |155         0
+ C0 CANON-TREE (sequential)                354.03   0.74x            -      -1687      1842
+ B  CHUNKED-LEFT (parallel)                 67.98   3.86x        3.86x       -427       582
+ C  CANON-TREE  (parallel)                  85.39   3.08x        4.15x      -1687      1842
+ D  BALANCE     (parallel)                  25.46  10.32x            -     -46137     46292
+ E  RAY-GROUPED (parallel)                  23.13  11.36x            -  -42665337  42665492
+
+ cpu/crit.path = median over reps; sequential rows: process CPU time; parallel rows: slowest worker CPU time
+                 + master merge (= wall time with >= P idle cores, minus IPC).  Same clock, same statistic.
+ vs A         = speed-up over sequential LEFT; mixes kernel cost with parallelism (BALANCE's loop is simply cheaper)
+ self-speedup = like-for-like: B vs sequential LEFT, C vs sequential CANON-TREE (D has no sequential twin)
+
+=== EXPERIMENT 1: benchmark  (cores visible: 1, workers: 4, backend: python, data: runs, |mag| <= 255, block = 1024) ===
+
+ n =    10,000   pool start-up (all workers answered, data shipped):    49.3 ms
+ strategy                        cpu/crit.path ms    vs A  self-speedup     result    d(.,A)
+ A  LEFT (sequential)                        2.23   1.00x            -    -418035         0
+ C0 CANON-TREE (sequential)                  2.83   0.79x            -     -34633    383402
+ B  CHUNKED-LEFT (parallel)                  0.62   3.61x        3.61x    -205789    212246
+ C  CANON-TREE  (parallel)                   0.97   2.30x        2.92x     -34633    383402
+ D  BALANCE     (parallel)                   0.26   8.55x            -      +3297    421332
+ E  RAY-GROUPED (parallel)                   0.26   8.46x            -    -418035         0
+
+ n = 1,000,000   pool start-up (all workers answered, data shipped):    60.6 ms
+ strategy                        cpu/crit.path ms    vs A  self-speedup     result    d(.,A)
+ A  LEFT (sequential)                      220.38   1.00x            -  -42501415         0
+ C0 CANON-TREE (sequential)                324.44   0.68x            -   -6185925  36315490
+ B  CHUNKED-LEFT (parallel)                 82.30   2.68x        2.68x  -21401239  21100176
+ C  CANON-TREE  (parallel)                  77.34   2.85x        4.20x   -6185925  36315490
+ D  BALANCE     (parallel)                  23.56   9.35x            -     |54584  42555999
+ E  RAY-GROUPED (parallel)                  23.82   9.25x            -  -42501415         0
+
+ cpu/crit.path = median over reps; sequential rows: process CPU time; parallel rows: slowest worker CPU time
+                 + master merge (= wall time with >= P idle cores, minus IPC).  Same clock, same statistic.
+ vs A         = speed-up over sequential LEFT; mixes kernel cost with parallelism (BALANCE's loop is simply cheaper)
+ self-speedup = like-for-like: B vs sequential LEFT, C vs sequential CANON-TREE (D has no sequential twin)
+
+=== EXPERIMENT 2: does the answer depend on the number of workers P?  (n=10,000, uniform) ===
+   P   CHUNKED-LEFT   CANON-TREE   BALANCE  RAY-GROUPED
+   1            -16          |28      |242       -16128
+   2            -14          |28      |242       -16128
+   3              0          |28      |242       -16128
+   4            -32          |28      |242       -16128
+   5            -36          |28      |242       -16128
+   8             -2          |28      |242       -16128
+  16            -18          |28      |242       -16128
+ LEFT (reference) = -16
+ CANON-TREE, BALANCE and RAY-GROUPED identical for every tested P (and power-of-two B)  [asserted]; CHUNKED-LEFT is not
+
+=== EXPERIMENT 2: does the answer depend on the number of workers P?  (n=10,000, runs) ===
+   P   CHUNKED-LEFT   CANON-TREE   BALANCE  RAY-GROUPED
+   1         -16354        -1036      +119       -16354
+   2             -6        -1036      +119       -16354
+   3         -16342        -1036      +119       -16354
+   4          -8098        -1036      +119       -16354
+   5          -9768        -1036      +119       -16354
+   8         -12276        -1036      +119       -16354
+  16         -14318        -1036      +119       -16354
+ LEFT (reference) = -16354
+ CANON-TREE, BALANCE and RAY-GROUPED identical for every tested P (and power-of-two B)  [asserted]; CHUNKED-LEFT is not
+
+=== EXPERIMENT 3: how far apart are the strategies?  (100 random inputs, n=10,000, |mag|<=9, uniform) ===
+ pair                P[differ]    mean d  median d     max d
+ TREE   vs LEFT         99.00%      97.5      68.0       552
+ CHK(4) vs LEFT         95.00%      13.9      12.0        46
+ CHK(4) vs CHK(8)       96.00%      16.0      12.0        58
+ BAL    vs LEFT        100.00%     295.1     223.0      1257
+ BAL    vs TREE        100.00%     277.8     225.0      1257
+ TUG    vs BAL         100.00%     294.2     225.0      1264
+ GROUP  vs BAL         100.00%   16399.0   16421.5     16805
+ CENTER vs BAL          47.00%       0.5       0.0         1
+ GROUP  vs TREE        100.00%   16369.1   16428.0     17382
+
+=== EXPERIMENT 3: how far apart are the strategies?  (100 random inputs, n=10,000, |mag|<=9, runs) ===
+ pair                P[differ]    mean d  median d     max d
+ TREE   vs LEFT        100.00%   15087.4   15093.0     15696
+ CHK(4) vs LEFT        100.00%    8171.4    8182.0      8758
+ CHK(4) vs CHK(8)      100.00%    4169.1    4172.0      4694
+ BAL    vs LEFT        100.00%   16535.8   16554.5     16741
+ BAL    vs TREE        100.00%    1448.4    1446.5      2139
+ TUG    vs BAL         100.00%     121.5     115.0       370
+ GROUP  vs BAL         100.00%   16535.8   16554.5     16741
+ CENTER vs BAL          49.00%       0.5       0.0         1
+ GROUP  vs TREE        100.00%   15087.4   15093.0     15696
+
+=== EXPERIMENT 4: spectrum-theorem oracle  (n=10,000, uniform, ray totals (16629, 16871, 16370), min = 16370) ===
+ strategy              result  in region  d(., Balance)  <= min(t)
+ LEFT                     -16       True            258       True
+ CHUNKED(4)               -32       True            274       True
+ CANON-TREE               |28       True            214       True
+ RAY-GROUPED           -16128       True          16370       True
+ SMALLEST-FIRST        |16612       True          16370       True
+ CENTER                  |242       True              0       True
+ BALANCE                 |242       True              0       True
+
+=== EXPERIMENT 4: spectrum-theorem oracle  (n=10,000, runs, ray totals (16792, 16473, 16673), min = 16473) ===
+ strategy              result  in region  d(., Balance)  <= min(t)
+ LEFT                  -16354       True          16473       True
+ CHUNKED(4)             -8098       True           8217       True
+ CANON-TREE             -1036       True           1155       True
+ RAY-GROUPED           -16354       True          16473       True
+ SMALLEST-FIRST        +16592       True          16473       True
+ CENTER                  +118       True              1       True
+ BALANCE                 +119      False              0       True
+
+=== EXPERIMENT 5: numpy kernels vs pure Python (single process, n=1,000,000) ===
+ kernel                  python ms  numpy ms  speed-up  equal
+ totals (D/E/F) uni           90.4      22.7      4.0x  True
+ canonical tree (C) uni      353.0      31.1     11.4x  True
+ totals (D/E/F) run           80.8       4.4     18.3x  True
+ canonical tree (C) run      326.4      28.1     11.6x  True

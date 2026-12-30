@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pleccative root explorer · Degree eight</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#172f34;background:#f5f5ee;--ink:#153b3e;--green:#006b60;--line:#dce2dc;--muted:#496164}main,header,footer{max-width:1230px;margin:auto;padding:0 30px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:18px;border-bottom:1px solid #baccc4}
+.logo{font-size:13px;font-weight:730;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.small,.cap,th{font-size:12px;color:var(--muted)}.cap,th{text-transform:uppercase;letter-spacing:.098em;font-weight:680}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.038em;line-height:1.15}
+h1{font-size:clamp(34px,4.3vw,54px);margin:23px 0 8px}h2{font-size:27px}
+.intro{max-width:925px;color:var(--muted);font-size:16px;margin-bottom:22px}
+.controls,.row,.legend,.presets,.end{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.controls{align-items:end;gap:14px;padding-bottom:16px}
+label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:610;color:var(--muted)}
+button,select{cursor:pointer;color:#163f41;background:#fff;border:1px solid #c5d3cb;font:600 13px/1.3 system-ui,sans-serif;padding:9px 13px;border-radius:7px}
+select{padding-right:25px;height:39px;max-width:100%}
+button:hover,select:hover{border-color:#157e74;background:#e6f5ef}button.active,button.primary{color:#fff;background:var(--ink);border-color:var(--ink)}
+button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #c9862e;outline-offset:2px}
+.presets{gap:5px}.push{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 327px;gap:18px}
+.box{border:1px solid var(--line);border-radius:13px;padding:21px 23px;background:#fff;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:17px}
+.stat{border-left:1px solid var(--line);padding-left:20px;display:flex;flex-direction:column;gap:3px}
+.stat:first-child{border:none;padding-left:0}
+.big{font:39px/1.21 Georgia,serif;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.warn{color:#ae471e}#graph{width:100%;display:block;overflow:visible}
+.mono,code,.values{font-family:"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums;font-size:13px}
+.legend{font-size:12px;color:var(--muted);gap:14px}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+#eq{overflow-wrap:anywhere;font-size:14px;display:block;margin:6px 0}
+#range{font-variant-numeric:tabular-nums}.end{justify-content:space-between}
+#roots{max-height:338px;overflow:auto;margin:10px -6px;padding:0 6px;scrollbar-width:thin}
+#roots button{width:100%;display:grid;grid-template-columns:31px 1fr auto;text-align:left;border:0;border-bottom:1px solid #e7ece8;border-radius:0;align-items:center;font-weight:400;padding:9px 8px}
+#roots button span:first-child{font-size:11px;color:#58716e}
+#roots .chosen{background:#e0f2ea;color:#094e48}
+#proof{word-break:break-word;background:#eff5ef;padding:12px;border-radius:7px;font-size:12px}
+#proof .mono{font-size:12px}
+#caption{margin:12px 0 14px}.fine{font-size:13px;line-height:1.5;color:var(--muted)}
+.equation{padding:13px 16px;background:#f4f6f3;margin-top:16px;border-left:3px solid var(--green)}
+.explain{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin:18px 0}
+.explain p{margin-top:11px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;margin-top:13px}
+td,th{padding:8px 0;border-top:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+footer{font-size:12px;padding-bottom:32px;color:var(--muted)}a{color:#00655c}
+@media(max-width:980px){.grid,.explain{grid-template-columns:1fr}.push{margin-left:0}#roots{max-height:225px}}
+@media(max-width:630px){header,main,footer{padding-left:12px;padding-right:12px}header .small{display:none}.box{padding:15px 13px}button,select{font-size:12px;padding:8px 9px}.controls{gap:9px}.stat{padding-left:10px}.cap,th{font-size:10px}.stats .small{display:none}.big{font-size:34px}.legend{gap:9px;font-size:11px}#eq{font-size:12px}.intro{font-size:15px}#tree{max-width:165px}}
+</style>
+<header><span class="logo"><svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32" stroke-width="3.8" fill="none" stroke-linecap="round"><path d="M4 6L16 14" stroke="#3a66b0"/><path d="M28 6L16 14" stroke="#c44b29"/><path d="M16 28V14" stroke="#008367"/></svg> Pleccative computation</span><span class="small">RESEARCH COMPANION &nbsp; / &nbsp; DEGREE 08</span></header>
+<main>
+<h1>Which roots survive a change of brackets?</h1>
+<p class="intro">Keep all nine terms fixed. Change how they combine and compare the exact roots with the changes of output ray that a uniform grid can detect.</p>
+<div class="controls">
+<div class="presets" id="presets"><button data-i="1429">Left fold</button><button data-i="0">Right fold</button><button data-i="15">One root</button><button data-i="-1">Flat Balance</button></div>
+<label>Root count<select id="filter"><option value="all">All trees</option></select></label>
+<label>Ordered bracketing<select id="tree"></select></label>
+<label>Input ray<select id="ray"><option value="0">+ Positive</option><option value="2">− Negative</option><option value="1">| Pleccative</option></select></label>
+<label class="push">Grid intervals<select id="grid"></select></label>
+</div>
+<div class="grid">
+<section class="box">
+<div class="stats" aria-live="polite">
+<div class="stat"><span class="cap">Exact roots</span><span class="big" id="n"></span><span class="small">All positive radii</span></div>
+<div class="stat"><span class="cap">Ray changes</span><span class="big" id="g"></span><span class="small">Sampled on [0, 6]</span></div>
+<div class="stat"><span class="cap">Undercount</span><span class="big warn" id="miss"></span><span class="small">Unresolved roots</span></div>
+</div>
+<div class="end"><div class="legend"><span><b style="background:#c44b29"></b>+ Positive</span><span><b style="background:#008367"></b>| Pleccative</span><span><b style="background:#3a66b0"></b>− Negative</span></div><span class="small" id="range"></span></div>
+<svg id="graph" role="img" aria-label="Output magnitude against input radius, coloured by output ray"></svg>
+<div class="end"><button class="primary" id="closest">Zoom to closest pair</button><button id="reset">Full domain</button><span class="small">○ &nbsp;Certified zero &nbsp; · &nbsp; Lines show approximate magnitude</span></div>
+<p class="fine" id="caption"></p>
+<div class="equation"><div class="cap" id="treeTitle"></div><code id="eq"></code><p class="small">Each digit is the exponent of a monomial. Each pair of parentheses combines its two children.</p></div>
+</section>
+<section class="box"><div class="end"><h2>Root index</h2><button id="csv">Save CSV</button></div>
+<p class="fine" style="margin-top:6px">Choose a radius to inspect its isolating interval and local graph.</p><div id="roots"></div><div id="proof"></div></section>
+</div>
+<div class="explain">
+<section class="box">
+<h2>One octic, three experiments</h2>
+<table><thead><tr><th>Rule</th><th>Trees</th><th>Distinct roots</th><th>Maximum</th></tr></thead><tbody>
+<tr><td>Flat Balance</td><td>—</td><td>12</td><td>12</td></tr>
+<tr><td>Fixed order</td><td>1,430</td><td>76</td><td>21</td></tr>
+<tr><td>Any order</td><td>2,027,025</td><td>286</td><td>21</td></tr>
+</tbody></table>
+<p class="fine">Counts apply to the positive input ray. “Distinct roots” counts the union across trees, while “Maximum” counts the most roots of one tree. Swapping the two children of a node leaves its value unchanged, so each unordered labelled tree counts once.</p>
+<p class="fine">At radius 1 the pooled totals are 13,309, 13,308 and 13,309. Flat Balance returns zero. Even the best binary rearrangement has magnitude 18. None of the 12 flat roots is a binary root.</p>
+</section>
+<section class="box"><h2>Reading the graph</h2>
+<p class="fine">On positive input, the three ray totals are</p>
+<div style="font-size:15px;line-height:1.8;margin:8px 0">
+<div style="color:#ab401e">+ &nbsp; 401 + 7534t³ + 5374t⁶</div>
+<div style="color:#00735b">| &nbsp;&nbsp; 1632t + 9490t⁴ + 2186t⁷</div>
+<div style="color:#325ea5">− &nbsp; 4477t² + 8255t⁵ + 577t⁸</div></div>
+<p class="fine">Binary combination adds equal rays and cancels the smaller magnitude on distinct rays. Flat Balance takes the largest total minus the runner-up. Pleccative input exchanges the two nonpositive labels. Negative input sends all terms to the positive ray.</p>
+<p class="fine">The grid counter records adjacent samples with different output rays. Zoom changes only the plot. Exact locations and ray intervals come from the saved computation. Curves use floating-point values with a compressed vertical scale.</p>
+</section></div>
+</main>
+<footer>Independent experiment for Sarthak Kanswal’s pleccative-number project · Inspired by <a href="https://zasharan2.github.io/pleccative-function-visualizer/">Zasharan2’s PER visualizer</a>. This explorer uses the Arms rules and runs offline.</footer>
+<script>
+const D=___DATA___;
+const $=id=>document.getElementById(id),colors=['#c44b29','#008367','#3a66b0'],names=['+','|','−'];
+const fmt=x=>x.toLocaleString('en-US'), label=t=>typeof t==='number'?t:'('+label(t[0])+' ⊙ '+label(t[1])+')';
+let idx=1429,ray=0,rows=[],curve,selected=-1,start=0,end=6;
+function fillTrees(){
+ let val=$('filter').value,opts=[new Option('Flat Balance',-1)];
+ D.trees.forEach((t,i)=>{if(val==='all'||D.tree_hits[i].length===+val)opts.push(new Option('#'+(i+1)+'  ·  '+D.tree_hits[i].length+' roots',i))});
+ $('tree').replaceChildren(...opts);
+}
+for(let [k,z] of D.stats.ordered)$('filter').add(new Option(k+' ('+z+' trees)',k));
+D.bins.forEach((n,i)=>$('grid').add(new Option(fmt(n),i)));$('grid').value=3;fillTrees();
+function val(t){
+ const terms=D.weights.map((w,j)=>[(j*(1+ray))%3,w*t**j]);
+ if(idx<0){
+  let p=[0,0,0];for(let [s,v] of terms)p[s]+=v;
+  p.sort((a,b)=>b-a);return p[0]-p[1];
+ }
+ function ev(b){if(typeof b==='number')return terms[b];
+ let [s,x]=ev(b[0]),[q,y]=ev(b[1]);return s===q?[s,x+y]:x>y?[s,x-y]:[q,y-x]}
+ return ev(D.trees[idx])[1];
+}
+function draw(){
+ const svg=$('graph'),w=Math.max(283,Math.floor(svg.getBoundingClientRect().width)),h=w<530?258:291;
+ const l=57,r=w-14,top=27,base=h-45;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const X=t=>l+(t-start)/(end-start)*(r-l);
+ let traces=[],max=0;
+ for(let j=0;j<=rows.length;j++){
+  let a=Math.max(start,j?rows[j-1].x:0),b=Math.min(end,j<rows.length?rows[j].x:6);
+  if(b<=a)continue;
+  let k=Math.max(36,Math.ceil((X(b)-X(a))*1.8)),seg=[];
+  for(let i=0;i<=k;i++){
+   let x=a+(b-a)*i/k;
+   let y=(i===0&&j>0&&a===rows[j-1].x)||(i===k&&j<rows.length&&b===rows[j].x)?0:val(x);
+   max=Math.max(max,y);seg.push([X(x),y]);
+  }
+  let s=curve[0][j];traces.push([colors[ray===1?(3-s)%3:s],seg]);
+ }
+ const scale=Math.min(1,max/10)||1,ceiling=Math.max(.01,Math.log1p(max/scale))*1.035;
+ const Y=y=>base-(base-top)*Math.log1p(y/scale)/ceiling;
+ let s='<g font-family="system-ui" font-size="11" fill="#486462"><text x="1" y="14">Output magnitude · compressed scale</text>';
+ for(let i=0;i<=4;i++){
+  let y=base-(base-top)*i/4,u=scale*Math.expm1(i*ceiling/4);
+  let lab=u===0?'0':u>9999||u<.01?u.toExponential(1).replace('+',''):Number(u.toPrecision(3)).toString();
+  s+='<path d="M'+l+' '+y+'H'+r+'" stroke="#dee6e1"/><text x="'+(l-7)+'" y="'+(y+4)+'" text-anchor="end">'+lab+'</text>';
+ }
+ let ticks=w<500?2:4;
+ for(let i=0;i<=ticks;i++){let u=start+i*(end-start)/ticks;
+ let prec=end-start>1?2:end-start>0.01?4:end-start>0.0001?6:9;
+ s+='<text x="'+X(u)+'" y="'+(base+18)+'" text-anchor="'+(i===0?'start':i===ticks?'end':'middle')+'">'+Number(u.toFixed(prec))+'</text>'}
+ s+='<text x="'+((r+l)/2)+'" y="'+(h-4)+'" text-anchor="middle">Input radius t</text></g>';
+ let count=0;
+ for(let [col,seg] of traces){
+ s+='<path d="M'+seg.map(([x,y])=>x.toFixed(2)+' '+Y(y).toFixed(2)).join(' L')+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round"/>'}
+ rows.forEach((row,i)=>{if(row.x>=start&&row.x<=end){
+ count++;s+='<circle cx="'+X(row.x)+'" cy="'+base+'" r="'+(selected===i?5:3.3)+'" fill="'+(selected===i?'#ffcf66':'white')+'" stroke="#153b3e" stroke-width="1.5"><title>'+row.x+'</title></circle>'}});
+ svg.innerHTML=s;$('range').textContent=count+' of '+rows.length+' roots in view';
+}
+function detail(){
+ $('roots').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('chosen',selected===i));
+ let d=rows[selected];$('proof').innerHTML=d?'<b>Root '+(selected+1)+' · rational bounds</b><div class="mono">'+d.L+' ≤ t ≤ '+d.H+'</div>'+(idx<0?'The two largest totals agree. The minimum over all binary trees is approximately '+d.min_radius.toPrecision(6)+'.':'Attained by '+fmt(d.ordered)+' ordered and '+fmt(d.free)+' unrestricted trees.'):'Select a root to see its certificate.';
+}
+function focusRoot(i,pair=false){
+ let x=rows[i].x,a=i?x-rows[i-1].x:Infinity,b=rows[i+1]?rows[i+1].x-x:Infinity;
+ let d=Math.min(a,b,.32);if(pair)d=b;
+ start=Math.max(0,x-d*(pair ? .32 : .78));end=Math.min(6,x+d*(pair?1.32:.78));
+ selected=i;detail();draw();$('roots').children[i].scrollIntoView({block:'nearest'});
+}
+function gridInfo(){
+ let z=curve[1][+$('grid').value];
+ $('n').textContent=rows.length;$('g').textContent=z;$('miss').textContent=rows.length-z;
+ $('caption').textContent=ray===2?'All nine terms lie on the positive output ray. Every evaluation agrees and stays positive.':rows.length-z?'The grid misses '+(rows.length-z)+' of '+rows.length+' roots. Several ray changes can take place between adjacent samples.':'Every root of this selection is resolved by the chosen grid.';
+}
+function pick(i){
+ idx=i;ray=+$('ray').value;
+ if(!$('tree').querySelector('option[value="'+i+'"]')){$('filter').value='all';fillTrees()}
+ $('tree').value=i;
+ document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('active',+b.dataset.i===i));
+ rows=i===-1?D.events.filter(r=>r.kind==='zero'):D.tree_hits[i].map(j=>D.candidates[j]);
+ curve=i<0?D.flat_curve:D.curves[i];
+ if(ray===2){rows=[];curve=[[0],D.bins.map(()=>0)]}
+ $('roots').replaceChildren();rows.forEach((row,j)=>{
+  let b=document.createElement('button');b.innerHTML='<span>'+String(j+1).padStart(2,'0')+'</span><span class="mono">'+row.x.toFixed(12)+'</span><span>↗</span>';b.onclick=()=>focusRoot(j);$('roots').appendChild(b)
+ });
+ $('roots').scrollTop=0;
+ $('treeTitle').textContent=i===-1?'Flat pooling rule':'Ordered tree '+(i+1)+' of 1,430';
+ $('eq').textContent=i===-1?'Balance(0, 1, 2, 3, 4, 5, 6, 7, 8)':label(D.trees[i]);
+ $('eq').nextElementSibling.textContent=i===-1?'Group the nine exponents by output ray, then subtract the runner-up from the largest total.':'Each digit is an exponent. Each ⊙ combines its two children.';
+ $('closest').disabled=rows.length<2;$('csv').disabled=rows.length===0;
+ $('reset').onclick=()=>{selected=-1;start=0;end=6;draw();detail();if(!rows.length)$('proof').textContent='No positive roots on this ray.'};
+ gridInfo();$('reset').onclick();
+}
+$('closest').onclick=()=>{let k=0;for(let i=1;i<rows.length-1;i++)if(rows[i+1].x-rows[i].x<rows[k+1].x-rows[k].x)k=i;focusRoot(k,true)};
+$('csv').onclick=()=>{
+ let lines=['tree,input_ray,root_number,approx_t,lower_rational,upper_rational',...rows.map((r,i)=>[idx<0?'Flat':idx+1,['positive','pleccative','negative'][ray],i+1,r.x,'"'+r.L+'"','"'+r.H+'"'].join(','))];
+ let url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})),a=document.createElement('a');
+ a.href=url;a.download='roots_'+(idx<0?'flat':idx+1)+'_'+ray+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+};
+$('tree').onchange=e=>pick(+e.target.value);$('filter').onchange=()=>{fillTrees();pick(+$('tree').options[1].value)};
+$('grid').onchange=gridInfo;$('ray').onchange=()=>pick(idx);
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+window.addEventListener('resize',draw);pick(idx);
+</script>
+</html>

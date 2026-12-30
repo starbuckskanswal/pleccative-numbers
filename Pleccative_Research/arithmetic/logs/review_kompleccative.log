@@ -1,0 +1,10 @@
+Prop 7.3 (explicit Cos/Sin) vs brute-force projection: mismatches 0 / 400
+Thm 5.6 / Cor 7.2 (x = R(x) (+) j*S, |x|^2 = |R|^2+|I|^2): failures 0 / 2000
+Thm 7.5 angle addition: failures 0 / 3000
+Thm 6.3 (A+jB)(C+jD) = (AC+qBD) + j(AD+BC): failures 0 / 3000
+Prop 2.4 associativity in a half-plane: failures 0 / 3000
+generic triples that are NOT associative in K: 1877 / 3000
+Prop 3.5 distributivity: failures 0 / 3000
+mu (+) mu^2 = (1.7320508075688772, 0.5)  expected (1.7320508075688772, 0.5)
+Prop 4.8 (every point = av (+) bw, v,w adjacent nine-direction rays): failures 0 / 2000
+Prop 3.3 d(x^-1,y^-1) = d(x,y)/(|x||y|): failures 0 / 2000

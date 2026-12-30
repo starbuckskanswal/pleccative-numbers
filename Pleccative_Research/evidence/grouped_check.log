@@ -1,0 +1,12 @@
+Verified 25 disjoint ray changes for the small witness.
+Verified 87 rational isolators. Correct binary64 rounding gives 74 values.
+The 13 pairs that round together all occur in cell zero.
+Simple witness: 25 disjoint signalled intervals
+Dominant witness: 87 roots after checking 1024 signed candidates
+Counts by cell: [34, 21, 13, 8, 5, 3, 2, 1]
+Smallest gap lower bound: 2.2478495538173844611963066086645E-23
+Python upper enumeration matches the certificate.
+Fresh C++ run agrees on the full histogram and ungrouped bound.
+Verified 6,920,673 grouped cases on 531 trees. Only six cyclic colourings exceed 131.
+Grouped maximum 141. All 26 orders up to reversal and ray relabelling verified.
+Fresh C++ run agrees on all grouped maxima and the distribution above 131.

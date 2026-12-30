@@ -1,0 +1,39 @@
+symmetric 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+weak_dominance_fails 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+quartic_extension 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+even_seed 76 disjoint intervals with different end rays. Missing rays {'B': 29, 'A': 47}
+symmetric: 256 square-free signed octics, 1024 candidate occurrences, 87 distinct accepted roots from 34 words.
+  roots per accepted word -> number of words {1: 13, 2: 8, 3: 5, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1}
+weak_dominance_fails: 256 square-free signed octics, 960 candidate occurrences, 87 distinct accepted roots from 34 words.
+  roots per accepted word -> number of words {1: 13, 2: 8, 3: 5, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1}
+quartic_extension: 256 square-free signed octics, 992 candidate occurrences, 87 distinct accepted roots from 34 words.
+  roots per accepted word -> number of words {1: 13, 2: 8, 3: 5, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1}
+even_seed: 256 square-free signed octics, 480 candidate occurrences, 76 distinct accepted roots from 34 words.
+  roots per accepted word -> number of words {1: 13, 2: 8, 3: 5, 4: 8}
+First and third word sequences agree: True
+All 337 isolated roots agree with the rational intervals.
+1 leaves: 3 labelled shapes, maximum 0 words, raw bound 0.
+2 leaves: 9 labelled shapes, maximum 1 words, raw bound 1.
+3 leaves: 54 labelled shapes, maximum 2 words, raw bound 3.
+4 leaves: 405 labelled shapes, maximum 3 words, raw bound 7.
+Cases before reductions: {'all': 291600, 'missing': 1224720, 'split': 116640}
+Remaining cases by type and bound: {('all', 6): 192, ('all', 7): 384, ('all', 8): 2112, ('all', 9): 1344, ('all', 10): 1920, ('all', 11): 192, ('all', 12): 384, ('missing', 4): 384, ('missing', 5): 1920, ('missing', 6): 3072, ('missing', 7): 2304, ('missing', 8): 768, ('split', 6): 384, ('split', 9): 768}
+Distinct systems: 59 table rows: 59
+degree 1: 1 ray changes, missing counts [1]
+degree 2: 3 ray changes, missing counts [1, 2]
+degree 3: 6 ray changes, missing counts [2, 4]
+degree 4: 11 ray changes, missing counts [4, 7]
+Quartic witnesses: (1/20, 8533/100000), (8533/100000, 1/10), (1/10, 1367/10000), (1367/10000, 7/50), (7/50, 1/5), (1/5, 1/3), (1/3, 1/2), (1/2, 1), (1, 3/2), (3/2, 3), (3, 8)
+Successive small term of degree 5 gives 19 roots with missing counts [12, 7, 0]
+Successive small term of degree 6 gives 32 roots with missing counts [0, 20, 12]
+Successive small term of degree 7 gives 53 roots with missing counts [20, 0, 33]
+Successive small term of degree 8 gives 87 roots with missing counts [54, 33, 0]
+Checks including 70 auxiliary two-word bounds 4200 {'none': 3906, 'abcde': 140, 'abced': 140, 'half': 14}
+Supports still admitting eight marked crossings ['01267', '01268', '01278']
+Missing-ray witness 6 7 has eight sign changes. The value at 1 is 1/1000000000000
+Missing-ray witness 6 8 has eight sign changes. The value at 1 is 1/1000000000000
+Missing-ray witness 7 8 has eight sign changes. The value at 1 is 1/1000000000000
+Upper estimates by initial exponent span: {4: 87, 5: 86, 6: 84, 7: 84, 8: 79}
+Independent signed-equation comparison: 3870 labelled trees
+All 4,200 rows cross-checked. Open cells by pass (356338, 24747)
+All commands passed.

@@ -1,0 +1,51 @@
+Wed Dec 30 05:07:33 UTC 2026
+=== check_tables.py ===
+Outside the seven folds Counter({'first zero': 96, 'opposite sides': 24})
+Cyclic cases 811 joint cases 167 score 115 24 worked example checked
+Density by exact sums 0.15087752442622374 0.150877853296597 mean 6.627877969831605 6.627892416732892
+Native timing calls 648
+Plot coordinate 16 replay -1.031582 shown True
+Plot coordinate 16 paths 0.083117 shown True
+Plot coordinate 256 replay 0.103370 shown True
+Plot coordinate 256 paths 0.104173 shown True
+Plot coordinate 4096 replay 1.196211 shown True
+Plot coordinate 4096 paths 0.140737 shown True
+Plot coordinate 16384 replay 1.731462 shown True
+Plot coordinate 16384 paths 0.159464 shown True
+Batches, break-even 256 [0.994804121194636, 1.104801487549047, 1.0032925150830427]
+Mixed threshold 5.351060370063247 [6, 8]
+Row comparisons by table {33: 7, 34: 6, 36: 6, 47: 3, 48: 8, 49: 8, 50: 7, 51: 4, 52: 12, 62: 2, 64: 7, 63: 5}
+Disagreements []
+=== check_roots.py ===
+16 printed examples, 256 strict comparisons, 1392 disjoint open cells within their respective examples
+345 certified height intervals checked from rational radii, increasing within each family. All 36 maxima agree.
+All 24 first-piece variations, both coefficient bounds and both exceptional differentiated expressions agree at 119.
+Power families {'midR': 309, 'midM': 38, 'highL': 22, 'highR': 326, 'lowR': 103, 'lowL': 13}
+lowR split {'loss': 43, '56701': 4, '56710': 6, '67801': 2, '67802': 4, '67810': 6, '67812': 16, '67820': 3, '67821': 19}
+644 rows with placeholder zero. Actual 167 joint rows by initial score {116: 52, 117: 59, 118: 30, 119: 19, 120: 7}
+356 required active subsets, five excluded subsets. Joint orders with zero retained subsets ['167230458', '167320548', '167328540', '278430615', '278430651']
+24 final estimates equal 115. The score counts only designated joint rows.
+=== check_edges.py ===
+Disjoint forced zeros, family T, degrees 3 through 8 {3: 6, 4: 11, 5: 19, 6: 32, 7: 53, 8: 87}
+Family S disjoint brackets 87 binary64 multiplicities {2: 13, 1: 61}
+Simultaneous-cut assignments with repetitions 896 largest charge 2
+Rational, zero and large-state cases 193 interval queries 75232 answers compared 225696
+All minimum block counts matched direct dynamic programming.
+=== check_reductions.py ===
+Tables 44-46, all 14 partition outputs, 14 strategy outputs with distances and 18 summaries of 100 trials agree.
+Million-step ray totals [42619200, 42643130, 42689267] first cancellation 23930
+Result -42665337 distance from left 42665492
+Left |155 distance 0 CPU times 262.65 288.63
+Tree -1687 distance 1842 CPU times 354.03 350.69
+Chunked left -427 distance 582 CPU times 67.98 64.97
+Tree -1687 distance 1842 CPU times 85.39 7.14
+Balance -46137 distance 46292 CPU times 25.46 5.12
+Ray grouped -42665337 distance 42665492 CPU times 23.13 4.84
+Table 53 differences (backend, rule, printed value, computed value, printed time, logged time) []
+All six result cells and 12 CPU statistics agree with both logs and recalculated outputs.
+Tables 1, 2 and 10, all sampling laws at four leaves, displayed Catalan and outer moment entries agree.
+Tables 3, 4, 7, 8 and 12 agree on probe winners, margins, ties, binary minima, bound tables and grid totals.
+All 9 grid sizes reproduced for 1430 ordered trees and flat evaluation. Certified gaps and first two left-fold frequencies agree.
+Tables 41 and 42 agree with the fresh hash-table implementation run, all 21 rows.
+Wed Dec 30 05:07:38 UTC 2026
+COMPLETE extra_checks

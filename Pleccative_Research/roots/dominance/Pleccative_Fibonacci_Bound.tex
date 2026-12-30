@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,pdftitle={A Fibonacci bound for binary pleccative polynomials in arbitrary term order},pdfauthor={Sarthak Kanswal}]{hyperref}
+\definecolor{pine}{RGB}{0,84,80}
+\definecolor{ocean}{RGB}{37,81,138}
+\definecolor{brick}{RGB}{162,63,25}
+\definecolor{ink}{RGB}{28,43,54}
+\definecolor{slate}{RGB}{71,88,99}
+\definecolor{pale}{RGB}{235,245,243}
+\newcommand{\N}[1]{\textcolor{pine}{\textbf{#1}}}
+\newcommand{\gap}{\mathcal I}
+\newcommand{\mn}[1]{\lVert #1\rVert}
+\newcommand{\Rays}{\mathcal R}
+\newcommand{\A}{\textcolor{brick}{A}}
+\newcommand{\B}{\textcolor{ocean}{B}}
+\newcommand{\C}{\textcolor{pine}{C}}
+\newcommand{\secname}[2]{\par\noindent{\small\sffamily\bfseries\color{pine}#1}\quad{\Large\bfseries #2}\par\vspace{7pt}}
+\newcommand{\smhead}[1]{\par\medskip\noindent{\bfseries\color{pine}#1}\quad}
+\newcommand{\eqt}[1]{\text{\ttfamily #1}}
+\newcommand{\qend}{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\mynote}[1]{\par\vspace{5pt}\noindent{\small\color{slate}#1\par}}
+\newcommand{\ket}[1]{\mathsf{#1}}
+\newcommand{\dash}{\textendash}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Sarthak Kanswal}
+\fancyhead[R]{\sffamily\small\color{slate}Binary pleccative polynomials}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research note \enspace$\cdot$\enspace 29 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{pine}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\bfseries\small\color{pine}RESEARCH NOTE\quad / \quad REAL ROOTS AND BINARY TREES}\par
+\vspace{8pt}
+\noindent{\LARGE\bfseries A Fibonacci bound for binary pleccative\\[4pt]polynomials in arbitrary term order\par}
+\vspace{6pt}\noindent{\large Sarthak Kanswal}\par
+\noindent{\small\color{slate}29 December 2026 \enspace$\cdot$\enspace Draft for mathematical review}\par
+\vspace{6pt}\hrule\vspace{5pt}
+\noindent\textbf{Abstract.}
+Consider $n$ terms of distinct powers on three rays, combined along a full binary tree. Suppose that each term reaches at least the sum of the other lengths at some positive radius. I prove a sharp bound of $F_{n+2}-2$ distinct positive zeros for arbitrary leaf orders and bracketings. Equality requires a nested sequence of intervals of exponents. For nine terms the upper bound is 87, and exactly 16 tree and ray assignments can attain it up to the symmetries specified below. A separate calculation counts roots for every positive leading coefficient in 36 fixed families, including examples outside the dominance hypothesis.
+
+\medskip
+\secname{1}{The problem and the scope of the bound}
+\noindent The three rays $\Rays=\{A,B,C\}$ share a single zero. They represent the positive, negative and pleccative signs. For $r\in\Rays$, write $r(x)$ for length $x>0$ on ray $r$. On a common ray the operation $\oplus$ adds lengths. On different rays it keeps the excess on the longer ray, giving zero in a tie. Zero is neutral. This is the community's binary addition rule \cite{wiki}. In particular,
+\[
+ (A(1)\oplus B(1))\oplus C(1)=C(1),\qquad
+ A(1)\oplus(B(1)\oplus C(1))=A(1).
+\]
+Fix one input ray. Choose integers $0\le p_0<\dots<p_{n-1}$, weights $w_i>0$ and ray labels $c_i$. The $i$th leaf is $c_i(a_i(t))$ with $a_i(t)=w_it^{p_i}$ for $t>0$. The tree, leaf assignment and weights stay fixed as $t$ varies. Count each radius with output zero once. The formulation requires no further choice of multiplication.
+
+\smhead{Weak dominance.}For every $i$ require a point $s_i>0$ at which
+\begin{equation}
+       a_i(s_i)\ \ge\ \sum_{k\ne i}a_k(s_i).
+       \label{eq:dom}
+\end{equation}
+This is the central-index condition on the nonzero terms \cite{central}. Set $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$.
+
+\smhead{Theorem 1.}Under \eqref{eq:dom}, any full binary tree on the $n$ leaves has at most
+\[
+                      \boxed{G_n=F_{n+2}-2}
+\]
+distinct positive zeros. For every choice of powers this bound is attained by some strictly dominant weights and ray labels. The proof allows arbitrary power order, gaps in the powers and equality in \eqref{eq:dom}.
+
+\noindent Write $B_8$ for the largest count in degree eight, allowing arbitrary weights, missing lower powers, labels and trees. The conjecture $B_8=87$ remains open. A counterexample would have to contain a term that stays strictly below the sum of all the others for every $t>0$. Section 7 gives a reason this remaining case matters.
+
+\newpage
+\secname{2}{One crossing between successive dominance points}
+\noindent A subtree has continuous output in the metric given by distance along a ray or through the common origin. Its length is piecewise a signed sum of its leaf lengths. There are finitely many pieces. Indeed a comparison can change only at a zero of one of finitely many nonzero polynomials, since the exponents are distinct. The output length lies between zero and the sum of all input lengths, and is at least any one input length minus the sum of the others. These inequalities follow by induction at the last addition.
+
+Choose $s_0,s_{n-1}$ with strict dominance at the ends and, for an interior index, choose a point of strict dominance if one exists. For $i<k$, the ratio $a_k/a_i$ is strictly increasing. Comparing it at the two witnesses gives $s_i<s_k$. For $n=2$ the strict extreme witnesses suffice. The one-leaf case is immediate. No zero lies outside $[s_0,s_{n-1}]$ by strict dominance of the extreme powers on the two tails.
+
+\smhead{Lemma 2.}On $I_j=[s_j,s_{j+1}]$, take a signed sum of any subset of the terms containing $a_j$ and $a_{j+1}$ with coefficients $+1$ and $-1$, respectively. It has at most one zero on $I_j$. If there is a zero, the sign is positive immediately before it and negative immediately after it, wherever those sides lie in $I_j$.
+
+\smhead{Proof.}First suppose the sum is nonzero at the dominance points of all its included terms. Its sign there equals the coefficient of the corresponding term. Each sign change in increasing exponent order forces a distinct positive root between the two corresponding witnesses. Descartes' rule counts multiplicity and gives the same number as an upper bound \cite{descartes}. The forced roots are therefore simple and exhaustive.
+
+If a sum vanishes at an included witness $s_i$, every term must be present and all signs except the $i$th must be opposite to its sign. The index $i$ is interior. By the choice of $s_i$, $a_i-\sum_{k\ne i}a_k$ is nonpositive everywhere and vanishes there. Thus the zero has multiplicity at least two. There are exactly two sign changes, so this is its only positive zero. For the prescribed opposite signs it must be $i=j$ or $i=j+1$, giving the asserted one-sided sign.\qend
+
+The same conclusion holds for any continuous function on a subinterval of $I_j$ made of finitely many such pieces. Each zero has the specified signs on the available sides. Two successive zeros would require another zero between them.
+
+\smhead{Protection of the adjacent leaves.}Put $a=a_j$, $b=a_{j+1}$, $L=\sum_{k<j}a_k$ and $R=\sum_{k>j+1}a_k$. Throughout $I_j$,
+\begin{equation}
+                L<a,\qquad R<b,\qquad L+R<a+b. \label{eq:protect}
+\end{equation}
+Indeed $L/a$ is nonincreasing and starts below one because $b>0$ at $s_j$. Likewise $R/b$ is nondecreasing and ends below one. At a root, the path from $a$ to its first meeting with $b$ cannot lose the ray of $a$ or reach zero before that meeting.
+
+To see this, suppose the first loss occurs against a sibling of length $u$. Write $E_1$ for the sum of the other leaf lengths already joined to $a$, and $E_2$ for the sum in this sibling. The incoming length $v$ on the ray of $a$ satisfies $v\ge a-E_1$. The new output has length $u-v\le E_1+E_2-a$. Replacing that subtree by its output therefore leaves at most
+\[
+            (L+R-E_1-E_2)+(E_1+E_2-a)=L+R-a<b
+\]
+in total outside the leaf $b$. This precludes a root. The argument for $b$ is identical.
+
+\newpage
+\secname{3}{Tracking pairs of rays through the tree}
+\noindent Let $J$ be the lowest common ancestor of leaves $j$ and $j+1$. At a root in $I_j$ the two rays meeting at $J$ must differ. Otherwise the protected lengths add, leaving a strict excess by \eqref{eq:protect} after all the remaining leaves are allowed for. Write these rays as $U,V$. For a three-ray value $Y$, define the continuous real function
+\[
+ g_U(Y)=
+ \begin{cases}
+  \mn{Y},&Y\text{ on }U,\\
+  -\mn{Y},&Y\text{ on another ray},\\
+  0,&Y=0.
+ \end{cases}
+\]
+At every possible root the protected length on the first path equals $a+\sum g_U(Y)$ over its sibling subtrees below $J$. The second equals $b+\sum g_V(Z)$. Subtract the second expression from the first and call the resulting continuous function $f$. Represent its positive values on $U$ and negative values on $V$ with their absolute lengths. This description at $J$ is exact at every possible root. Its values elsewhere may include extra candidates, which only increase an upper count.
+
+\smhead{Lemma 3.}Suppose such a representation on an interval uses a continuous signed function $f$ of the kind in Lemma 2, with positive ray $U$ and negative ray $V$. Adding one sibling subtree $Y(t)$ gives a cover by at most two representations of the same kind. If two are needed their unordered pairs of rays are distinct. A sibling of fixed nonzero ray $r$ leaves the pair unchanged when $r\in\{U,V\}$, and otherwise allows the two pairs $\{U,r\}$ and $\{r,V\}$.
+
+\smhead{Proof.}The portions $f\ge0$ and $f\le0$ are intervals. On them use, respectively,
+\[
+           f_+=f+g_U(Y),\qquad f_-=f-g_V(Y).
+\]
+Both satisfy Lemma 2 on their own intervals, because the sibling contributes a disjoint set of signed terms. On the first portion, positive $f_+$ gives output on $U$. Where $f_+<0$ the ray of $Y$ wins. This negative set is an interval ending at the right side of the portion, and $Y$ cannot vanish there. Its winning ray is therefore constant. On the second portion the corresponding winning set for $Y$ is $f_->0$, an interval at the left side. If $f$ has no zero, one portion suffices.
+
+If $f(z)=0$ and $Y(z)$ is zero or on $U$ or $V$, the two formulas agree at $z$. A win by $Y$ anywhere on the first portion forces $f_+(z)<0$, since a later zero is impossible by Lemma 2. Thus $Y(z)$ is on $V$ and the entire winning set has ray $V$. On the second portion a win similarly forces $f_-(z)>0$ and ray $U$. The formulas glue into one representation on $\{U,V\}$. If $Y(z)$ is on the third ray $W$, the two portions give the pairs $\{U,W\}$ and $\{W,V\}$. This also proves the fixed-ray statement, allowing an empty portion to be dropped.\qend
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},ar/.style={-{Stealth[length=2mm]},draw=slate,thick}]
+\node at (0,0) (a) {$\{U,V\}$};
+\node at (4.4,0) (b) {$\{U,V\}$};
+\draw[ar] (a)--node[above]{$r=U$ or $V$}(b);
+\node at (7.0,0) (c) {$\{U,V\}$};
+\node at (11.8,.40) (d) {$\{U,W\}$};
+\node at (11.8,-.40) (e) {$\{W,V\}$};
+\draw[ar] (c)--node[above]{$r=W$}(d);
+\draw[ar] (c)--(e);
+\end{tikzpicture}
+\end{center}
+\mynote{Figure 1. A single added ray preserves a pair or introduces the missing ray in two new pairs. A variable sibling can make a different choice on each interval.}
+
+\newpage
+\secname{4}{Summing the bounds without ordering the tree}
+\noindent For one gap start at $J$ with one representation. Record its pair by the ray it omits. Let $N$ bound the total number of representations and $M$ bound the number missing any particular ray. Start with $(N,M)=(1,1)$. Each final representation costs at most one root by Lemma 2. Even if a gap includes a zero at a shared endpoint, counting it in both adjacent gaps only increases the estimate.
+
+For a singleton sibling on ray $r$, write $v_i$ for the current count missing $i$. Lemma 3 gives the upper update
+\begin{equation}
+             v'_r=0,\qquad v'_i=v_i+v_r\quad(i\ne r).
+             \label{eq:colors}
+\end{equation}
+Consequently $(N',M')=(N+M,N)$ is valid. For any larger sibling use $(2N,N)$, because each old representation produces at most two, with at most one missing a specified ray. This last step allows arbitrary mixtures of higher and lower powers in that sibling.
+
+\smhead{The global count.}For any subtree with index set $S$ of size $m$, count just the original adjacent pairs $j,j+1$ both in $S$. Let $k(S)$ be their number. Sum the estimates $N$ and $M$ up to this subtree's root over these gaps to get $P(S)$ and $Q(S)$. Set $X=P-k$, $Y=Q-k$. The induction claims
+\begin{equation}
+           X\le F_{m+2}-m-1,\qquad Y\le F_{m+1}-m .
+           \label{eq:ind}
+\end{equation}
+Both bounds are zero on a leaf. For child sets $A,B$ of sizes $a,b$, each pair first meeting at this node contributes $(1,1)$ and disappears from the excess counts. The remaining pairs give
+\[
+ Y(S)=X(A)+X(B),\qquad
+ X(S)=X(A)+X(B)+D(A,b)+D(B,a),
+\]
+where $D(A,1)=Q(A)$ and $D(A,b)=P(A)$ for $b\ge2$. These equations refer to the estimates defined by the updates above.
+
+For $Y$ the inductive bound is $F_{a+2}+F_{b+2}-m-2\le F_{m+1}-m$. Indeed, the sum of two Fibonacci numbers of fixed index sum is largest at the permitted extremes, by their nondecreasing successive differences. If $a=1$, then $X(S)=X(B)+Q(B)$. Using $k(B)\le b-1$ gives
+\[
+ X(S)\le F_{b+2}-b-1+F_{b+1}-1=F_{m+2}-m-1.
+\]
+The case $b=1$ is symmetric. For $a,b\ge2$ the estimate is strictly smaller,
+\[
+ X(S)\le 2F_{a+2}+2F_{b+2}-m-6
+        \le 2F_m-m < F_{m+2}-m-1,
+\]
+since $F_{m-1}>1$ for $m\ge4$. At the whole tree $k=n-1$, giving $P\le F_{n+2}-2$.
+
+\smhead{Equality restriction.}Equality requires a singleton child at the root. The larger child must satisfy $k(B)=b-1$, so its indices are consecutive. The removed leaf is therefore an endpoint of the index interval. Equality in the bound for $X(B)$ is required as well. Repetition down the tree shows that every removal, until two leaves remain, deletes the least or greatest remaining index.\qend
+
+\newpage
+\secname{5}{Attainment and the equality criterion}
+\noindent A tree satisfying the equality restriction can be built from two adjacent indices by adding one extreme index at a time. Each addition joins the entire preceding expression to one new leaf. Call this an \emph{endpoint fold}. The labels need not follow the order of the powers.
+
+\smhead{Proposition 4.}For an endpoint fold with specified labels and powers, the following calculation gives its exact maximum over weakly dominant weights. Start with $v_A=v_B=v_C=0$. For the first two terms, add one to the entry for their missing ray if their rays differ. At every later step with new ray $r$, carry out both operations below.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\topsep}{1pt}
+\item Replace the three entries simultaneously according to \eqref{eq:colors}.
+\item Let $s$ be the ray of the old boundary leaf next to the newly added power in exponent order. If $s\ne r$, add one to the entry for the ray outside $\{r,s\}$.
+\end{enumerate}
+The answer is $\sum_i v_i$. Strictly dominant weights suffice to attain it.
+
+\smhead{Proof.}For each adjacent gap the first meeting of its leaves creates one pair when their labels differ, and none otherwise. All subsequent siblings are singletons. Summing \eqref{eq:colors} over the existing gaps, and then accounting for the newly created gap, gives precisely the two operations and proves the upper bound.
+
+For the lower bound, record a finite increasing list of radii with nonzero output. Call a change between two successive recorded rays a transition, and index it by the ray omitted. Every transition forces a zero in its own open interval by continuity. Start with probes near zero and infinity for the first two terms. Their outputs have the required extreme labels. At every step, insert one actual zero in each current transition interval as an additional probe. Now add the new term with a sufficiently small positive weight. All old nonzero probes retain their labels, and all inserted probes have the new ray $r$. A transition involving $r$ contributes one transition of its old type. A transition omitting $r$ contributes two of distinct types. This is \eqref{eq:colors}.
+
+The new extreme power dominates sufficiently far out on its end of the axis. Add a probe there, giving exactly the second operation. The finite strict dominance inequalities for the old terms persist for small enough weight, and the new term has a strict witness of its own. This proves attainment by induction.\qend
+
+\smhead{Sharpness of Theorem 1.}In increasing power order take the rays $A,B,C,A,B,C,\ldots$. After $m\ge2$ leaves the current ray has missing count zero. The next cyclic ray has count $M_m=F_{m+1}-1$, and the sum is $G_m=F_{m+2}-2$. For two leaves these values are both one. The update gives $G_{m+1}=G_m+M_m+1$ and $M_{m+1}=G_m+1$ on the following cyclic ray, proving the claim.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Number of nonzero terms $n$ &2&3&4&5&6&7&8&9\\
+Sharp bound $G_n$ &1&3&6&11&19&32&53&87\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\secname{6}{Which octics can attain 87 under dominance?}
+\noindent Fix powers $0,\ldots,8$. Exchanging the two children of any node does not change the expression. With this convention there are $15!!=2{,}027{,}025$ rooted full binary trees on the nine distinct powers. Indeed, adding a labelled leaf to a tree with $m$ leaves permits subdivision of any of its $2m-2$ edges or insertion above its root. This gives the factor $2m-1$.
+
+Section 4 leaves $2^7=128$ possible endpoint folds. Read each code from the root toward the innermost pair. The letter \texttt{L} removes the smallest remaining power and \texttt{R} the largest. Order the final two powers increasingly. Their labels must differ, so rename these $A,B$. Reversing the removal sequence now gives the full fold order.
+
+For each code, Proposition 4 tests $3^7$ assignments of the remaining labels. Of the $279{,}936$ normalized assignments, precisely the 16 listed below have score 87. They give 96 assignments with the three ray names restored. Each assignment admits suitable weights.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Removal code & Fold order & Rays in fold order & Weights specified by $b_0,\ldots,b_8$\\
+\midrule
+\ttfamily LLLLLLL & 786543210 & ABCBACBAC & $112,84,60,40,24,12,4,0,0$\\
+\ttfamily LLLLLRR & 567843210 & ABCABCABC & $125,92,63,38,17,0,0,4,12$\\
+\ttfamily LLRRRLL & 453267810 & ABCBACBAC & $246,127,12,4,0,0,17,38,63$\\
+\ttfamily LLRRRRR & 234567810 & ABCABCABC & $140,68,0,0,4,12,24,40,60$\\
+\ttfamily LRLLLLL & 675432180 & ABCBACBAC & $237,60,40,24,12,4,0,0,68$\\
+\ttfamily LRLLLRR & 456732180 & ABCABCABC & $336,63,38,17,0,0,4,12,127$\\
+\ttfamily LRRRRLL & 342156780 & ABCBACBAC & $165,12,4,0,0,17,38,63,92$\\
+\ttfamily LRRRRRR & 123456780 & ABCABCABC & $93,0,0,4,12,24,40,60,84$\\
+\addlinespace[3pt]
+\ttfamily RLLLLLL & 675432108 & ABCBACBAC & $84,60,40,24,12,4,0,0,93$\\
+\ttfamily RLLLLRR & 456732108 & ABCABCABC & $92,63,38,17,0,0,4,12,165$\\
+\ttfamily RLRRRLL & 342156708 & ABCBACBAC & $127,12,4,0,0,17,38,63,336$\\
+\ttfamily RLRRRRR & 123456708 & ABCABCABC & $68,0,0,4,12,24,40,60,237$\\
+\ttfamily RRLLLLL & 564321078 & ABCBACBAC & $60,40,24,12,4,0,0,68,140$\\
+\ttfamily RRLLLRR & 345621078 & ABCABCABC & $63,38,17,0,0,4,12,127,246$\\
+\ttfamily RRRRRLL & 231045678 & ABCBACBAC & $12,4,0,0,17,38,63,92,125$\\
+\ttfamily RRRRRRR & 012345678 & ABCABCABC & $0,0,4,12,24,40,60,84,112$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\mynote{Table 1. Each digit of the fold order is one exponent. The term of power $i$ has weight $2^{-b_i}$, with $b_i$ indexed in ascending exponent order. Power reversal is retained as a separate assignment.}
+
+\smhead{Exact witnesses.}For every row let $\theta_j=b_{j+1}-b_j$. At $2^{\theta_j-1}$ and $2^{\theta_j+1}$ direct integer comparisons verify strict dominance of terms $j$ and $j+1$, respectively. The file \texttt{root\_brackets.csv} supplies 87 disjoint open intervals for each row. The verifier evaluates the actual binary fold at both dyadic endpoints and checks that the two nonzero rays differ. Thus 1,392 intervals certify the lower counts, independently of the formula used to find them. Theorem 1 supplies the upper bound.
+
+\newpage
+\secname{7}{Allowing an arbitrary final coefficient}
+\noindent The dominance theorem leaves some extremal examples uncovered. The following result varies a coefficient over the whole positive axis. It applies to the three specified prefixes only.
+
+Use powers $0,\ldots,d-1$ in increasing order, with the successive rays $A,B,C,A,B,C,\ldots$ and a left fold. Take the first $d$ entries of one of the following lists, in ascending power order.
+\begin{align*}
+ S&=(1,300,18000,216000,486000,216000,18000,300),\\
+ T&=(4000,4000,800,41,2^{-16},2^{-48},2^{-96},2^{-160}),\\
+ U&=(1,10,21,10,1,2^{-16},2^{-48},2^{-96}).
+\end{align*}
+Append a single term $r(\lambda t^d)$ to the whole prefix, with $r$ any ray and $\lambda>0$. For $T$, the third monomial is below the sum of its neighbours everywhere, since $4000t+41t^3\ge2\sqrt{164000}\,t^2>800t^2$. For $U$, $1+10t+10t^3+t^4\ge22t^2>21t^2$. Thus neither list can meet \eqref{eq:dom} for the degrees considered.
+
+\smhead{Proposition 5 (computer-assisted).}For each prefix the number of distinct positive roots is nonincreasing in $\lambda$. Its maximum over all $\lambda>0$ is as follows, with the same table for each of $S,T,U$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Added power $d$ &5&6&7&8\\
+\midrule
+Final ray $A$ &16&\textbf{32}&32&74\\
+Final ray $B$ &11&27&\textbf{53}&53\\
+Final ray $C$ &\textbf{19}&19&45&\textbf{87}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\mynote{Table 2. Bold entries continue the cyclic ray order. In particular, for the given quartic prefixes the sixth term has arbitrary positive coefficient and arbitrary ray.}
+
+\smhead{Counting by height.}Let $L(t)$ be the prefix length and put $H(t)=L(t)/t^d$. A zero is an intersection with height $\lambda$ on a portion where the prefix ray differs from $r$. Section 8 certifies the following shape for all twelve functions $H$. The first portion has ray $A$ and decreases strictly from infinity to zero. Every remaining portion of positive height starts at zero, increases strictly to one maximum and decreases strictly to zero, possibly in the limit at infinity. Each such portion lies on one ray.
+
+Write $(h_i,s_i)$ for these maxima and their rays. Including the exact parameter values at which two roots coincide, the count is
+\begin{equation}
+ N_r(\lambda)=\mathbf 1_{\{r\ne A\}}+
+ \sum_{i:s_i\ne r}\left(2\mathbf 1_{\{\lambda<h_i\}}+\mathbf 1_{\{\lambda=h_i\}}\right).
+ \label{eq:levels}
+\end{equation}
+This proves monotonicity. All maxima are positive, so the table is attained by taking $\lambda$ below the smallest relevant maximum. Formula \eqref{eq:levels} applies at every positive level.
+
+\smhead{The sixth term.}With $d=5$ and $r=C$, each of the three quartic prefixes attains 19 zeros exactly for $0<\lambda<\lambda_*$. The first critical values $\lambda_*$ for $S,T,U$ are approximately $305739.8372$, $1.4197042\times10^{-12}$ and $0.0284201371$, respectively. Each falls to 18 distinct zeros at its first critical value and to 17 immediately above it.
+
+\newpage
+\secname{8}{Certificates and the remaining question}
+\noindent A comparison change in a prefix of powers $0,\ldots,j$ requires a zero of a signed polynomial $P_j=\sum_{i=0}^j\epsilon_i w_i t^i$. On a piece where the final prefix length is $P_{d-1}$, the sign of $H'$ is the sign of $tP'_{d-1}-dP_{d-1}$. Enumerate the signed polynomials for $1\le j<d$ and the final derivative polynomials, fixing the constant sign up to global reversal. Their positive roots contain all possible changes of formula or monotonicity.
+
+\texttt{last\_coefficient.py} uses Sturm sequences to count positive roots of each candidate, checks square-freeness, and exhibits as many distinct dyadic zeros or disjoint sign-changing brackets as that count. A shared bracket requires a common zero certified by a polynomial greatest common divisor. Rational probes between consecutive cuts determine the actual ray and derivative sign by the binary rule. Consecutive identical states merge by continuity. A ray change occurs at zero length. Each change on one ray is from increasing to decreasing. These tests certify the shape used in \eqref{eq:levels}.
+
+Across the twelve calculations the program checks 2,136 polynomial occurrences, 5,812 positive root occurrences and 5,808 distinct cuts summed over the calculations. It encloses the 345 maxima in \texttt{critical\_values.csv}. On a cut bracket $[l,u]$ the change from $L(l)$ is bounded by $\sum_i w_i(u^i-l^i)$. Indeed, adding a fixed term is nonexpansive in the three-ray metric. On a ray the image path has speed one, and a path between rays goes through the origin. Varying one leaf at a time gives the stated bound. Dividing by the bounds on $t^d$ gives certified height intervals.
+
+\smhead{Example.}Use $S$, $d=8$ and $r=C$. The first loss of roots occurs at a coefficient $\lambda_*$ satisfying
+\[
+                1.411335916499348 < \lambda_* < 1.411335916499349 .
+\]
+There are 87 roots for $0<\lambda<\lambda_*$, 86 at $\lambda_*$, and 85 just above. The next change occurs near $6.381735$.
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=.39cm,font=\footnotesize]
+\draw[slate,->] (0,0)--(10,0) node[right]{$\lambda$};
+\draw[slate,->] (0,0)--(0,6.7);
+\foreach \h/\labely in {1/83,2/84,3/85,4/86,5/87}{
+ \draw[slate] (-.07,\h)--(0,\h) node[left=2pt]{\labely};
+ \draw[slate!17] (0,\h)--(9.5,\h);}
+\foreach \t/\lab in {1.411336/1.4113,6.381735/6.3817}{
+ \draw[slate,densely dashed] (\t,0)--(\t,5.5);
+ \node[below] at (\t,0) {\lab};}
+\draw[pine,very thick] (0,5)--(1.411336,5) (1.411336,3)--(6.381735,3) (6.381735,1)--(9.5,1);
+\foreach \u/\v in {0/5,1.411336/5,1.411336/3,6.381735/3,6.381735/1}
+ \draw[pine,thick,fill=white] (\u,\v) circle(2.1pt);
+\fill[brick] (1.411336,4) circle(2.4pt) (6.381735,2) circle(2.4pt);
+\node[anchor=west] at (.18,6) {$N_C(\lambda)$};
+\end{tikzpicture}
+\end{center}
+\mynote{Figure 2. The first two changes in the octic count. Filled points count the merged root once.}
+
+\smhead{Open question.}Can any single binary expression with powers drawn from $0,\ldots,8$ have at least 88 distinct positive zeros on one input ray? Theorem 1 excludes every weakly dominant support. The fixed-prefix calculations exclude further families, while allowing several weights to vary together outside dominance remains unresolved.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize References}
+\begin{thebibliography}{3}\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{wiki} Pleccative community. \href{https://www.shovel.one/u/pleccative/w/pleccative}{\emph{Pleccative}}. Shovel wiki, arithmetic and formal construction.
+\bibitem{central} J. Forsg{\aa}rd, D. Novikov and B. Shapiro. \href{https://arxiv.org/abs/1510.03257}{\emph{A tropical analog of Descartes' rule of signs}}. 2015, equation (1).
+\bibitem{descartes} V. P. Kostov. \href{https://arxiv.org/abs/1708.05530}{\emph{Polynomials, sign patterns and Descartes' rule of signs}}. 2017.
+\end{thebibliography}
+\endgroup
+\end{document}

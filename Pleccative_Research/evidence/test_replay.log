@@ -1,0 +1,16 @@
+K3,3 with 9 edges: Euler characteristic frequencies {0: 40, -2: 24}
+K3,3 with 8 edges: Euler characteristic frequencies {0: 14, 2: 2}
+test_algebra_checks.py {'passed': 5, 'replacement_passed': 1}
+test_compiler_review.py {'passed': 17}
+test_extensions.py {'passed': 18}
+test_hash_ext.py {'passed': 8}
+test_hash_review.py {'passed': 12}
+test_multicore_tools.py {'passed': 5}
+test_numpy.py {'passed': 18}
+test_parallel_review.py {'passed': 39}
+test_psi.py {'passed': 8}
+test_requirements.py {'passed': 60}
+test_round6.py {'passed': 27}
+test_round7.py {'passed': 30}
+test_theory.py {'passed': 16}
+TOTAL {'passed': 263, 'replacement_passed': 1}

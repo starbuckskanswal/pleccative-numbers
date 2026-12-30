@@ -1,0 +1,36 @@
+--- a/manuscript/Positive_Negative_Pleccative_Integrated.tex
++++ b/manuscript/Positive_Negative_Pleccative_Integrated.tex
+@@ -22,3 +22,3 @@
+ \newtheorem{conjecture}[theorem]{Conjecture}
+-\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible,keepspaces=true,showstringspaces=false}
++\lstset{keywordstyle=\mdseries,basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible,keepspaces=true,showstringspaces=false}
+ \definecolor{slate}{RGB}{71,88,99}
+@@ -3768,3 +3768,3 @@
+ 
+-The C++17 benchmark used GCC 14.2.0, \texttt{-O3} and OpenMP on an AMD EPYC 9V74 guest with nine available logical processors. The pseudorandom generator is the 32-bit Mersenne Twister in the C++ standard library, seeded with 2026 for the uniform word. The sampler rejects the largest 32-bit value before reducing modulo three. For length $b$, the sampler seeds a separate generator with $9173+b$ and take each output modulo $65537-b$ as a start position. This reproduces the same intervals for every method. Static scheduling partitions the queries across one or four threads. Every query starts at zero.
++The C++17 benchmark used GCC 14.2.0, \texttt{-O3} and OpenMP on an AMD EPYC 9V74 guest with nine available logical processors. The pseudorandom generator is the 32-bit Mersenne Twister in the C++ standard library, seeded with 2026 for the uniform word. The sampler rejects the largest 32-bit value before reducing modulo three. For length $b$, the sampler seeds a separate generator with $9173+b$ and takes each output modulo $65537-b$ as a start position. This reproduces the same intervals for every method. Static scheduling partitions the queries across one or four threads. Every query starts at zero.
+ 
+@@ -3858,3 +3858,3 @@
+ Balance & Worker maximum plus merge &25.46&5.12&$-46137$\\
+-Ray grouped & Worker maximum plus merge &23.13&4.84&$-42665492$\\\bottomrule
++Ray grouped & Worker maximum plus merge &23.13&4.84&$-42665337$\\\bottomrule
+ \end{tabular}\end{table}
+@@ -4572,3 +4572,3 @@
+ \bibitem{janson} S. Janson, Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation, \emph{Probability Surveys} \textbf{9} (2012), 103--252. \href{https://arxiv.org/abs/1112.0510}{arXiv:1112.0510}.
+-\bibitem{markov} University of Arizona, \emph{Markov Chains}, Chapter 7, Section 7.2, Theorems 6--7. \href{https://archive.math.arizona.edu/tgk/mc/book_chap7.pdf}{Lecture notes}.
++\bibitem{markov} T. Kennedy, \emph{Monte Carlo Methods}, University of Arizona, 2016. Chapter 7, Markov chain background, Section 7.2, Theorems 6--7. \href{https://archive.math.arizona.edu/tgk/mc/book_chap7.pdf}{Lecture notes}.
+ \bibitem{flajolet} P. Flajolet and A. Odlyzko, Singularity analysis of generating functions, \emph{SIAM Journal on Discrete Mathematics} \textbf{3} (1990), 216--240. \href{https://doi.org/10.1137/0403019}{doi:10.1137/0403019}.
+--- a/roots/bound115/README.md
++++ b/roots/bound115/README.md
+@@ -40,3 +40,3 @@
+ - outside.csv has one line per residual labelled tree and power order. Each capital letter is a leaf and each pair of parentheses is one addition.
+-- cyclic.csv has one line per residual power order of ABCABCABC. The screen column gives its preliminary bound. The final three columns are populated only where a joint active-set test is needed. Blank cells indicate that an earlier inequality suffices. A retained active set need not be realizable.
++- cyclic.csv has one line per residual power order of ABCABCABC. The screen column gives its preliminary bound. Select the 167 rows with `method_D_positive` equal to `joint inequalities` before interpreting the last three columns. In the 644 other rows the two score fields are blank and the retained-set count is zero by default. Among the 167 tested rows, five have no retained subsets and a blank final score. In those five rows the initial score is present. A retained active set need not be realizable.
+ - In multipliers.json a key joins the nine powers and the indices of active blocks with an underscore. The three tails have signs +--+, +-+- and +-++ in that order. A chain record gives its deletion positions and the proofs for its nontrivial partial sums. Each proof stores a positive denominator and the pairs of constraint index and positive multiplier. Indices start at zero. An empty object means the ordinary half-axis and terminal-sign bounds suffice. An entry named “empty” proves a contradiction to a required strict inequality.
+--- a/roots/bound115/ceiling.py
++++ b/roots/bound115/ceiling.py
+@@ -1,3 +1,3 @@
+ """Verify two examples of remaining work at cutoff 114 in the discussion.
+-Run check.py first to regenerate and validate all entries of cyclic.csv.
++Run check.py first to recompute all entries and compare them with cyclic.csv.
+ The output is a partial diagnostic, not a new upper bound.

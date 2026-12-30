@@ -1,0 +1,770 @@
+[
+ {
+  "colours": "ABACBACBAC",
+  "events": "CCCCCBAAAAACBBBB",
+  "winners": "ABABABCBCBCACAC",
+  "roots": 14,
+  "lower_swaps": [
+   6,
+   12
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BAC",
+    "limits": [
+     5,
+     5,
+     5
+    ],
+    "count": 27,
+    "words": [
+     "BACCCCAAAACBBBB",
+     "BACCCCAAABCABBB",
+     "BACCCCAACBAABBB",
+     "BACCCCABCAAABBB",
+     "BACCCCCBAAAABBB",
+     "CABCCCAAAACBBBB",
+     "CABCCCAAABCABBB",
+     "CABCCCAACBAABBB",
+     "CABCCCABCAAABBB",
+     "CABCCCCBAAAABBB",
+     "CCBACCAAAACBBBB",
+     "CCBACCAAABCABBB",
+     "CCBACCAACBAABBB",
+     "CCBACCABCAAABBB",
+     "CCBACCCBAAAABBB",
+     "CCCABCAAAACBBBB",
+     "CCCABCAAABCABBB",
+     "CCCABCAACBAABBB",
+     "CCCABCABCAAABBB",
+     "CCCABCCBAAAABBB",
+     "CCCCBAAAAACBBBB",
+     "CCCCBAAAABCABBB",
+     "CCCCBAAACBAABBB",
+     "CCCCBAABCAAABBB",
+     "CCCCBACBAAAABBB",
+     "CCCCBBCAAAAABBB",
+     "CCCCCABBAAAABBB"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "CAB",
+    "limits": [
+     4,
+     4,
+     4
+    ],
+    "count": 9,
+    "words": [
+     "BACCCCAAABBB",
+     "CABCCCAAABBB",
+     "CCBACCAAABBB",
+     "CCCAAAACBBBB",
+     "CCCAAABBACBB",
+     "CCCAAABCABBB",
+     "CCCAACBAABBB",
+     "CCCABCAAABBB",
+     "CCCCBAAAABBB"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BAC",
+    "limits": [
+     3,
+     3,
+     3
+    ],
+    "count": 1,
+    "words": [
+     "CCCAAABBB"
+    ]
+   },
+   {
+    "k": 5,
+    "order": "CAB",
+    "limits": [
+     2,
+     2,
+     2
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCABACBAC",
+  "events": "CCCCCBAAAAACBBBB",
+  "winners": "ABABABCBCBCACAC",
+  "roots": 14,
+  "lower_swaps": [
+   6,
+   12
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     5,
+     4,
+     5
+    ],
+    "count": 5,
+    "words": [
+     "ACCCCAAAACBBBB",
+     "ACCCCAAABCABBB",
+     "ACCCCAACBAABBB",
+     "ACCCCABCAAABBB",
+     "ACCCCCBAAAABBB"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "ACB",
+    "limits": [
+     4,
+     3,
+     4
+    ],
+    "count": 1,
+    "words": [
+     "ACCCCAAABBB"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BAC",
+    "limits": [
+     3,
+     3,
+     3
+    ],
+    "count": 1,
+    "words": [
+     "CCCAAABBB"
+    ]
+   },
+   {
+    "k": 5,
+    "order": "CAB",
+    "limits": [
+     2,
+     2,
+     2
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCABCABAC",
+  "events": "CCCCCBAAAAACBBBB",
+  "winners": "ABABABCBCBCACAC",
+  "roots": 14,
+  "lower_swaps": [
+   6,
+   12
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     5,
+     4,
+     5
+    ],
+    "count": 5,
+    "words": [
+     "ACCCCAAAACBBBB",
+     "ACCCCAAABCABBB",
+     "ACCCCAACBAABBB",
+     "ACCCCABCAAABBB",
+     "ACCCCCBAAAABBB"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "ACB",
+    "limits": [
+     4,
+     3,
+     4
+    ],
+    "count": 1,
+    "words": [
+     "ACCCCAAABBB"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BCA",
+    "limits": [
+     3,
+     2,
+     3
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCABCABCA",
+  "events": "CCCCCBAAAAACBBBBB",
+  "winners": "ABABABCBCBCACACA",
+  "roots": 15,
+  "lower_swaps": [
+   6,
+   12
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     5,
+     5,
+     5
+    ],
+    "count": 5,
+    "words": [
+     "ACCCCAAAACBBBBB",
+     "ACCCCAAABCABBBB",
+     "ACCCCAACBAABBBB",
+     "ACCCCABCAAABBBB",
+     "ACCCCCBAAAABBBB"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "ACB",
+    "limits": [
+     4,
+     4,
+     4
+    ],
+    "count": 1,
+    "words": [
+     "ACCCCAAABBBB"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BCA",
+    "limits": [
+     3,
+     3,
+     3
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCABCABCA",
+  "events": "CBAAAABCCCCCABBBB",
+  "winners": "ABCBCBABABACACA",
+  "roots": 14,
+  "lower_swaps": [
+   2,
+   7,
+   13
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     5,
+     5,
+     5
+    ],
+    "count": 27,
+    "words": [
+     "AAAAACBBCCCCBBB",
+     "AAAABBACCCCCBBB",
+     "AAAABCABCCCCBBB",
+     "AAAABCCBACCCBBB",
+     "AAAABCCCABCCBBB",
+     "AAAABCCCCBACBBB",
+     "AAAABCCCCCABBBB",
+     "AAACBAABCCCCBBB",
+     "AAACBACBACCCBBB",
+     "AAACBACCABCCBBB",
+     "AAACBACCCBACBBB",
+     "AAACBACCCCABBBB",
+     "AABCAAABCCCCBBB",
+     "AABCAACBACCCBBB",
+     "AABCAACCABCCBBB",
+     "AABCAACCCBACBBB",
+     "AABCAACCCCABBBB",
+     "ACBAAAABCCCCBBB",
+     "ACBAAACBACCCBBB",
+     "ACBAAACCABCCBBB",
+     "ACBAAACCCBACBBB",
+     "ACBAAACCCCABBBB",
+     "BCAAAAABCCCCBBB",
+     "BCAAAACBACCCBBB",
+     "BCAAAACCABCCBBB",
+     "BCAAAACCCBACBBB",
+     "BCAAAACCCCABBBB"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "ACB",
+    "limits": [
+     4,
+     4,
+     4
+    ],
+    "count": 9,
+    "words": [
+     "AAAABCCCCBBB",
+     "AAACBACCCBBB",
+     "AAACCABCCBBB",
+     "AAACCCBACBBB",
+     "AAACCCBBCABB",
+     "AAACCCCABBBB",
+     "AABCAACCCBBB",
+     "ACBAAACCCBBB",
+     "BCAAAACCCBBB"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BCA",
+    "limits": [
+     3,
+     3,
+     3
+    ],
+    "count": 1,
+    "words": [
+     "AAACCCBBB"
+    ]
+   },
+   {
+    "k": 5,
+    "order": "ACB",
+    "limits": [
+     2,
+     2,
+     2
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCABCABCA",
+  "events": "CCCBAAAABCCCABBBB",
+  "winners": "ABABCBCBABACACA",
+  "roots": 14,
+  "lower_swaps": [
+   4,
+   9,
+   13
+  ]
+ },
+ {
+  "colours": "ABCABCABCA",
+  "events": "CCCCABCAAAACBBBBB",
+  "winners": "ABABACBCBCACACA",
+  "roots": 14,
+  "lower_swaps": [
+   5,
+   7,
+   12
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     5,
+     5,
+     5
+    ],
+    "count": 6,
+    "words": [
+     "ACCCBACCAAABBBB",
+     "ACCCCAAAACBBBBB",
+     "ACCCCAAABCABBBB",
+     "ACCCCAACBAABBBB",
+     "ACCCCABCAAABBBB",
+     "ACCCCCBAAAABBBB"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "ACB",
+    "limits": [
+     4,
+     4,
+     4
+    ],
+    "count": 1,
+    "words": [
+     "ACCCCAAABBBB"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BCA",
+    "limits": [
+     3,
+     3,
+     3
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCABCABCA",
+  "events": "CCCCABBBCAAAACBBB",
+  "winners": "ABABACACBCBCACA",
+  "roots": 14,
+  "lower_swaps": [
+   5,
+   9,
+   14
+  ]
+ },
+ {
+  "colours": "ABCABCABCA",
+  "events": "CCCCABBBBBCAAAACB",
+  "winners": "ABABACACACBCBCA",
+  "roots": 14,
+  "lower_swaps": [
+   5,
+   11,
+   16
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     5,
+     5,
+     5
+    ],
+    "count": 22,
+    "words": [
+     "ACCCBACBBBAAACB",
+     "ACCCBACBBBAABCA",
+     "ACCCBACBBBACBAA",
+     "ACCCBACBBBBCAAA",
+     "ACCCBBBACBAAACB",
+     "ACCCBBBACBAABCA",
+     "ACCCBBBACBACBAA",
+     "ACCCBBBACBBCAAA",
+     "ACCCBBBBBACCAAA",
+     "ACCCBBBBCAAAACB",
+     "ACCCBBBBCAAABCA",
+     "ACCCBBBBCAACBAA",
+     "ACCCBBBBCABCAAA",
+     "ACCCBBBBCCBAAAA",
+     "ACCCBBCABBAAACB",
+     "ACCCBBCABBAABCA",
+     "ACCCBBCABBACBAA",
+     "ACCCBBCABBBCAAA",
+     "ACCCCABBBBAAACB",
+     "ACCCCABBBBAABCA",
+     "ACCCCABBBBACBAA",
+     "ACCCCABBBBBCAAA"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "ACB",
+    "limits": [
+     4,
+     4,
+     4
+    ],
+    "count": 8,
+    "words": [
+     "ACCABCCBBBAA",
+     "ACCCBACBBBAA",
+     "ACCCBBBAAACB",
+     "ACCCBBBAABCA",
+     "ACCCBBBACBAA",
+     "ACCCBBBBCAAA",
+     "ACCCBBCABBAA",
+     "ACCCCABBBBAA"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BCA",
+    "limits": [
+     3,
+     3,
+     3
+    ],
+    "count": 1,
+    "words": [
+     "ACCCBBBAA"
+    ]
+   },
+   {
+    "k": 5,
+    "order": "ACB",
+    "limits": [
+     2,
+     2,
+     2
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCABCABCA",
+  "events": "CCCCCBAAAABCABBBB",
+  "winners": "ABABABCBCBACACA",
+  "roots": 14,
+  "lower_swaps": [
+   6,
+   11,
+   13
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     5,
+     5,
+     5
+    ],
+    "count": 6,
+    "words": [
+     "ACCCCAAAACBBBBB",
+     "ACCCCAAABBACBBB",
+     "ACCCCAAABCABBBB",
+     "ACCCCAACBAABBBB",
+     "ACCCCABCAAABBBB",
+     "ACCCCCBAAAABBBB"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "ACB",
+    "limits": [
+     4,
+     4,
+     4
+    ],
+    "count": 1,
+    "words": [
+     "ACCCCAAABBBB"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BCA",
+    "limits": [
+     3,
+     3,
+     3
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCABCABCB",
+  "events": "CCCCABBBBBCAAAAA",
+  "winners": "ABABACACACBCBCB",
+  "roots": 14,
+  "lower_swaps": [
+   5,
+   11
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     6,
+     4,
+     4
+    ],
+    "count": 5,
+    "words": [
+     "ACCCBACBBBAAAA",
+     "ACCCBBBACBAAAA",
+     "ACCCBBBBCAAAAA",
+     "ACCCBBCABBAAAA",
+     "ACCCCABBBBAAAA"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "ACB",
+    "limits": [
+     5,
+     3,
+     3
+    ],
+    "count": 1,
+    "words": [
+     "ACCCBBBAAAA"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BCA",
+    "limits": [
+     4,
+     2,
+     2
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCABCBACB",
+  "events": "CCCCABBBBBCAAAAA",
+  "winners": "ABABACACACBCBCB",
+  "roots": 14,
+  "lower_swaps": [
+   5,
+   11
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     6,
+     4,
+     4
+    ],
+    "count": 5,
+    "words": [
+     "ACCCBACBBBAAAA",
+     "ACCCBBBACBAAAA",
+     "ACCCBBBBCAAAAA",
+     "ACCCBBCABBAAAA",
+     "ACCCCABBBBAAAA"
+    ]
+   },
+   {
+    "k": 2,
+    "order": "ACB",
+    "limits": [
+     5,
+     3,
+     3
+    ],
+    "count": 1,
+    "words": [
+     "ACCCBBBAAAA"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "BCA",
+    "limits": [
+     4,
+     2,
+     2
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ },
+ {
+  "colours": "ABCBACBACB",
+  "events": "CCCCABBBBBCAAAAA",
+  "winners": "ABABACACACBCBCB",
+  "roots": 14,
+  "lower_swaps": [
+   5,
+   11
+  ],
+  "exclusion": [
+   {
+    "k": 0,
+    "order": "BCA",
+    "limits": [
+     6,
+     4,
+     4
+    ],
+    "count": 5,
+    "words": [
+     "ACCCBACBBBAAAA",
+     "ACCCBBBACBAAAA",
+     "ACCCBBBBCAAAAA",
+     "ACCCBBCABBAAAA",
+     "ACCCCABBBBAAAA"
+    ]
+   },
+   {
+    "k": 1,
+    "order": "CBA",
+    "limits": [
+     5,
+     4,
+     4
+    ],
+    "count": 9,
+    "words": [
+     "ABCCCCBBBAAAA",
+     "CBACCCBBBAAAA",
+     "CCABCCBBBAAAA",
+     "CCCBACBBBAAAA",
+     "CCCBBBAABCAAA",
+     "CCCBBBACBAAAA",
+     "CCCBBBBCAAAAA",
+     "CCCBBCABBAAAA",
+     "CCCCABBBBAAAA"
+    ]
+   },
+   {
+    "k": 3,
+    "order": "ABC",
+    "limits": [
+     4,
+     3,
+     3
+    ],
+    "count": 1,
+    "words": [
+     "CCCBBBAAAA"
+    ]
+   },
+   {
+    "k": 4,
+    "order": "CBA",
+    "limits": [
+     3,
+     2,
+     2
+    ],
+    "count": 0,
+    "words": []
+   }
+  ]
+ }
+]

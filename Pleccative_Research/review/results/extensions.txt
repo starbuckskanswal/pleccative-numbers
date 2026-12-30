@@ -1,0 +1,189 @@
+Exact bounds and integrated tables agree with the archived counts.
+
+Checking roots/support check.py
+2 leaves, 1 shapes, maximum 1 non-fold maximum 0
+3 leaves, 1 shapes, maximum 3 non-fold maximum 0
+4 leaves, 2 shapes, maximum 6 non-fold maximum 5
+5 leaves, 3 shapes, maximum 11 non-fold maximum 11
+6 leaves, 6 shapes, maximum 19 non-fold maximum 18
+7 leaves, 11 shapes, maximum 32 non-fold maximum 31
+8 leaves, 23 shapes, maximum 53 non-fold maximum 51
+9 leaves, 46 shapes, maximum 87 non-fold maximum 84
+High uncoloured fold orders: 224 ray lists: 2
+High counts before the ratio test: {85: 16, 86: 6, 87: 8}
+Corresponding endpoint caps: {74: 1, 76: 1, 77: 3, 78: 4, 79: 4, 81: 3, 82: 7, 83: 3, 84: 4}
+Normalized equality candidates including reversals: 16
+Ratio boxes with signs: 6324 retained: 270
+Signed derivative margin strictly above 7/50 in every retained box.
+Trees for 2 through 8 terms: [6, 18, 75, 333, 1620, 8208, 43188]
+Maximum retained words: [1, 2, 3, 5, 8, 13, 21]
+Eight terms, trees requiring the order test: [(18, 6), (19, 6), (21, 6)]
+Maximum estimates on these trees: [(18, 71), (19, 73), (21, 77)]
+At most 77 distinct positive roots with at most eight terms.
+Verified 16 integer weight lists and 1,392 disjoint ray-change brackets across them.
+Each list gives 87 distinct positive radii. Counts by insertion step: [34, 21, 13, 8, 5, 3, 2, 1]
+All finite tests passed.
+
+Checking roots/dominance verify.py
+2 leaves, tree count 1 largest score 1 attaining trees 1
+3 leaves, tree count 3 largest score 3 attaining trees 2
+4 leaves, tree count 15 largest score 6 attaining trees 4
+5 leaves, tree count 105 largest score 11 attaining trees 8
+6 leaves, tree count 945 largest score 19 attaining trees 16
+7 leaves, tree count 10395 largest score 32 attaining trees 32
+8 leaves, tree count 135135 largest score 53 attaining trees 64
+9 leaves, tree count 2027025 largest score 87 attaining trees 128
+Normalized assignments checked 279936 maximizers 16 including six ray permutations 96
+Direct endpoint verification: 16 folds, 87 disjoint brackets in each, 1392 roots certified.
+symmetric 5 46 81 80 23 [16, 11, 19]
+symmetric 6 94 209 208 39 [32, 27, 19]
+symmetric 7 190 513 512 65 [32, 53, 45]
+symmetric 8 382 1217 1216 107 [74, 53, 87]
+sparse_scale 5 46 75 75 23 [16, 11, 19]
+sparse_scale 6 94 187 187 39 [32, 27, 19]
+sparse_scale 7 190 467 467 65 [32, 53, 45]
+sparse_scale 8 382 1123 1123 107 [74, 53, 87]
+quartic 5 46 79 79 23 [16, 11, 19]
+quartic 6 94 199 199 39 [32, 27, 19]
+quartic 7 190 491 491 65 [32, 53, 45]
+quartic 8 382 1171 1171 107 [74, 53, 87]
+Verified the displayed equality table, all 36 families, peak counts and boundary tests.
+
+Checking roots/fiveterm quick_check.py
+symmetric 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+weak_dominance_fails 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+quartic_extension 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+even_seed 76 disjoint intervals with different end rays. Missing rays {'B': 29, 'A': 47}
+
+Checking roots/fiveterm independent_count.py
+symmetric: 256 square-free signed octics, 1024 candidate occurrences, 87 distinct accepted roots from 34 words.
+  roots per accepted word -> number of words {1: 13, 2: 8, 3: 5, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1}
+weak_dominance_fails: 256 square-free signed octics, 960 candidate occurrences, 87 distinct accepted roots from 34 words.
+  roots per accepted word -> number of words {1: 13, 2: 8, 3: 5, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1}
+quartic_extension: 256 square-free signed octics, 992 candidate occurrences, 87 distinct accepted roots from 34 words.
+  roots per accepted word -> number of words {1: 13, 2: 8, 3: 5, 4: 3, 5: 2, 6: 1, 7: 1, 8: 1}
+even_seed: 256 square-free signed octics, 480 candidate occurrences, 76 distinct accepted roots from 34 words.
+  roots per accepted word -> number of words {1: 13, 2: 8, 3: 5, 4: 8}
+First and third word sequences agree: True
+All 337 isolated roots agree with the rational intervals.
+
+Checking roots/fiveterm quartic.py
+1 leaves: 3 labelled shapes, maximum 0 words, raw bound 0.
+2 leaves: 9 labelled shapes, maximum 1 words, raw bound 1.
+3 leaves: 54 labelled shapes, maximum 2 words, raw bound 3.
+4 leaves: 405 labelled shapes, maximum 3 words, raw bound 7.
+Cases before reductions: {'all': 291600, 'missing': 1224720, 'split': 116640}
+Remaining cases by type and bound: {('all', 6): 192, ('all', 7): 384, ('all', 8): 2112, ('all', 9): 1344, ('all', 10): 1920, ('all', 11): 192, ('all', 12): 384, ('missing', 4): 384, ('missing', 5): 1920, ('missing', 6): 3072, ('missing', 7): 2304, ('missing', 8): 768, ('split', 6): 384, ('split', 9): 768}
+Distinct systems: 59 table rows: 59
+degree 1: 1 ray changes, missing counts [1]
+degree 2: 3 ray changes, missing counts [1, 2]
+degree 3: 6 ray changes, missing counts [2, 4]
+degree 4: 11 ray changes, missing counts [4, 7]
+Quartic witnesses: (1/20, 8533/100000), (8533/100000, 1/10), (1/10, 1367/10000), (1367/10000, 7/50), (7/50, 1/5), (1/5, 1/3), (1/3, 1/2), (1/2, 1), (1, 3/2), (3/2, 3), (3, 8)
+Successive small term of degree 5 gives 19 roots with missing counts [12, 7, 0]
+Successive small term of degree 6 gives 32 roots with missing counts [0, 20, 12]
+Successive small term of degree 7 gives 53 roots with missing counts [20, 0, 33]
+Successive small term of degree 8 gives 87 roots with missing counts [54, 33, 0]
+
+Checking roots/fiveterm five_terms.py
+Checks including 70 auxiliary two-word bounds 4200 {'none': 3906, 'abcde': 140, 'abced': 140, 'half': 14}
+Supports still admitting eight marked crossings ['01267', '01268', '01278']
+Missing-ray witness 6 7 has eight sign changes. The value at 1 is 1/1000000000000
+Missing-ray witness 6 8 has eight sign changes. The value at 1 is 1/1000000000000
+Missing-ray witness 7 8 has eight sign changes. The value at 1 is 1/1000000000000
+Upper estimates by initial exponent span: {4: 87, 5: 86, 6: 84, 7: 84, 8: 79}
+
+Checking roots/fiveterm crosscheck.py
+Independent signed-equation comparison: 3870 labelled trees
+All 4,200 rows cross-checked. Open cells by pass (356338, 24747)
+
+Checking roots/octics check.py
+Python 3.12.16
+verify_fold.py
+degree 3: 6 simple roots, 198 cells, missing A/B/C: [0, 4, 2]
+degree 4: 11 simple roots, 2001 cells, missing A/B/C: [4, 0, 7]
+degree 5: 19 simple roots, 7234 cells, missing A/B/C: [12, 7, 0]
+degree 6: 32 simple roots, 20396 cells, missing A/B/C: [0, 20, 12]
+degree 7: 53 simple roots, 50220 cells, missing A/B/C: [20, 0, 33]
+degree 8: 87 simple roots, 111984 cells, missing A/B/C: [54, 33, 0]
+All endpoint signs and exact counts agree with roots.csv.
+sparse.py
+Trees for 2 through 8 terms: [6, 18, 75, 333, 1620, 8208, 43188]
+Maximum retained words: [1, 2, 3, 5, 8, 13, 21]
+Eight terms, trees requiring the order test: [(18, 6), (19, 6), (21, 6)]
+Maximum estimates on these trees: [(18, 71), (19, 73), (21, 77)]
+At most 77 distinct positive roots with at most eight terms.
+folds.py
+ABCABCABA: words 29, peak 105, above 116: 0
+ABCABACBA: words 31, peak 107, above 116: 0
+ABCABCACB: words 31, peak 113, above 116: 0
+ABCABCBAC: words 30, peak 114, above 116: 0
+ABCACBACB: words 29, peak 115, above 116: 0
+ABCACBCAB: words 27, peak 111, above 116: 0
+ABCABCABC: words 34, peak 122, above 116: 399
+Cyclic cases: {'cone': 105, 'low_c': 17, 'high_d_e': 132, 'direct': 111, 'low_d_e': 34}
+105 requiring the cone calculation
+Certified 105 orders, 195 block subsets, 448 exact cone identities.
+All seven folds passed the threshold 116.
+trees.cpp
+separate 27 6
+separate 29 12
+separate 30 6
+separate 31 12
+separate 34 6
+words trees above_116 unresolved largest_unresolved raw_peak
+18 639 0 0 0 114
+19 417 492 0 0 119
+20 96 18288 0 0 122
+21 306 259602 0 0 130
+22 150 503628 0 0 134
+23 123 1190745 0 0 141
+24 114 2492514 0 0 146
+25 72 2850378 0 0 150
+26 72 4712562 0 0 157
+27 30 2820492 0 0 163
+28 18 2281446 0 0 166
+29 12 1780212 0 0 172
+All 18910359 high raw scores outside the seven folds passed.
+Completed all finite checks for the proposed bound and example.
+
+Checking weighted verify.py
+All intervals and states on the normalized small corpus {'query': 354070, 'run': 12341, 'words': 2461, 'departure': 9534}
+Seeded rational corpus {'query': 43568, 'words': 240, 'run': 316}
+Decreasing cyclic lengths {'words': 2366, 'maximizers': 270} and two sharp families through n=20
+Partial runs {'query': 117772, 'run': 29443, 'words': 130}
+Cell budget, replay, and 8192 consecutive 901-bit magnitudes passed.
+All 32896 nonempty zero-start intervals on the 256-step sharp word passed.
+Turn criterion versus direct intervals and optimal partitions {'words': 18663, 'valid': 11983, 'valid_with_drop': 8730}
+Checking frequency.csv
+Checking counts.csv
+Block density bounds, displayed approximately 0.15087752442622374 0.150877853296597
+Exact rational comparison of both density bounds passed.
+Native replay checks passed: 1878213
+Run scan checks passed: 441747; decreasing totals rejected.
+Checked prefix decisions and output vectors: 56707
+All requested checks passed. Medians below use the archived measurements.
+Times in milliseconds; all ratios compare the same number of query workers.
+bounded  random n=32768, Q=16384, workers=4, reps=8, cells=279371, payload=23.70 MiB
+  build 17.7594 | single replay 265.9031, index 11.7883, incl. build 32.3715 | parallel replay 82.1023, index 2.1807, incl. build 21.7879
+  replay / (build + index): single 8.214, parallel 3.768 | parallel replay / parallel lookup only 37.649 | single index / parallel index 5.406
+bounded  short  n=32768, Q=16384, workers=4, reps=8, cells=279371, payload=23.70 MiB
+  build 15.5775 | single replay 1.3907, index 4.5768, incl. build 20.4362 | parallel replay 0.4299, index 1.2136, incl. build 16.7595
+  replay / (build + index): single 0.068, parallel 0.026 | parallel replay / parallel lookup only 0.354 | single index / parallel index 3.771
+mixed    random n=1536, Q=16384, workers=4, reps=8, cells=297639, payload=19.57 MiB
+  build 13.0480 | single replay 11.8806, index 4.9029, incl. build 17.6846 | parallel replay 3.8420, index 1.4036, incl. build 14.3905
+  replay / (build + index): single 0.672, parallel 0.267 | parallel replay / parallel lookup only 2.737 | single index / parallel index 3.493
+rising   random n=32768, Q=16384, workers=4, reps=8, cells=32768, payload=6.88 MiB
+  build 2.0142 | single replay 196.6614, index 6.3660, incl. build 8.4362 | parallel replay 84.3704, index 1.4070, incl. build 3.5913
+  replay / (build + index): single 23.312, parallel 23.493 | parallel replay / parallel lookup only 59.964 | single index / parallel index 4.524
+sharp    random n=24, Q=16384, workers=4, reps=8, cells=317784, payload=19.64 MiB
+  build 12.4617 | single replay 0.3318, index 0.4168, incl. build 12.8986 | parallel replay 0.1352, index 0.2199, incl. build 12.7340
+  replay / (build + index): single 0.026, parallel 0.011 | parallel replay / parallel lookup only 0.615 | single index / parallel index 1.895
+prefixes: n=24576, workers=4, reps=10
+  serial_ms 0.050251 | scan1_ms 0.659989 | scan_p_ms 0.278525 | turn1_ms 0.119355 | turn_p_ms 0.039895
+  serial / checked parallel 1.260
+prefixes: n=393216, workers=4, reps=10
+  serial_ms 0.826199 | scan1_ms 10.426290 | scan_p_ms 5.484882 | turn1_ms 1.640872 | turn_p_ms 0.663660
+  serial / checked parallel 1.245
+All requested extension checks passed.
+EXTENSIONS DONE

@@ -1,0 +1,15 @@
+Source c72b9239cbd73ac8dac9c12ce6e69e3786775a8eacb5fb92bad1c88aedb7b7e0
+Labels and reference calls 245 427
+Bibliography entries 27 calls including group members 59 unused set()
+Literal paths 19 unresolved []
+PDF cfaa65a47c729b8ab3c2febb7022b0fb05e1af495d8a3343d4e58e6cf86b980c
+Title Positive, Negative... Pleccative???? by Sarthak Kanswal
+Pages 119 bookmarks 155
+Text margins in points, including running heads/feet [74.42, 32.41, 74.3, 41.43]
+Internal links 517 web annotations 30 distinct URLs 29
+Addresses only in the source set() only in PDF set()
+Numbered tables 65 figures 17
+Labels for named statements Counter({'proof': 84, 'theorem': 26, 'lemma': 26, 'proposition': 20, 'corollary': 9, 'example': 9, 'definition': 2, 'conjecture': 1})
+Rebuilt PDF c1ec9acc3f46f7757f558bbbbd0bc0d55a53c125b54a25191ab66f8659b78222
+Text differences by page [] pixel differences at 72 dpi []
+Structural checks complete.

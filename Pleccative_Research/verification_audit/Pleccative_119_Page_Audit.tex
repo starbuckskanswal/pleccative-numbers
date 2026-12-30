@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,array,booktabs,tabularx,fancyhdr,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdftitle={Mathematical and computational audit of Positive, Negative... Pleccative????}]{hyperref}
+\definecolor{ink}{RGB}{22,47,65}
+\definecolor{teal}{RGB}{0,97,92}
+\definecolor{slate}{RGB}{70,88,101}
+\definecolor{lite}{RGB}{237,246,245}
+\definecolor{rust}{RGB}{151,65,22}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\bfseries\small PLECCATIVE NUMBERS\quad / \quad MANUSCRIPT AUDIT}
+\fancyhead[R]{\color{slate}\sffamily\small 30 December 2026}
+\fancyfoot[L]{\color{slate}\sffamily\small Sarthak Kanswal\quad$\vert$\quad 119-page manuscript}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\small AUDIT\quad\thepage\ / 4}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}\linespread{1.09}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{pg\thepage}{\color{teal}\sffamily\bfseries\small #1}\par\vspace{-2pt}{\color{ink}\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\subh}[1]{\par\addvspace{7pt}{\color{teal}\sffamily\bfseries\large #1}\par\nobreak\vspace{-3pt}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{lite}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\par\endgroup}
+\newcommand{\smallline}[1]{{\small\color{slate}#1\par}}
+\newcommand{\ttf}[1]{{\small\texttt{#1}}}
+\newcommand{\hd}[1]{\textcolor{ink}{\sffamily\bfseries #1}}
+\begin{document}
+\topic{01\quad FINDINGS}{Positive, Negative... Pleccative????}
+\smallline{Mathematical and computational review of the 30 December 2026 manuscript by Sarthak Kanswal. Page numbers below refer to the paper.}
+
+\note{\textbf{Use the checked copy for journal formatting.} The saved original contains one confirmed numerical transcription error, in Table 53. The corrected copy preserves the mathematical statements, proofs, experimental times and 119-page layout. The upper estimate of 115 remains a proposal.}
+
+\subh{Table 53 copied a distance into the result column}
+Page 98 reports CPU measurements and reduction results for one million inputs. The last entry of Table 53 used the distance to the left fold with a minus sign attached. Both archived logs give the result and distance in adjacent columns.
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\hd{Ray-grouped reduction}&\hd{Result}&\hd{Distance to left fold}\\
+\midrule
+Original Table 53 &\textcolor{rust}{$-42{,}665{,}492$}& omitted\\
+Python and NumPy logs, line 21 & $-42{,}665{,}337$&$42{,}665{,}492$\\
+Fresh reconstruction, seed 2026 & $-42{,}665{,}337$&$42{,}665{,}492$\\
+\bottomrule
+\end{tabularx}
+
+I generated each ray and then its radius, from 1 to 255, in the order specified in Section 21.5. The positive, bar and negative totals were $42{,}619{,}200$, $42{,}643{,}130$ and $42{,}689{,}267$. The first two groups leave $23{,}930$ on the bar ray. Combining with the negative group leaves
+\[
+ 42{,}689{,}267-23{,}930=42{,}665{,}337
+\]
+on the negative ray. The left fold gives $155$ on the bar ray. The tripod distance is their sum, $42{,}665{,}337+155=42{,}665{,}492$. The recorded CPU statistics of $23.13$ and $4.84$ ms were correct. The new test rejects the original and accepts all six results and twelve times in the corrected table.
+
+\subh{Other corrections and preservation checks}
+\textbf{Page 96.} The sampler description now uses the verb \emph{takes}. The code uses seed $9173+b$ and modulus $65537-b$ for a length-$b$ interval.
+
+\textbf{Page 119.} Reference [13] now identifies T. Kennedy's \href{https://archive.math.arizona.edu/tgk/mc/book.pdf}{\emph{Monte Carlo Methods}} and the \href{https://archive.math.arizona.edu/tgk/mc/book_chap7.pdf}{Chapter 7 title}, \emph{Markov chain background}. The theorem pointers are unchanged.
+
+\textbf{Supplement.} Corrected the field guide for the cyclic data and the description of the verification command. Page 3 of this audit explains the field distinction. An explicit regular weight for listing keywords also removes a font substitution.
+
+\smallline{The original file remains unchanged. A comparison of extracted text and 144 dpi renders found changes on pages 96, 98 and 119 only. Both versions have the requested title and the same 155 bookmarks.}
+
+
+\newpage
+\topic{02\quad ROOT COUNTS}{What the octic calculations establish}
+The binary maximum $B_8$ counts distinct positive radii on one fixed input ray, with at most one term per exponent. One coefficient list and one binary expression must realize the count. Combining the roots of different trees answers a different question.
+
+\begin{tabularx}{\linewidth}{@{}Xrl@{}}
+\toprule
+\hd{Question}&\hd{Count or range}&\hd{Manuscript}\\
+\midrule
+Flat degree-eight maximum & 12 & Theorem 8.1\\
+Best single tree for the fixed list & 21 & Theorem 10.4\\
+Union for that list, increasing leaf order & 76 & Section 10\\
+Union for that list, all orders & 286 & Section 10\\
+Sharp maximum under weak dominance & 87 & Theorem 11.3\\
+Unrestricted computer-assisted bound & $87\le B_8\le119$ & Theorem 12.1\\
+Proposed refinement & $B_8\le115$ & Sections 12.18--12.21\\
+Conjectured maximum & $B_8=87$ & Conjecture 12.27\\
+\bottomrule
+\end{tabularx}
+
+\subh{Fixed coefficients and examples with 87 roots}
+The fixed-list census regenerated the reference data for all 358 positive candidates. A separate calculation recovered 1,430 ordered trees and 2,027,025 unordered trees with labelled leaves. In the latter family, 48 trees attain 21 roots. The census gave 135,853 distinct root sets and 8,022,315 tree--root incidences.
+
+I evaluated the actual folds for $S$ and $T$ at rational endpoints. Each gave 87 disjoint open intervals with distinct nonzero endpoint rays. A continuous path between different rays must pass through the origin. This establishes existence in each interval. Exhaustion and simplicity use the separate polynomial and interval checks.
+
+For $S$, thirteen pairs round together in binary64, leaving only 74 floating-point values. Evaluation at exact grid points reproduced the nine grid experiments for the fixed-list census. Figures 16 and 17 concern different octics.
+
+The 16 patterns in Table 16 passed 256 strict dominance comparisons and 1,392 interval tests. All 345 critical-height enclosures were checked using rational bounds. For $S$ at power eight on ray $C$, the Appendix G commands returned $87$, $86$ and $85$ at $1$, the first critical height and $2$, respectively.
+
+\subh{How the calculation at 119 ends}
+The fresh C++ run recovered 19,896,828 cases above 119 before local tests. Of these, 509,928 reached the five-fold calculation and 204 needed other tests. The latter split into groups of $48$, $36$ and $120$ with respective bounds $116$, $118$ and $107$.
+
+The 1,223 cyclic orders reduce to eight final rows on page 62. Recomputing all 24 variation counts in Table 30 settles six. For the other two, the scaled derivatives give the printed coefficients. The first uses $1/35+5/20<1$. In the second, $20d\le 2a$ leaves a strictly positive contribution from $6a-20d$. The final charge is $122-2-1=119$.
+
+
+\newpage
+\topic{03\quad PROPOSED REFINEMENT}{Where the argument for 115 stands}
+\note{\textbf{The finite checks passed.} Keep 115 explicitly labelled as proposed. The calculations verify consequences of the reductions in Sections 12.18--12.21. The general implication from a real tree evaluation to those reductions still needs independent mathematical review.}
+
+\subh{Enumeration and certificates}
+The calculation rebuilt 232,947 nine-leaf coloured tree classes. At the stricter cutoff it found 27,482,055 raw cases above 115. Outside seven special folds, 20,942,529 cases entered the screening calculation. Of the 120 left over, 96 used the first-zero test and 24 used separation on opposite sides of a crossing.
+
+Only the cyclic fold $\mathtt{ABCABCABC}$ left cases above 115 among the seven. A count by relative powers reproduced all six rows of Table 34. The six counts are $22+13+38+103+326+309=811$. Among the 103 lowR cases, the first inequalities settle the two-unit loss in 43. The other 60 have consecutive first powers.
+
+The 167 joint cases require 356 subsets of active blocks. Five subsets are excluded. The verifier counted 346 certified restarts on the left interval and checked 776 integer identities, first in leaf order and then in degree order. A deliberately altered multiplier failed. The serial and parallel logs agree.
+
+\subh{Reading the zeros in the cyclic data}
+The supplement uses a numerical zero in a count field even when no joint test was required. Filter \ttf{method\_D\_positive} for \ttf{joint inequalities} before interpreting the last three columns of \ttf{cyclic.csv}.
+
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\hd{Meaning}&\hd{Rows}&\hd{Before joint test}&\hd{Retained sets}\\
+\midrule
+An earlier inequality sufficed & 644 & blank & 0 by default\\
+Joint test excluded every required set & 5 & present & 0\\
+Joint test retained at least one set & 162 & present & positive\\
+\bottomrule
+\end{tabularx}
+
+The correction affects interpretation only. Among the 167 joint tests, 24 end at 115. Another fold has nine preliminary scores of 115. These two lists omit cases stopped exactly at 115 elsewhere. Neither list establishes a root count of 115 or an upper bound of 114.
+
+\subh{What remains to be judged}
+Example 12.30, order $478563210$, reproduces the reduction from 122 to 119. For each of the two relevant minus chains the whole charge is 11, the left charge 3, and the right charge falls from 7 to 6. The saving is $11-(3+6)=2$ per block when active. Inactivity supplies the alternative two-unit loss. The estimate is $119-4=115$.
+
+The remaining review of Lemmas 12.8, 12.10 and 12.12, Proposition 12.23 and the new uses of those results in Sections 12.19--12.21 should check that coincident zeros receive a single charge, that the two chains cover every allowed tie, and that a restart never reuses a deduction already taken at the same crossing. No theorem or conjecture was relabelled.
+
+
+\newpage
+\topic{04\quad REPRODUCTION}{Arithmetic, algorithms and release checks}
+\subh{Independent arithmetic and probability tests}
+For the reduction from PARTITION, the two exceptional leaves have a common ancestor with ordinary positive masses $u,v$ in its children. The remaining mass is $W-u-v$. Cancellation at the root requires $W-u-v=|u-v|$, equivalently $W=2\max(u,v)$. The converse builds two equal half-sums. The certificate uses a labelled tree with polynomial bit length.
+
+The separate audit covered 968 unit multisets, 5,004 weighted multisets and 88,572 nonempty ordered unit words. It also checked the enclosure $0.2674346277<p_*<0.2674346281$ for the limiting probability of zero on the even subsequence. The outer-root moment calculation reproduced $7/12$ and $143/12$ and the pole coefficient $243/28672$. The degree-nine search covers 3,312,400 grid cases only.
+
+\subh{Computation and performance}
+Across 193 additional words, 75,232 interval queries gave 225,696 answers from three evaluation paths. Each agreed with direct replay. The cases include empty intervals, exact fractions, zero steps, equal lengths and incoming magnitudes above $2^{70}$. A direct dynamic programme confirmed all 193 minimum block counts.
+
+For $M=16$ the renewal calculation reproduced each finite block total through length 48. With $q_k$ denoting the probability that a block lasts at least $k$ steps and $S=\sum_{k=1}^{48}q_k$, the bounds $(1-q_{48})/S$ and $1/S$ give, to the displayed precision, $0.15087752<\lambda_{16}<0.15087786$. The separate enumeration matched all 129 rows of the weighted count file.
+
+I recomputed the summaries of 648 native timing calls, the interval comparisons, the weighted scan and query ratios and the twelve fixed-octic census timings. The CPU comparison in Table 53 uses a worker-time statistic. It cannot establish elapsed-time speedup. The saved measurements describe the recorded hosts. No new timing claim is made for another processor.
+
+\subh{Document and source checks}
+Two clean builds of the corrected article agreed in page text and rendered content. The final build has no missing characters, unresolved references or overfull boxes. The checks found 245 unique labels, 427 reference calls, 517 internal links, 65 numbered tables and 17 figures. All 27 references are cited. The 30 external link annotations represent 29 distinct addresses matching the source.
+
+The community references were checked for the arithmetic, the geometry of attainable values, the fixed-step Fibonacci result and level-wise parallel evaluation. The wiki, calculator entry and visualizer were inspected. This review does not establish literature priority or guarantee availability of every historical web revision.
+
+\note{\textbf{Reproduction.} The project includes the article, its LaTeX source and a \ttf{verification\_audit} directory. Its guide maps each check to its program and log. The review combines exact recalculation, finite testing and selected proof checks. It cannot certify every proof or guarantee journal acceptance.}
+\end{document}

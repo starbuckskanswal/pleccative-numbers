@@ -1,0 +1,27 @@
+Verified 25 disjoint ray changes for the small witness.
+Verified 87 rational isolators. Correct binary64 rounding gives 74 values.
+The 13 pairs that round together all occur in cell zero.
+Simple witness: 25 disjoint signalled intervals
+Dominant witness: 87 roots after checking 1024 signed candidates
+Counts by cell: [34, 21, 13, 8, 5, 3, 2, 1]
+Smallest gap lower bound: 2.2478495538173844611963066086645E-23
+Python upper enumeration matches the certificate.
+Fresh C++ run agrees on the full histogram and ungrouped bound.
+Verified 6,920,673 grouped cases on 531 trees. Only six cyclic colourings exceed 131.
+Grouped maximum 141. All 26 orders up to reversal and ray relabelling verified.
+Fresh C++ run agrees on all grouped maxima and the distribution above 131.
+Verified the 224 local sign configurations, endpoint rule and crossing parity.
+Verified 12,995,817 cases above 124. The opposite-tail calculation covers 198,612 cases.
+Fresh C++ run agrees on all shared-cut counts and the three score histograms. Upper bound 124.
+Verified 18,280,515 cases above 120. The opposite-tail calculation covers 383,280 cases.
+Fresh C++ run agrees on the counts at 120 and the five score histograms. Upper bound 122.
+Verified 118 exclusions, 59 orders at 121 and 46 at 122.
+After splitting and endpoint signs, 20 orders score 121 and 24 score 122.
+Five further exclusions. Verified 4,680 rational signs on 39 orders, including 19 at 122.
+Verified 28,080 rational interval signs on 39 rows, including both later zeros of g.
+Verified disjoint groups, pair parity and the first-zero deductions. Intermediate upper bound 120.
+Verified all 19,896,828 orders above 119. Local tests leave 509,928 in five folds and 204 extra cases.
+Verified the additional 48, 36 and 120 cases with respective bounds 116, 118 and 107.
+Fresh C++ run agrees on the screen and all five complete score distributions at 119.
+Verified 1,223 cyclic orders. Six final cases use Descartes and two use scaled derivatives.
+Final upper bound 119.

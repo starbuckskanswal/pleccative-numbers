@@ -1,0 +1,54 @@
+==========================================================================
+source: +1 <+> -1 <+> |1
+
+[LEFT  ] ((+1 <+> -1) <+> |1)   =>  |1
+          (.)
+          |-- (.)
+          |   |-- +1
+          |   `-- -1
+          `-- |1
+
+[RIGHT ] (+1 <+> (-1 <+> |1))   =>  +1
+          (.)
+          |-- +1
+          `-- (.)
+              |-- -1
+              `-- |1
+
+[STRICT] SyntaxError: ambiguous chain of non-associative (.): add parentheses, e.g. (a <+> b) <+> c  or  a <+> (b <+> c) (at offset 10)
+
+[FLAT  ] balance(+1, -1, |1)   =>  0
+          balance
+          |-- +1
+          |-- -1
+          `-- |1
+
+--------------------------------------------------------------------------
+explicit parentheses are honoured by EVERY policy (even FLAT):
+  strict (+1 <+> -1) <+> |1     => ((+1 <+> -1) <+> |1)       = |1
+  flat   (+1 <+> -1) <+> |1     => ((+1 <+> -1) <+> |1)       = |1
+  strict +1 <+> (-1 <+> |1)     => (+1 <+> (-1 <+> |1))       = +1
+  flat   +1 <+> (-1 <+> |1)     => (+1 <+> (-1 <+> |1))       = +1
+
+the flatten-then-fold BUG:
+  correct   +1     unsafe-flatten   |1
+
+bytecode (postfix encodes the tree):
+  (+1 <+> -1) <+> |1     -> ['+1', '-1', 'COMBINE', '|1', 'COMBINE']
+  +1 <+> (-1 <+> |1)     -> ['+1', '-1', '|1', 'COMBINE', 'COMBINE']
+
+program with variables:
+  results: [|5, +3, |1, 0, |12]
+
+deep chain (50 000 nested (.)) via the iterative evaluator:
+  value: |1
+
+self-test / fuzz:
+  5000 random trees: recursive == iterative == bytecode VM == const-fold == canonical  [OK]
+  trees containing (.): 3697
+    flatten-then-fold evaluator wrong on 1753 (47.4%)
+    unsafe re-association wrong on      1365 (36.9%)
+    full right-association wrong on     1763 (47.7%)
+  Monte-Carlo P[(x.y).z == x.(y.z)] on 3 distinct rays = 0.1660   (theory 1/6 = 0.1667)
+  unparse -> parse (STRICT) round-trips the exact tree shape on every random tree  [OK]
+  selftest passed

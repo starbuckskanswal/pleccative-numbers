@@ -1,0 +1,23 @@
+2 leaves, 1 shapes, maximum 1 non-fold maximum 0
+3 leaves, 1 shapes, maximum 3 non-fold maximum 0
+4 leaves, 2 shapes, maximum 6 non-fold maximum 5
+5 leaves, 3 shapes, maximum 11 non-fold maximum 11
+6 leaves, 6 shapes, maximum 19 non-fold maximum 18
+7 leaves, 11 shapes, maximum 32 non-fold maximum 31
+8 leaves, 23 shapes, maximum 53 non-fold maximum 51
+9 leaves, 46 shapes, maximum 87 non-fold maximum 84
+High uncoloured fold orders: 224 ray lists: 2
+High counts before the ratio test: {85: 16, 86: 6, 87: 8}
+Corresponding endpoint caps: {74: 1, 76: 1, 77: 3, 78: 4, 79: 4, 81: 3, 82: 7, 83: 3, 84: 4}
+Normalized equality candidates including reversals: 16
+Ratio boxes with signs: 6324 retained: 270
+Signed derivative margin strictly above 7/50 in every retained box.
+Trees for 2 through 8 terms: [6, 18, 75, 333, 1620, 8208, 43188]
+Maximum retained words: [1, 2, 3, 5, 8, 13, 21]
+Eight terms, trees requiring the order test: [(18, 6), (19, 6), (21, 6)]
+Maximum estimates on these trees: [(18, 71), (19, 73), (21, 77)]
+At most 77 distinct positive roots with at most eight terms.
+Verified 16 integer weight lists and 1,392 disjoint ray-change brackets across them.
+Each list gives 87 distinct positive radii. Counts by insertion step: [34, 21, 13, 8, 5, 3, 2, 1]
+All finite tests passed.
+All commands passed.

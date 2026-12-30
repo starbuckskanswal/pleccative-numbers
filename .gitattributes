@@ -1,0 +1,4 @@
+# The research archive verifies exact bytes, including line endings.
+Pleccative_Research/** -text
+*.pdf binary
+*.docx binary

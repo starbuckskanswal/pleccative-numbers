@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,pdftitle={Parallel prefix sums and interval queries for weighted pleccative addition},pdfauthor={Sarthak Kanswal}]{hyperref}
+\definecolor{pine}{RGB}{0,84,80}
+\definecolor{ocean}{RGB}{37,81,138}
+\definecolor{brick}{RGB}{162,63,25}
+\definecolor{ink}{RGB}{28,43,54}
+\definecolor{slate}{RGB}{71,88,99}
+\definecolor{pale}{RGB}{235,245,243}
+\newcommand{\smhead}[1]{\par\medskip\noindent{\bfseries\color{pine}#1}\quad}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Sarthak Kanswal}
+\fancyhead[R]{\sffamily\small\color{slate}Weighted pleccative addition}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research note \enspace$\cdot$\enspace 29 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{pine}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\linespread{1.105}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\signs}{\{A,B,C\}}
+\newcommand{\pt}[2]{#1(#2)}
+\newcommand{\uplusp}{\mathbin{\oplus}}
+\newcommand{\sectionpage}[1]{\clearpage\section{#1}}
+\newcommand{\credit}[1]{{\small\color{slate}#1\par}}
+\newcommand{\code}[1]{\texttt{#1}}
+\renewcommand{\proofname}{Proof}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.2ex plus -0.3ex minus -.2ex}{1.0ex plus .1ex}{\normalfont\Large\bfseries\color{pine}}}
+\makeatother
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=ocean}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries Parallel prefix sums and interval queries\\[4pt]
+for weighted pleccative addition\par}
+\vspace{10pt}
+{\large Sarthak Kanswal\par}
+\vspace{3pt}
+{\small 29 December 2026\par}
+\end{center}
+
+\begin{abstract}
+\noindent
+Pleccative addition on three rays is nonassociative, so combining sums of independent chunks can give the wrong answer. I characterize exactly when an alternating sum computes every left-associated prefix, and when it works on every interval. The latter test gives an optimal partition into contiguous blocks for this formula. A linear-space index handles arbitrary initial states by searching once per block. A second index stores the radii at which later prefixes vanish. If it has $K$ cells, queries take $O(\log(K+2))$ arithmetic operations. I prove the sharp maximum $F_{n+4}-n-3$ for $K$ and characterize all maximizers. These same words admit constant-time queries from zero by a different formula. For independent uniform rays and uniform lengths from 1 to 16, the limiting number of optimal blocks per step lies between 0.15087752 and 0.15087786. Exact tests and timed implementations distinguish parallel evaluation of one word from parallel queries on a shared index.
+\end{abstract}
+
+\section{The operation and the computational question}
+A point $s(x)$ has ray $s\in\signs$ and radius $x\ge0$. The letters stand for positive, negative and pleccative, respectively. All three copies of zero coincide. In the community's Arms model \cite{hub,geometry}, zero is neutral and the binary rule is
+\[
+ s(x)\uplusp t(y)=
+ \begin{cases}
+ s(x+y)&s=t,\\
+ s(x-y)&s\ne t,\ x\ge y,\\
+ t(y-x)&s\ne t,\ y>x.
+ \end{cases}
+\]
+For instance, $(A(1)\uplusp B(1))\uplusp C(1)=C(1)$, while $A(1)\uplusp(B(1)\uplusp C(1))=A(1)$.
+The order of evaluation is part of the problem.
+
+Let $w_i=s_i(a_i)$, $1\le i\le n$, with $a_i>0$. Write $L_p(l,r)$ for the result of starting at $p$ and adding $w_{l+1},\ldots,w_r$ successively on the right. Thus $L_p(l,l)=p$. Put $L=L_0$. Indices denote boundaries, so the code uses the slice \code{[l,r)}. Zero letters may be deleted using a prefix count to remap the boundaries.
+
+A unit-step implementation can replace an integer step of radius $a$ by $a$ copies on its ray. This is exact because repeated motion on one ray and the entering ray is addition on a line. Its cost can be exponential in the number of bits specifying $a$. The algorithms here operate on the radii themselves. Bounds count exact arithmetic operations, comparisons and memory accesses. Bit costs depend on the sizes of the numbers and addresses.
+
+\smhead{Relation to the unit-step problem.}
+For unit steps starting at zero, a change of winning ray must pass through zero. The unit index in \cite{unit} exploits that return. With unequal lengths the point can pass from $A(2)$ to $B(3)$ in one step by adding $B(5)$. The residual $3$ matters. Sections 2--4 propagate that residual by signed sums. Sections 5--8 index its possible values.
+
+
+\sectionpage{A signed prefix calculation on a single word}
+Group consecutive equal rays into maximal runs $1,\ldots,m$. Let $d_j$ be the ray of run $j$, $e_j$ its last boundary, $e_0=0$, and $b_j$ its total radius. Write $\rho(t)=j$ for $e_{j-1}<t\le e_j$. Define
+\[
+ \epsilon_j=(-1)^{j-1},\qquad
+ Z_t=\sum_{h=1}^{t}\epsilon_{\rho(h)}a_h,\qquad
+ z(l,t)=\epsilon_{\rho(t)}(Z_t-Z_l),\qquad Z_0=0.
+\]
+For $l<t$ decode $z=z(l,t)$ as $d_j(z)$ if $z>0$, zero if $z=0$, and $d_{j-1}(-z)$ if $z<0$, where $j=\rho(t)$. A negative value is impossible in the first run of the interval. Denote the decoded point by $D(l,t)$.
+
+\begin{theorem}[Exact prefix criterion]\label{t:prefix}
+$D(0,t)=L(0,t)$ at every boundary $t>0$ if and only if
+\begin{equation}\label{eq:prefix}
+ z(0,e_j)\ge0\quad\text{for every }1<j<m\text{ with }d_{j-1}\ne d_{j+1}.
+\end{equation}
+At a tested boundary the three consecutive run rays are pairwise distinct.
+\end{theorem}
+\begin{proof}
+Within a run, adding $a$ increases the signed coordinate by $a$, which is ordinary motion on the line joining the current and previous rays. At a change of run the update is $z\mapsto a-z$. For $z\ge0$ this is exact by cancellation. For $z<0$ the state is on the previous ray, so $a-z$ is correct precisely when the next ray is that previous ray.
+
+At the first failed test put $x=-z>0$. The next step has radius $a>0$. The decoded prediction has radius $a+x$, whereas the true radius is $|a-x|$. These are unequal. This proves necessity as well as sufficiency, including exact ties.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.26cm,y=.55cm,font=\small]
+\foreach \p/\heading in {0/{Return to the previous ray},5.95/{Move to the third ray}}{
+  \begin{scope}[shift={(\p,0)}]
+  \node[font=\small\bfseries,anchor=west] at (-.54,3.52) {\heading};
+  \draw[->,slate] (-.4,0)--(4.8,0);
+  \draw[very thick,brick] (0,0)--(2,0);
+  \draw[very thick,ocean] (2,0)--(3.05,0);
+  \node[above,brick] at (1,0){$A(5)$};
+  \node[above,ocean] at (2.525,0){$B(2)$};
+  \node[below,slate] at (2.1,-.22){state $A(3)$ after two steps};
+  \end{scope}}
+\draw[very thick,brick](3.05,0)--(4.5,0);
+\node[above,brick] at (3.77,0){$A(4)$};
+\draw[very thick,pine](9,0)--(10.45,0);
+\node[above,pine] at (9.74,0){$C(4)$};
+\node[anchor=west] at (-.54,2.06){$z=-3\quad\Longrightarrow\quad A(7)$};
+\node[anchor=west] at (5.41,2.06){$z=-3\quad\Longrightarrow\quad C(1)$ (prediction $C(7)$)};
+\end{tikzpicture}
+\end{center}
+\credit{Figure 1. Two continuations of the same partial sum. The signed calculation adds $4$ to $3$ in both continuations. Only the left continuation permits that addition.}
+
+\smhead{Parallel evaluation.}
+Run-start flags, their prefix counts, the signed sum $Z$, and the most recent run start all admit standard associative scans \cite{blelloch}. The most recent start identifies the previous ray. A parallel reduction of the failed tests completes the check. This takes $O(n)$ work and $O(\log(n+2))$ ideal depth. If the check fails, direct replay always recovers the exact prefixes. The depth bound applies to the check and to successful evaluation.
+
+
+\sectionpage{An exact criterion for every interval}
+Checking one starting point does not settle a range-query problem. For $A(5),B(5),C(2),A(3)$ the signed calculation is correct on every prefix. Starting immediately after the first term gives $B(5),C(2),A(3)$, whose true sum is zero. The signed calculation gives $A(6)$.
+
+\begin{theorem}[Record criterion]\label{t:record}
+The equalities $D(l,t)=L(l,t)$ hold simultaneously for all $0\le l<t\le n$ if and only if every run $j$ tested in \eqref{eq:prefix} satisfies
+\begin{equation}\label{eq:record}
+ Z_{e_j}=
+ \begin{cases}
+ \max_{0\le h\le e_j}Z_h & j\text{ odd},\\
+ \min_{0\le h\le e_j}Z_h & j\text{ even}.
+ \end{cases}
+\end{equation}
+Under this condition linear work and storage suffice for constant-operation interval queries from zero. Preprocessing has logarithmic ideal depth.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{t:prefix} to each suffix starting at $l$. Renumbering its first run may negate both factors in $z(l,t)$, leaving their product unchanged. At a tested end $e_j$ the requirement is $\epsilon_j(Z_{e_j}-Z_l)\ge0$ for every earlier $l$. Starts in run $j$ itself satisfy the inequality automatically. For the others the test is necessary because the suffix includes both adjacent runs. Taking the extremum over $l$ gives \eqref{eq:record}. Conversely those extrema imply every required inequality for every suffix.
+
+Two additional scans give the prefix minima and maxima of $Z$. Each query uses two values of $Z$, the parity of its final run and at most two ray labels. The same criterion permits starts inside a step. Linear interpolation of $Z$ within that step stays between the two endpoint values.
+\end{proof}
+
+\smhead{What decreases are allowed?}
+If $b_1\le\cdots\le b_m$, the signed coordinate at every complete run end is nonnegative for every starting point. After a first partial run it lies between zero and that run's total. For each subsequent complete run the update $x\mapsto b_j-x$ preserves this bound. Thus nondecreasing totals suffice. With only two rays there is no tested triple, so arbitrary totals work.
+
+\begin{center}
+\begin{tabular}{lrrrrrl}
+\toprule
+Word & $Z_0$ & $Z_1$ & $Z_2$ & $Z_3$ & $Z_4$ & Every interval\\
+\midrule
+$A(5),B(2),A(4),C(6)$ & 0&5&3&\textbf{7}&1& Yes\\
+$A(5),B(5),C(2),A(3)$ & 0&5&0&\textbf{2}&$-1$& No\\
+\bottomrule
+\end{tabular}
+\end{center}
+\credit{Table 1. In the first row, the decrease from 5 to 2 causes no failure because the next run returns to $A$. The third run makes a new maximum. In the second row, $2$ is below the earlier maximum of $5$.}
+
+\smhead{Scope.}
+The criterion characterizes this signed formula. It makes no impossibility claim about parallel algorithms for words outside the class.
+
+
+\sectionpage{A linear-space index for arbitrary words}
+Call a block valid when its signed formula works for all contained intervals. A greedy pass extends a block until the first step that would violate Theorem~\ref{t:record}. It cuts immediately before that step, at the end of the offending run, resets both extrema to the current $Z$ and continues. Only run endpoints matter because $Z$ is monotone within each run.
+
+\begin{theorem}[Optimal partition]\label{t:partition}
+The greedy pass gives a minimum number of contiguous valid blocks in $O(n)$ work, even when competitors can cut inside a run.
+\end{theorem}
+\begin{proof}
+Validity passes to every subinterval. Indeed, the signed formula on an interval is unchanged by restricting the enclosing word to a smaller block containing it. The first bad step ends the shortest invalid prefix of the remaining word. Consequently no valid first block can end farther than the greedy cut. Remove the greedy prefix from any optimal partition. This removes at least one whole block and possibly a prefix of another, leaving valid blocks. Induction on the remaining length proves optimality. The pass maintains two extrema and the last two run labels with constant work per step.
+\end{proof}
+
+\smhead{Incoming values.}
+For a fixed ray $s$, use the signed heights
+\[
+ H_s(t)=\sum_{h=1}^{t}(2\mathbf1_{\{s_h=s\}}-1)a_h.
+\]
+Starting with $s(x)$ at $l$, $x>0$, find the first $j\in(l,r]$ satisfying
+\begin{equation}\label{eq:loss}
+ H_s(j)<H_s(l)-x.
+\end{equation}
+Until this strict loss the ray may be taken as $s$ and the radius is $x+H_s(t)-H_s(l)$, by the binary rule. This remains correct through equality because all rays share zero. If there is a loss, the new point at $j$ is
+\[
+ s_j(y),\qquad y=H_s(l)-x-H_s(j)\in(0,a_j].
+\]
+The last step of this crossing can be replaced by a partial first step of radius $y$. In a valid block the remainder is evaluated by replacing $Z_l$ with $Z_j-\epsilon_{\rho(j)}y$ in the signed formula. The interpolation observation in Theorem~\ref{t:record} justifies this replacement.
+
+\begin{corollary}\label{t:blocks}
+After linear preprocessing and storage, a query meeting $h$ valid blocks of full lengths $n_1,\ldots,n_h$ costs $O(\sum_{j=1}^h\log(n_j+1))$ operations for any initial state.
+\end{corollary}
+\begin{proof}
+Store each position's block and one binary range-minimum tree per ray per block. Search left to right for the first value below the threshold in \eqref{eq:loss}, pruning complete ranges by their minima. The search visits the range boundary paths and at most one descent to a match. Pass the result to the next block. A block entered at zero needs just the signed formula.
+\end{proof}
+
+
+\sectionpage{Indexing the radii at which a prefix vanishes}
+A second method avoids traversing many blocks. It indexes the possible outcomes of strict losses, using more space when the number of distinct cancellations is large.
+
+For boundary $i$ let $E_i=[0,a_i]$ represent states $s_i(x)$ just after that step. Mark every distinct interior point $x$ for which
+\begin{equation}\label{eq:cuts}
+ L_{s_i(x)}(i,j)=0\quad\text{for some }i<j\le n.
+\end{equation}
+The marked points divide $E_i$ into $K_i$ closed intervals, called cells, and $K=\sum_i K_i$. Adjacent cells agree on their common endpoint. We count cuts for all future prefixes, even if different histories lead to the same final result.
+
+\begin{example}\label{ex:five}
+Take $A(7),B(4),C(8),A(3),B(5)$. At boundary 1 the possible states are $A(x)$, $0\le x\le7$. The step $B(4)$ gives $B(4-x)$ on the left of $4$ and $A(x-4)$ on the right. Both branches then land on $C$ after the third step. The last two steps give $B(|x-4|)$.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.55cm,font=\small]
+\foreach \i/\length in {1/7,2/4,3/8,4/3,5/5}{
+ \pgfmathsetmacro{\yy}{6-\i}
+ \node[left] at (-.16,\yy){$E_{\i}$};
+ \draw[line width=3.5pt,pine!65] (0,\yy)--(\length,\yy);
+ \fill[ink] (0,\yy) circle(1.7pt) (\length,\yy) circle(1.7pt);
+ \node[right] at (\length+.1,\yy){$\length$};}
+\foreach \x/\y in {4/5,3/3}{
+ \draw[brick,line width=1.25pt] (\x,\y-.29)--(\x,\y+.29);
+ \node[above,brick] at (\x,\y+.13){$\x$};}
+\begin{scope}[shift={(10.7,1)}]
+ \draw[->,slate] (-.1,0)--(8,0) node[right]{$x$};
+ \draw[->,slate] (0,-.2)--(0,5.05);
+ \draw[thick,ocean] (0,4)--(4,0)--(7,3);
+ \foreach \x/\y in {0/4,4/0,7/3}{\fill[ocean] (\x,\y) circle(2pt);}
+ \foreach \x in {0,4,7}{\node[below] at (\x,-.07){$\x$};}
+ \node[left] at (-.02,4){$4$};
+ \node[above] at (4.4,4.15){final radius $|x-4|$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\credit{Figure 2. The five departure intervals have seven cells in total. The cut at $x=4$ on $E_1$ gives zero at both boundaries 2 and 5. A cut is counted once. Starting the full word from zero selects $x=7$ and returns $B(3)$.}
+
+\smhead{A bound from divisibility.}
+For integer lengths let $g_i=\gcd(a_i,\ldots,a_n)$. On any given trajectory every radius is a signed sum of the initial radius and the subsequent step lengths, each with coefficient $1$ or $-1$. This follows by induction through addition and absolute differences, choosing either sign at a tie. Thus a cut in $E_i$ is a multiple of $g_{i+1}$. For $n\ge1$,
+\begin{equation}\label{eq:grid}
+ K\le G=1+\sum_{i=1}^{n-1}\left\lceil\frac{a_i}{g_{i+1}}\right\rceil
+ \le\sum_{i=1}^n\frac{a_i}{g_1}.
+\end{equation}
+The last inequality uses $g_{i+1}\ge g_1$ and integrality of $a_i/g_1$. Rational lengths admit common scaling. In Example~\ref{ex:five}, $K=7$, $G=21$ and unit expansion uses 27 letters. The construction does not enumerate the grid.
+
+
+\sectionpage{Building and querying the cells}
+\smhead{Backward construction.}
+For each height array $H_s$, store at every $i$ the next strictly smaller position. Sweep from right to left, popping positions of height at least the current height from a stack. The top, if present, is the answer. A removed position is dominated by the nearer position of no greater height. Each position is pushed once and popped at most once.
+
+Process $i=n,\ldots,1$. Fix $s=s_i$ and follow these links from $i$ for this fixed $s$. The successive record deficits $D=H_s(i)-H_s(j)$ strictly increase. For each record let $d$ be the preceding deficit, initially zero. While $d<a_i$, consider the band
+\[
+ [d,U],\qquad U=\min(D,a_i),\qquad x\longmapsto D-x\in[D-U,D-d].
+\]
+The image lies in $E_j$ because $D-d\le a_j$. For $d<x<U$, step $j$ is the first strict loss and no earlier prefix has reached zero. At $x=d$ an earlier tie is possible, and at $x=D$ step $j$ is a tie. The same reflection is correct at both endpoints by \eqref{eq:loss}.
+
+Intersect the image with the already constructed cells of $E_j$, keeping positive-length overlaps. Reflect these overlaps back in reverse order, storing the parent cell for each resulting piece. If the records end before $a_i$, append the remaining interval without a parent.
+
+\begin{lemma}\label{l:build}
+This procedure constructs exactly the cuts in \eqref{eq:cuts} and uses $O(n+K+n\log(K+2))$ operations and $O(n+K)$ storage.
+\end{lemma}
+\begin{proof}
+Every interior band boundary is a record deficit and gives a zero at that record. Inside a band the only possible zeros occur after the reflection, so the parent cuts supply exactly the needed subdivisions by backward induction. In a remaining tail interior every signed radius stays positive.
+
+Every visited band emits at least one cell. A full band has image starting at zero, so the overlapping parent cells are found by scanning from the beginning. Only the last band at each $i$ can be truncated. Use one binary search there to locate the first overlap. All scanning and reverse copying is charged to emitted cells. The height arrays, stacks and cell lists give the stated space.
+\end{proof}
+
+\smhead{Jumping over several reflections.}
+Each cell $u$ has a stamp $i_u$ and at most one parent $v$, with $i_v>i_u$. Hence the links form a forest. Set $T_u(x)=x$ at roots and $T_u(x)=T_v(D_u-x)$ elsewhere. Write $T_u(x)=\sigma_u x+c_u$, with $\sigma_u=\pm1$. These two coefficients are available when a cell is built. At any ancestor $v$ of $u$ the transported radius is
+\begin{equation}\label{eq:transport}
+ x_v=\sigma_v(\sigma_u x+c_u-c_v).
+\end{equation}
+This is $T_v^{-1}T_u(x)$, so intermediate reflections need not be replayed. Along a path the deficits come from disjoint ranges of steps and their sum is at most the total radius. In particular the offsets $c_u$ are bounded in absolute value by that total.
+
+
+\sectionpage{Query time and the sharp storage bound}
+\begin{theorem}[Cell index]\label{t:cells}
+For $n\ge1$ the construction of Lemma~\ref{l:build} supports $L_p(l,r)$ in $O(\log(K+2))$ operations, with the same bounds for preprocessing and space.
+\end{theorem}
+\begin{proof}
+An empty query returns $p$. From zero, enter $E_{l+1}$ at radius $a_{l+1}$. Otherwise use \eqref{eq:loss} with range minima on the three full height arrays. If there is no loss, the signed height gives the answer. If there is a loss, enter the corresponding interval with the residual radius. Binary search for the first cell $u$ whose right endpoint is at least that radius.
+
+Choose the last ancestor $v$ of $u$, allowing $u$ itself, with $i_v\le r$. Use \eqref{eq:transport} and return the point on $s=s_{i_v}$ with radius $x_v+H_s(r)-H_s(i_v)$. No strict loss is skipped after $i_v$, since the next link either lies beyond $r$ or does not exist. Both closed cells at a cut give the same state at every query end.
+
+For the ancestor search choose a largest subtree child at each parent \cite{sleator}. Store the resulting paths from bottom to top, with increasing stamps. Move to the path top if allowed, then cross to its parent if allowed. If the top is too late, binary search only that final path. Crossing between paths more than doubles subtree size, since the chosen child is at least as large as the child left behind. The search thus costs $O(\log(K+2))$. Counting subtree sizes and listing the paths costs $O(K)$. Since $K\ge n$, the initial searches obey the same query bound.
+\end{proof}
+
+\smhead{A path in Example~\ref{ex:five}.}
+Start at $x=7$ in the right cell of $E_1$. After $B(4)$ the signed radius on $A$ is $3$. The first loss comes at step 3 with deficit $12$, giving $C(12-7)=C(5)$. This selects the right cell of $E_3$, which reflects to $E_5$ with deficit $8$, giving $B(8-5)=B(3)$. If the requested endpoint is 4, the second reflection lies too late. The height difference from 3 to 4 is $-3$ on ray $C$, so the answer is $C(2)$.
+
+\smhead{Counting cells.}
+Use $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$. The fixed-target fibre bound below is due to HatPerson13 \cite[Theorem 6.51]{geometry}. The conversion to a count of distinct cuts for all future prefix lengths requires a restriction to one source ray.
+
+\begin{lemma}\label{l:fibre}
+After $k\ge1$ steps a given target has at most $F_{k+1}$ preimages on a specified closed ray.
+\end{lemma}
+\begin{proof}
+Undo the steps in reverse order, letting $m_j$ count targets on the whole tripod after $j$ inversions. A step is injective on each closed source ray. Only targets on the step ray of radius strictly less than its length have two preimages, including the origin. All others have one. Thus $m_0=1$, $m_1\le2$, and for $j\ge1$ at most $m_{j-1}$ of the $m_j$ points can lie on any specified closed ray. Hence $m_{j+1}\le m_j+m_{j-1}$ and $m_j\le F_{j+2}$. The last inversion gives at most $m_{k-1}$ points on the chosen source ray.
+\end{proof}
+
+
+\sectionpage{Which words maximize the cell count?}
+\begin{theorem}[Sharp maximum and equality cases]\label{t:max}
+For arbitrary positive real lengths,
+\[
+ K_i\le F_{n-i+3}-1,\qquad K\le F_{n+4}-n-3.
+\]
+Equality in the total holds exactly when adjacent rays differ, each consecutive triple uses all three rays, and the following inequalities hold whenever their indices exist.
+\[
+ a_{n-1}>a_n,\qquad a_i>a_{i+1}+a_{i+2}\quad(1\le i\le n-2).
+\]
+For $n=1$ the conditions are empty. For $n\ge3$ the rays cycle in a fixed order up to relabeling.
+\end{theorem}
+\begin{proof}
+A union bound over the possible lengths of a prefix ending in zero and Lemma~\ref{l:fibre} give
+\[
+ K_i\le 1+\sum_{k=1}^{n-i} F_{k+1}=F_{n-i+3}-1.
+\]
+Summation over $i$ gives the total. Equality requires every summand to attain its bound without repeated interior cuts. For $k=1$ a cut requires $s_i\ne s_{i+1}$ and $a_i>a_{i+1}$. For $k=2$ both possible radii $a_{i+1}\pm a_{i+2}$ must lie strictly inside $E_i$. The smaller leaves ray $s_{i+1}$ after the first step and the larger leaves ray $s_i$. Both must cancel against $s_{i+2}$. This forces the three distinct rays and the stated strict sum inequality.
+
+Conversely, the last two cell counts are $1$ and $2$ when present. For each earlier $i$ the first two record bands have lengths $a_{i+1}$ and $a_{i+2}$, and reflect onto all of $E_{i+1}$ and $E_{i+2}$. Both boundaries are interior and a positive tail remains. Thus $K_i\ge K_{i+1}+K_{i+2}+1$, which reaches the upper bound by backward induction.
+\end{proof}
+
+The componentwise smallest positive integer lengths giving equality on cyclic rays are $a_i=F_{n-i+3}-1$. Indeed, start with $1$ at the end, then $2$, then one more than the sum of the next two. For $n=5$ this gives $(12,7,4,2,1)$ and $26$ cells. At $n=24$ the descending powers of two give $317{,}784$ cells.
+
+\smhead{A shortcut on every maximizing word.}
+An interval beginning with step $i$ retains ray $s_i$ from zero. Group the interval into triples from its start. Each complete triple increases that ray's signed height by $a_h-a_{h+1}-a_{h+2}>0$, and every partial triple has positive increment. Thus a single height difference suffices for any such query. More generally, precompute for every left boundary $l$ the next position where $H_{s_{l+1}}$ is strictly below its value at $l$. Any query ending before that position is answered in constant time from zero. This same stack test is used by the block index.
+
+
+
+\sectionpage{How often does the signed calculation work?}
+Consider independent letters with uniform rays and independent uniform integer lengths in $\{1,\ldots,M\}$. Write $p_n$ for the probability of success on every prefix and $q_n$ for success on every interval. The word count at length $n$ is $(3M)^n$. Both probabilities can be computed with integer additions before the final division.
+
+\smhead{Counting successful prefix calculations.}
+Keep the number of surviving words for each signed coordinate $z$. Start with unit mass at $0$. For each $a=1,\ldots,M$ pass the count at $z$ to $z+a$ once and to $a-z$ with multiplicity $2$ for $z\ge0$ or $1$ for $z<0$. In the latter case only a return to the preceding ray is a valid change. At the empty word all three choices contribute to $a$. The sum of surviving counts divided by $(3M)^n$ is $p_n$ by Theorem~\ref{t:prefix}.
+
+\smhead{Counting words valid on every interval.}
+At the present end of the word let $u$ and $v$ be the smallest and largest signed coordinates over all suffixes, including the empty suffix with coordinate zero. Initialize $(u,v)=(0,0)$. The transitions for each next length $a$ are
+\[
+\begin{array}{lll}
+\toprule
+\text{Choice}&\text{New pair}&\text{Multiplicity}\\
+\midrule
+\text{Same ray}&(\min(0,u+a),v+a)&1\\
+\text{Change of ray}&(\min(0,a-v),a-u)&1+\mathbf1_{\{u=0\}}\\
+\bottomrule
+\end{array}
+\]
+Addition and reflection give the extrema shown, with zero admitted for the new empty suffix. If $u<0$, some suffix is on the preceding ray. Every negative suffix uses that same ray, so exactly one change is allowed. If $u=0$, both are allowed. All intervals ending earlier have already been checked. This proves the recurrence for $q_n$.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $p_n$ & $q_n$ & Mean minimum blocks\\
+\midrule
+ 4&0.80367477&0.76461227&1.235388\\
+ 8&0.47791927&0.32464495&1.822883\\
+16&0.14985825&0.03894552&3.028662\\
+24&0.04449289&0.00378018&4.235676\\
+32&0.01293461&0.00033158&5.442698\\
+48&0.00106632&0.00000218&7.856741\\
+\bottomrule
+\end{tabular}
+\end{center}
+\credit{Table 2. Rounded values from exact integer counts with $M=16$. The mean uses the recurrence in Section 10. The exact counts and executable recurrences accompany the note.}
+
+The distinction between the tests grows quickly. At length 48, acceptance of all prefixes is roughly 489 times as likely as acceptance of every interval. Neither probability describes a deliberately structured workload.
+
+\sectionpage{The limiting number of blocks}
+Let $T$ be the length of the first greedy block in an infinite independent word, and let $N_n$ be the minimum number of valid blocks covering its first $n$ letters. For the uniform model of Section 9 with $M\ge2$, $\Pr(T\ge k)=q_k$.
+
+\begin{theorem}[Block density]\label{t:density}
+Almost surely and in mean,
+\[
+ \frac{N_n}{n}\longrightarrow \lambda_M=\frac{1}{\sum_{k\ge1}q_k}.
+\]
+For $S_r=\sum_{k=1}^r q_k$ one has $(1-q_r)/S_r\le\lambda_M\le1/S_r$. In particular
+\[
+ \boxed{0.15087752 < \lambda_{16} < 0.15087786.}
+\]
+\end{theorem}
+\begin{proof}
+Three pairwise distinct rays with the first length greater than the second force a failure on that triple. The event has probability $(M-1)/(9M)$. Considering disjoint triples gives a geometric upper bound on $q_k$. In particular $T$ is almost surely finite, with finite mean $\sum_{k\ge1}q_k$.
+
+A cut uses the ray of the first letter of the next block. Crucially, failure at a change of ray is decided before reading the new length. Conditional on the past through that ray, its length is fresh and all subsequent letters are independent. The distribution of a block length starting with any fixed ray is identical by permutation symmetry. Thus successive complete block lengths are independent copies of $T$. This argument conditions on each possible cut position, so it also applies at random cuts.
+
+By Theorem~\ref{t:partition}, $N_n$ is the least number of consecutive block lengths whose sum reaches $n$. The strong law of large numbers applied to these sums gives the limit, and $0\le N_n/n\le1$ gives convergence in mean. Validity passes to subintervals, so independence implies $q_{jr+k}\le q_r^j q_k$ for $j\ge0$ and $1\le k\le r$. Summing gives $S_r\le\mathbb E T\le S_r/(1-q_r)$ when $q_r<1$. Otherwise the lower bound on $\lambda_M$ is trivial. Substituting the integer counts for $M=16$, $r=48$, and comparing as fractions gives the displayed enclosure.
+\end{proof}
+
+\smhead{Finite lengths.}
+With $h_n=\mathbb E N_n$, $h_0=0$, the same independence gives, for $n\ge1$,
+\[
+ h_n=1+\sum_{k=1}^{n-1}(q_k-q_{k+1})h_{n-k}.
+\]
+On these bounded inputs \eqref{eq:grid} gives $K_i\le M$ for every $i$. The search in a truncated band then costs $O(\log(M+1))$, so at fixed $M$ the cell index builds in linear time and space even though the expected number of greedy blocks grows linearly.
+
+\sectionpage{Two different parallel computations}
+All timings are wall-clock milliseconds on a hosted Linux x86-64 guest reporting an AMD EPYC 9V74 with nine logical processors available. The C++17 programs used GCC 14.2.0 with \code{-O3 -fopenmp}. Each workload has one warm-up, rotates method order, and compares every output against direct left-to-right evaluation outside the timer. The measured repetitions reuse the same generated inputs.
+
+\smhead{Computing every prefix of one word.}
+For a consecutive chunk, each step applies $z\mapsto z+a_i$ or $z\mapsto -z+a_i$ according to the change of ray. Compose these affine maps and record the last change's preceding ray. Combining the chunk summaries gives the entering coordinate and preceding ray for each chunk. A second pass emits points and tests Theorem~\ref{t:prefix}. The implementation combines $P$ summaries serially, so its arithmetic passes have depth $O(n/P+P)$ apart from allocation, initialization and scheduling. A failed test triggers a full serial pass.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+Steps & Direct & Checked, 1 & Checked, 4 & Run tables, 1 & Run tables, 4\\
+\midrule
+24,576  & 0.0503 & 0.1194 & 0.0399 & 0.6600 & 0.2785\\
+393,216 & 0.8262 & 1.6409 & 0.6637 & 10.4263 & 5.4849\\
+\bottomrule
+\end{tabular}
+\end{center}
+\credit{Table 3. Medians over ten trials. Each run has three positive pieces totaling $2^{24}+\lfloor(j-1)/2\rfloor$. Each next ray is selected from the other two. Both scans include validation and output allocation. The run-table method builds reusable tables for nondecreasing totals and then queries every prefix. Both words passed the checks.}
+
+\smhead{Independent queries on one fixed word.}
+The general cell index is built serially. After that the tables are read-only. For $Q$ independent queries the evaluation work is $O(Q\log(K+2))$ and ideal depth $O(\log(K+2))$. The timed implementation uses static OpenMP scheduling for both lookup and replay.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Input & $n$ & $K$ & Build & Replay 4 & Lookup 4 & Total 4 & Ratio\\
+\midrule
+Bounded &32,768&279,371&17.759&82.102&2.181&21.788&3.77\\
+Same, length 16 &32,768&279,371&15.577&0.430&1.214&16.760&0.026\\
+Mixed &1,536&297,639&13.048&3.842&1.404&14.391&0.267\\
+Rising &32,768&32,768&2.014&84.370&1.407&3.591&23.49\\
+Maximizer &24&317,784&12.462&0.135&0.220&12.734&0.011\\
+\bottomrule
+\end{tabular}
+\end{center}
+\credit{Table 4. Medians over eight trials of 16,384 queries. Total 4 is the median of each trial's build plus four-worker lookup. The ratio is median four-worker replay divided by Total 4. The median of paired sums can differ from the sum of medians.}
+
+Setup pays for itself in two of these five batches. On the mixed word reuse makes lookup attractive, while for length 16 even a prebuilt index loses to replay. The largest ratio comes from a word with just one cell per step. These are measurements for fixed inputs on a shared host, with no claim of a machine-independent speedup.
+
+
+\sectionpage{Reproducibility and limits}
+\smhead{Input generation.}
+The bounded and mixed workloads use pseudorandom rays and integer radii from $1$ through $16$ and $10^9$, respectively. The rising word uses $2^{31}+i-1$ at step $i$ and never repeats adjacent rays. The maximizer cycles through $A,B,C$ with $a_i=2^{24-i}$. The generator uses \code{mt19937\_64} with modular reduction. Seeds and the total number of steps replayed appear in the data.
+
+For Table 4, draw two boundaries independently and sort them, allowing empty intervals. The short batch instead fixes the length at 16. Alternate between zero and positive initial radii up to the largest step, using pseudorandom incoming rays. Input generation, the reference computation and result checks are excluded. Query output arrays are preallocated. The benchmark exercises the general index alone, including on inputs with faster special formulas.
+
+\smhead{Independent checks.}
+The Python tests compare both indices with a separate arithmetic routine. They cover 354,070 interval and initial-state combinations on 2,461 words with first ray normalized, and 43,568 combinations on 240 seeded rational words. Direct searches checked 9,534 departure partitions. For 18,663 words of lengths through six with radii in $\{1,2\}$ and first ray normalized, the record criterion agreed with exhaustive interval evaluation and greedy partitioning agreed with dynamic programming. Of the 11,983 valid words, 8,730 had a decrease in run totals.
+
+The C++ tests checked 1,878,213 indexed queries and 441,747 results for the scan with nondecreasing run totals. The checked scan agreed on the full output vector and the decision to use the signed calculation for 56,707 inputs. The zero-start shortcut passed all 32,896 nonempty intervals of a 256-step maximizing word. The cell index also stored just 8,192 cells for the cyclic lengths $2^{900}+i-1$, $1\le i\le8192$. These tests exercise implementations. The general claims rely on the proofs.
+
+\smhead{Limits and an open question.}
+The cell budget limits the number of cells. Their memory use depends on the representation. Exceeding the budget discards the partial index and restores direct replay. The linear-space block method can still cross linearly many blocks. The exponential maximum applies to the specified record of future zeros. Whether arbitrary binary-encoded lengths admit polylogarithmic exact query time with space near the input bit length remains open here.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{hub} Pleccative community, \href{https://www.shovel.one/u/pleccative/w/pleccative}{\emph{Pleccative}}, Shovel wiki. Arithmetic rules and community history. Accessed 29 December 2026.
+\bibitem{geometry} HatPerson13, \href{https://drive.google.com/file/d/1OjuXhJhbUyvfTyDDsC29wh1lBM9WxOYo/view}{\emph{On the Geometry of Pleccatives}}, community manuscript, Theorem 6.51, \emph{Fibers of walks}.
+\bibitem{unit} S. Kanswal, \emph{Positive, Negative---Pleccative? Bracketing, Polynomial Roots, and Computation}, research manuscript, section on exact interval queries for the left fold.
+\bibitem{blelloch} G. E. Blelloch, \href{https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf}{\emph{Prefix Sums and Their Applications}}, in J. H. Reif (ed.), \emph{Synthesis of Parallel Algorithms}, Morgan Kaufmann, 1993.
+\bibitem{sleator} D. D. Sleator and R. E. Tarjan, \href{https://www.cs.cmu.edu/~sleator/papers/dynamic-trees.pdf}{A data structure for dynamic trees}, \emph{Journal of Computer and System Sciences} \textbf{26} (1983), 362--391.
+\end{thebibliography}
+\endgroup
+\end{document}

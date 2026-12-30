@@ -1,0 +1,2 @@
+# Only the full rebuild, root isolation, notebook and tests require SymPy.
+sympy==1.14.0

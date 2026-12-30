@@ -1,0 +1,63 @@
+Checking positive roots and flat examples
+Checking direct bracket evaluations
+Checking generating functions
+{
+  "flat_through_degree_7": 38,
+  "quadratic_checks": 135,
+  "cover_degree_12": {
+    "flat": 1,
+    "right": 1,
+    "left": 144
+  },
+  "ordered": [
+    {
+      "degree": 2,
+      "ordered_cases": 18,
+      "histogram": {
+        "0": 12,
+        "1": 6
+      }
+    },
+    {
+      "degree": 3,
+      "ordered_cases": 135,
+      "histogram": {
+        "0": 93,
+        "1": 36,
+        "2": 6
+      }
+    },
+    {
+      "degree": 4,
+      "ordered_cases": 1134,
+      "histogram": {
+        "0": 792,
+        "1": 270,
+        "2": 60,
+        "3": 12
+      }
+    },
+    {
+      "degree": 5,
+      "ordered_cases": 10206,
+      "histogram": {
+        "0": 7182,
+        "1": 2268,
+        "2": 564,
+        "3": 168,
+        "4": 12,
+        "5": 12
+      }
+    }
+  ],
+  "all_labelled_trees_degree_4": 8505,
+  "shuffled": 400,
+  "seed": 20261225,
+  "exported_comb_intervals": 1136,
+  "moment_series_in_T": [
+    "-2*t**3*(t - 1)*(2*t - 3)/(3*(4*t - 3))",
+    "-2*t**3*(t - 3)*(t - 1)*(2*t - 3)/(3*(8*t**2 - 21*t + 9))",
+    "2*t**3*(t - 1)*(t + 3)*(2*t - 3)/(3*(t - 3)*(8*t - 3))"
+  ]
+}
+All checks passed.

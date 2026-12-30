@@ -1,0 +1,15 @@
+Wed Dec 30 05:05:40 UTC 2026
+Tables 44-46, all 14 partition outputs, 14 strategy outputs with distances and 18 summaries of 100 trials agree.
+Million-step ray totals [42619200, 42643130, 42689267] first cancellation 23930
+Result -42665337 distance from left 42665492
+Left |155 distance 0 CPU times 262.65 288.63
+Tree -1687 distance 1842 CPU times 354.03 350.69
+Chunked left -427 distance 582 CPU times 67.98 64.97
+Tree -1687 distance 1842 CPU times 85.39 7.14
+Balance -46137 distance 46292 CPU times 25.46 5.12
+Ray grouped -42665337 distance 42665492 CPU times 23.13 4.84
+Table 53 differences (backend, rule, printed value, computed value, printed time, logged time) [('python', 'Ray grouped', '-42665492', '-42665337', '23.13', '23.13'), ('numpy', 'Ray grouped', '-42665492', '-42665337', '4.84', '4.84')]
+Table 53 mismatch
+Expected rejection on the original Table 53
+Wed Dec 30 05:05:43 UTC 2026
+COMPLETE negative_test

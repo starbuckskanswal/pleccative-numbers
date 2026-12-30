@@ -1,0 +1,1 @@
+words=95 prefix_configurations=3003135 largest_team=4 all matched

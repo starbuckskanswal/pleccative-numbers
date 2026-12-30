@@ -1,0 +1,6 @@
+counts: {'case1_two': 30, 'case1_coincide': 75, 'case2': 210, 'c_zero': 15, 'b_zero': 22}
+Case 1 breakdown: two distinct solutions when |c|<|b|; the two 'solutions' coincide when |c|>=|b| -> 30 vs 75
+genuine mismatches with the screenshot's formulas (excluding b=0): 0
+b=0 example (sigma(b) undefined): ('b=0: sigma(b) undefined, annihilator set empty', '0', '0', ['0'], [])
+(y (+) b) (+) d == y fails for 144/432 (y,b,d): adding the annihilator to both sides is not a valid inverse step
+fusion = mul: commutative, associative, distributes over (+): failures 0 / 20000

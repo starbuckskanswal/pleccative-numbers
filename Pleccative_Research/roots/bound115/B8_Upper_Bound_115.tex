@@ -1,0 +1,453 @@
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=24mm,bottom=24mm,left=27mm,right=27mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,fancyhdr,xcolor}
+\microtypesetup{expansion=false}
+\usepackage[hidelinks,pdftitle={Positive, Negative... Pleccative????},pdfauthor={Sarthak Kanswal},pdfsubject={A proposed upper bound of 115 for binary pleccative octics}]{hyperref}
+\definecolor{pine}{RGB}{0,76,74}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\V}{\operatorname{var}}
+\newcommand{\gmon}{g_0}
+\newcommand{\lev}{\mathcal L}
+\newcommand{\rev}{\mathcal R}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.7pt plus 0.8pt}
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Sarthak Kanswal}
+\fancyhead[R]{\small\itshape Binary pleccative octics}
+\fancyfoot[L]{\footnotesize\color{pine} Mathematical supplement \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\linespread{1.055}\selectfont
+\raggedbottom
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Positive, Negative... Pleccative????\par}
+\vspace{8pt}
+{\large\color{pine} A proposed upper bound for binary pleccative octics\par}
+\vspace{9pt}
+{\large Sarthak Kanswal\par}
+{\small 30 December 2026\par}
+\end{center}
+\begin{abstract}
+On a fixed input ray, how often can a single bracketed pleccative polynomial of degree eight vanish? A rational example has 87 distinct positive roots. This supplement gives a computer-assisted argument for an upper bound of 115. The main reductions use inequalities imposed by the tree, the signs at both ends of a differential chain, and a constraint on its final polynomial at a crossing. A finite calculation covers arbitrary leaf order. Of 811 residual cyclic power orders, 167 require a joint analysis of the coefficients. The verification files include 776 integer identities. The analytic reductions remain open to independent review, and the conjecture that the maximum is 87 remains unresolved.
+\end{abstract}
+
+\section{The question and an exact example}
+A leaf has a label from $\{A,B,C\}$ and magnitude $w_jt^j$ with $w_j>0$ and $t>0$. Equal labels add their lengths. Different labels cancel the shorter length, retaining the label of the longer. A tie between different labels gives the common origin, which acts as an identity. This is the three-ray arithmetic described by Greer~\cite{greer}. Fixing an input ray absorbs multiplication by its powers into the leaf labels.
+
+Let $B_8$ be the maximum number of distinct positive radii at which the result is zero. The tree is full and binary, with one leaf of degree eight and at most one of each lower degree. Coefficients, labels, order and tree stay fixed as $t$ varies. A zero coefficient removes a leaf. The candidate enclosure is
+\[
+                         \boxed{87\le B_8\le 115}.
+\]
+The main manuscript gives an upper bound of 119. A separate calculation proposes 116~\cite{project,notes}. The reductions and checks for 115 are specified here.
+
+\topic{The lower bound}
+Combine the leaves in increasing degree, successively from the left, using the ray sequence $ABCABCABC$. Take
+\[
+ (w_0,w_1,w_2,w_3)=(4000,4000,800,41),\qquad
+ w_j=2^{-8(j-2)(j-3)}\quad (4\le j\le 8).
+\]
+The interval verification in Section~\ref{sec:checks} finds exactly 87 roots. In particular, a universal proof cannot assume that each monomial dominates somewhere. For all $t>0$,
+\[
+ 4000t+41t^3\ge 2\sqrt{164000}\,t^2>800t^2.
+\]
+
+\newpage
+\section{Signed equations and cuts}
+An oriented label consists of a physical ray and a sign. At a node keep equal oriented labels unchanged. For distinct rays with opposite signs retain either as the possible winner. Reject every other combination. At the last node require distinct rays with opposite signs. A retained word $w$ of leaf signs gives the ordinary polynomial $\sum_j w_j^\ast t^{p_j}$, where $w_j^\ast$ is the signed weight at position $j$ and $p_j$ its degree.
+
+Indeed, orient the root cancellation and propagate the chosen signs down a witnessing evaluation. The signed sum in each subtree is its output magnitude times its orientation. At a zero subtree either incident label of the cancelling children is available and the whole orientation can be reversed. This suffices to fit a nonzero sibling. If both children vanish, choose distinct available labels with opposite orientations. Thus each root has a retained word, even at a tie. Choose one witness per radius. Global negation is immaterial. A signed polynomial can have many unassigned zeros.
+
+\topic{Variations}
+Let $V(P)$ count sign changes of the nonzero coefficients in increasing degree. Descartes' rule gives at most $V(P)$ positive zeros with multiplicity. Define
+\[
+ L_hP=tP'-hP=t^{h+1}(t^{-h}P)',\qquad L_E=\prod_{h\in E}L_h.
+\]
+A letter in a deletion list denotes its degree. These operators commute and $L_h$ multiplies the degree-$j$ coefficient by $j-h$. Write $V_E(P)=V(L_EP)$.
+
+\begin{lemma}[Variation across cuts]\label{chain}
+On consecutive open pieces let $F_0$ be a signed polynomial, $F_i=L_{h_i}F_{i-1}$ for $1\le i\le k$, with common terminal polynomial $J=F_k$. Assume no entry is identically zero. Write $v$ for the variations of the signs of the ordered entries, using one-sided signs. For assigned roots, with $\iota_x$ the indicator of assignment at a cut and $\nu_x$ multiplicity,
+\[
+ N\le v(0^+)-v(\infty)+V(J)
+ +\sum_x\bigl(v(x^+)-v(x^-)+\iota_x-\nu_x(J)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+At a positive zero of $F_i$ of order $m$, $F_{i+1}$ has order $m-1$ and the adjacent signs change from unequal to equal. When only the second entry vanishes the comparison can increase by at most one. The decrease for this pair is therefore at least $\nu(F_i)-\nu(F_{i+1})$. Summing over adjacent pairs telescopes. Sum over the pieces and use Descartes for the terminal polynomial, removing its cut multiplicities. Any additional unused open-piece zero of $F_0$ can be deducted.
+\end{proof}
+The same argument applies to subintervals. At a right endpoint where $F_0$ vanishes, its last comparison with $F_1$ on approach from the left is unequal, paying for one endpoint assignment. With no operator one can count the polynomial directly on the whole positive axis.
+
+\newpage
+\section{How to charge a crossing}\label{sec:local}
+When the entries from $F_j$ onward agree as polynomials across a cut, the proof of Lemma~\ref{chain} bounds their increase by $\nu_x(J)-\nu_x(F_j)$. One may truncate the jump at $F_j$ and give it a common sign. If the one-sided signs differ, changing one sign costs at most one in the preceding comparison, paid by $\nu_x(F_j)$. A common nonzero value retains its sign.
+
+For a continuous first entry, match its two signs as well. If it vanishes, the first comparison is unequal on the left and equal on the right. Giving the first entry the left sign of the second removes one left variation, paying for $\iota_x$. With both ends matched, the increase is even and at most $2\lfloor j/2\rfloor$. For a discontinuous switch the bound is $j$ when an assigned root must lie on an incident branch. A vanishing left branch already has an unequal comparison and a vanishing right branch has an equal one, so the first comparison then increases by at most zero. An isolated extra choice can always be charged one separately.
+
+\topic{A three-ray subtree}
+Use lower-case letters for positive monomials. For $((aA,bB),cC)$ with three distinct rays normalize the sign at $c$ to $+$. Put $p_a<p_b$ by replacing $t$ with $1/t$ and scaling by $t^8$ when necessary. This reversal preserves the roots, since all operations commute with common positive scaling. Define
+\[
+ r=(w_a/w_b)^{1/(p_b-p_a)},\quad z=c-|a-b|,\quad
+ g=c+a-b,\quad I=\{t>r:g<0\}.
+\]
+The expression from the first three terms is $z$, with signs $-++$ on the left and $+-+$ on the right. On $t>r$ the number of zeros of $g$ is bounded by $G=1+\ind_{\{p_c>p_b\}}$ by Descartes.
+
+\topic{Two words}
+With fixed remaining signs $S$, count $z+S$ by deleting $a,b$. The bound is $4+V_{ab}$, or the sharper $v(0^+)-v(\infty)+2+V_{ab}$. The first bound can be reduced by one if its parity disagrees with the endpoint sign change. Equality requires every counted open zero to be simple, and a zero at $r$ reduces the two-step jump to at most one. At either extreme occupied by $a$ or $b$, the sign for $z$ is negative.
+
+\topic{Three words}
+Append $dA$. Use $z-d+S$ outside $I$ and $z+d+S$ on $I$. The third output has orientation $-B$ precisely on $I$ away from ties. This forces $+d$ there. Elsewhere $-d$ is compatible. Delete $d,a,b$ to get $5+G+V_{dab}$, with the option to use both endpoint corrections. One may instead count a pair and a singleton, or pay $V(P_L)+1+G+V_d(P_R)$, taking $P_L,P_R$ from $z-d+S$ on the respective sides. The latter option assigns $r$ on the left and may subtract the final one-step variation on the right.
+
+
+\newpage
+\section{Tree enumeration and the 120 residual cases}
+For each size, form unordered pairs of smaller labelled trees of complementary sizes, allowing repetition. Put the lower-indexed child first at equal sizes. Enumerating every assignment of degrees to the resulting positions restores arbitrary leaf order. A nine-leaf tree needs $9!/2=181\,440$ orders after reversal. If $W$ is its set of retained words modulo negation, the raw score $\sum_{w\in W} V(w)$ is the sum along the degree order of the Hamming distances between successive columns of $W$.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Leaves &2&3&4&5&6&7&8&9\\
+\midrule
+Trees &6&18&75&333&1,620&8,208&43,188&232,947\\
+Maximum $|W|$&1&2&3&5&8&13&21&34\\
+\bottomrule
+\end{tabular}
+\end{center}
+A single term cannot vanish. With eight terms at most one word alternates fully and at most seven have six changes, giving $7+7\cdot6+13\cdot5=114$. Smaller supports are easier. With nine terms and at most 17 words the corresponding bound is $8+8\cdot7+8\cdot6=112$.
+
+\topic{Additional partitions}
+The program tries whole partitions of $W$, taking minima over admissible bounds. In each partition unused words cost their own variations. The following rules keep the outside signs fixed, up to global reversal.
+\begin{itemize}
+\item A two-ray triple is an ordinary line coordinate $Q$. Against a third ray it contributes $-|Q|$. Delete its three powers, allowing two per continuous cut and at most two cuts, for $7+V_E$. A mixed pair against a monochromatic pair on the third ray costs $4+V_E$ with the mixed powers erased.
+\item For $(A,B)$ and $(A,C)$ pairs, give both $A$ leaves positive orientations and the others negative. Only when $B,C$ both win does compatibility require flipping one pair. Either pair can be chosen. Erase its two powers and allow two for each of the two possible pair equalities, giving $6+V_E$. At a tie the vanishing pair can take the incident choice. At a simultaneous tie both pair values vanish.
+\item With two disjoint three-ray triples the two absolute values can be counted together. Delete the two inner pairs successively. The first cut costs two and the second four, giving $10+V_E$. A simultaneous cut costs at most four. Alternatively split by the signs of either pair and apply the two-word and singleton bounds.
+\end{itemize}
+The computer checks compatibility before charging these groups. For each tree outside the seven folds of Section~\ref{sec:fold}, a score over 115 triggers the local partitions. Of $20\,942\,529$ such orders, 120 remain at 116. Their entire trees and degree orders are recorded in \file{outside.csv}.
+
+\newpage
+\section{Two ways to recover an unused zero}
+For the 120 cases the second program rebuilds the words by traversing every admissible winner choice. It repeats the relevant partition, identifying the words charged their ordinary Descartes bounds. Two tests on these words suffice.
+
+\begin{lemma}[First zero]\label{first}
+Let $P,Q$ be continuous on an interval, initially negative and positive, respectively. Suppose an assigned zero of $P$ requires $P+Q\le0$ and one of $Q$ requires $P+Q\ge0$. If either has a zero, at least one counted occurrence is unused.
+\end{lemma}
+\begin{proof}
+At the first zero of $P$ alone, $Q$ is still positive. At the first zero of $Q$ alone, $P$ is still negative. Simultaneous zeros supply two occurrences at one radius.
+\end{proof}
+In the tree calculation orient two ordinary polynomials $A_1,A_2$ positively at the same end of the axis. At each node an orientation $\sigma$ requires the signed sum over that subtree, multiplied by $\sigma$, to be nonnegative. The verifier checks in every admissible trace for $A_1$ that the sum over positions differing between the words is nonnegative. It checks the analogous fact for $A_2$. These sums are $(A_1-A_2)/2$ and its negative. In particular, at an assigned zero of either polynomial the other must be nonpositive. Apply Lemma~\ref{first} to $-A_1,A_2$ from the chosen end. If neither has a zero the positive combined allowance is already excessive. This settles 96 cases.
+
+\begin{lemma}[Opposite sides of a crossing]\label{opp}
+Suppose assigned roots of two signed words are confined to opposite closed sides of one crossing. If they differ in $m$ positions $E$ after orientation, and at least one term survives deletion, their combined count is at most $2m+V_E$.
+\end{lemma}
+\begin{proof}
+Use the first polynomial on its side and the second on the other side. Deleting the $m$ differing powers gives a common terminal polynomial. The initial cost is at most $m$, and the switch costs at most $m$, including an assigned root on either branch. This also covers equality at the crossing.
+\end{proof}
+For the other 24 cases the two words have opposite signs on the inner pair in a three-ray triple, normalized at its third ray. The sign of each inner leaf is forced by which length wins, since the third ray is distinct from both. Its equality is the separating crossing. For instance, take the tree $(A(B(C(A((BC)(A(BC)))))))$ in left-to-right degree order $765410832$. Number positions from zero and encode negative signs as set bits. The words 153 and 297 differ on positions $4,5,7,8$. Their raw variations are 6 and 7. After the four deletions the variation is 3, so the combined allowance falls from 13 to 11.
+
+\newpage
+\section{The seven exceptional folds}\label{sec:fold}
+In a fold the first two leaves combine, then each successive leaf is added to the result. Normalize the first five rays to $A,B,C,A,X$ with $X=B$ or $C$. Denote the leaves by $a,b,c,d,e,f,\gmon,h,i$, distinguishing the seventh term $\gmon$ from $g=c+a-b$. Let $D=z-d$ and let $\rho=1$ on $I$ and $-1$ elsewhere.
+
+\topic{Matched signs}
+Group words with a common tail $T$, a signed sum of $f,\gmon,h,i$. For each matched block the $-T$ side has the five-sign prefixes
+\[
+                  -++-+,\qquad +-+-+,\qquad +-++- .
+\]
+The $T$ side has these and additionally $-++--,\,+-+--$ for $X=B$, or $+-+++$ for $X=C$. The prefixes are checked before use. Start with the two expressions
+\[
+                 F_\pm=z+\rho(d-e)\pm T.
+\]
+When $X=B$, change the sign of $e$ in $F_+$ to negative where $D>0$. When $X=C$, change it to positive on $I$ where $g+d<0$.
+
+To see the rule, outside $I$ the fourth output is $+C$ or $-A$ as $D$ is positive or negative. Inside $I$ the output is $-B$ or $+A$ as $g+d$ is negative or positive. Intersecting the permitted fifth orientations with the listed prefixes gives the stated expressions. Continuing the minus expression on pieces where it has no admissible witness can only add zeros. At an isolated tie the alternative prefix receives its own cut allowance when necessary. All other groups can use the local partitions of Section~\ref{sec:local}.
+
+\topic{Fifth-sign switches}
+For $X=C$ allow $H=2$ additional cuts, since $c+a-b+d$ has only one negative coefficient. For $X=B$, bound the distinct zeros of $D$ by the smaller of the summed variations of
+\[
+ h_L=c-a+b-d,\qquad h_R=c+a-b-d
+\]
+and the following allowances.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Power condition & Allowance\\
+\midrule
+$p_c<p_b$ &5\\
+$p_b<p_c<p_d$ &4\\
+$p_b<p_c,\ p_d<p_c$ &3\\
+$p_c<p_d<p_a<p_b$ \quad (additional test)&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is one further grouping in $ABCABACBA$. Its four prefixes $(\sigma,-\sigma,+,-,\tau)$ use $D+T+e$ for $D<0$ and $D+T-e$ for $D>0$. Extending over $I$ is harmless since a witness there requires positive $d$. Deleting $e,a,b$ costs at most $5+H+V_{eab}$.
+
+\newpage
+\section{Switch costs and endpoint corrections}
+\topic{Proof of the cut allowances}
+The two ordered four-term words cannot both alternate, proving five. For $p_b<p_c<p_d$ their variations sum to five, but the unused end of $h_L$ is negative and the unused start of $h_R$ positive. Their common value at $r$ forces a wasted zero or a double count. For $p_c>p_b,p_d$ a left zero requires $c>d$ and
+\[
+           (c/a)(1-d/c)+b/a=1 .
+\]
+The left side increases strictly there. If $p_d>p_a$, the right word has at most two changes. If $p_d<p_a$, the words in power order are $--++$ and $-+-+$, and the same unused-end argument gives three. Finally if $p_c<p_d<p_a<p_b$ the left word has two changes and on the right $(c-d)/a$ decreases wherever positive while $b/a-1$ increases.
+
+\topic{Two chains at a zero of $g$}
+Delete $e,d,a,b$ in both chains. A simple zero of $g$ can change only the first two entries of each chain. On opposite sides the first values interchange and negate, since $g=0$ and $D=-d$. The second entries jump by the same nonzero amount $\pm2(p_d-p_e)d$. Opposite strict sign transitions are therefore impossible.
+
+Match the third signs separately within each chain. For nonzero first signs $s,t$ the new signs are $-t,-s$. If $s=t$, each three-entry list can increase by at most one, by parity. If $s=-t$, an increase of two in both would require opposite second-sign transitions. Thus the total increase is at most two. A vanishing left first value has sign opposite its second on approach, and its vanishing right partner has sign equal to its second on departure. Replace the left sign by its second and the right partner by the opposite of this replacement. This pays for an assigned root and preserves the bound. A double zero allows just one isolated radius. The program checks all 504 sign configurations including zero first values.
+
+\topic{The first crossing}
+At $r$ the first entry is continuous except for a possible coincident fifth-sign switch. The continuous charge is at most four per chain. A coincident switch can be handled by matching the first signs and charging one from $H$. For nonzero values this changes at most one comparison. With a vanishing branch its first comparison is already unfavourable to an increase, so matching to the other sign leaves the unit available for a root. An isolated branch also costs at most one. The same argument applies to the three-step grouping for $ABCABACBA$.
+
+\topic{Both ends of the axis}
+For an operator sequence $E$ put $\lev_E=v(0^+)$ and $\rev_E=v(\infty)$ on the initial and final branches. These are computed by reading the smallest and largest surviving powers after each deletion. With $E=(e,d,a,b)$ or $(e,d,b,a)$, the whole-axis allowance per chain, excluding $2G+H$ shared by the block, is
+\[
+                 W=\lev_E+4-\rev_E+V_E.
+\]
+
+
+\newpage
+\section{When can both chains gain four?}\label{sec:loss}
+Normalize $r=1$ by rescaling $t$ and divide every magnitude by $a(1)=b(1)$. Write
+\[
+ \begin{gathered}x=c(1),\quad y=d(1),\quad s=p_b-p_a,\quad q=p_c-p_b,\\[2pt]
+ P_j=(p_j-p_d)(p_j-p_e),\quad M=|P_b-P_a|.\end{gathered}
+\]
+Matching the endpoints makes the adjusted increase even. To gain four, the adjusted signs have to be
+\[
+             (+,+,+,+,+)\quad\longrightarrow\quad (+,-,+,-,+).
+\]
+Indeed the opposite pattern would make the second entry jump upward, whereas its jump is $-2s$. Evaluations at the cut therefore satisfy the corresponding weak inequalities. This necessity applies separately to either order of the last two deletions. At a coincident $e$ switch only the first sign is artificial. The following tests use entries from $F_1$ onward.
+
+\topic{Loss of four units per block}
+If $P_b<0$ use $a$ third. The jump in $F_3$ is $-2sP_b>0$, so neither chain gains four. Similarly use $b$ third when $P_a<0$. Suppose now $P_a,P_b>0>P_c$. If one chain gains four then both its $F_2$ values are nonnegative. Adding each to the opposite chain on the opposite side gives $2P_c x<0$. Thus the other chain has negative $F_2$ on both sides. Its $F_1,F_3$ jump downwards. Each adjacent pair of comparisons with one negative end and the other end fixed has no positive gain under a downward middle jump. Hence the total gain is at most four in all three cases.
+
+\topic{Loss of two units per block}
+Suppose all three products are positive. Full gain for both chains in both orders requires
+\[
+ P_cx\ge M,\quad |s+q|P_cx\le sP_b,\quad |q|P_cx\le sP_a,
+ \qquad (p_c-p_e)x-(p_d-p_e)y\le s.                  \tag{1}
+\]
+The $F_2$ values are $P_cx\pm(P_b-P_a)\pm(L_dL_eT)(1)$. For $F_3$, averaging the two chains cancels $T$, leaving centres $(s+q)P_cx,qP_cx$ and half-widths $sP_b,sP_a$. The final inequality averages the right $F_1$ values. Failure of either $|s+q|M\le sP_b$ or $|q|M\le sP_a$ excludes full gain.
+
+For $q>0$, two simple zeros of $g$ require $x$ below the maximum of $u^{-q}(1-u^{-s})$ on $u>1$. Differentiation gives $u^s=(s+q)/q$. Thus if
+\[
+                   M^s(s+q)^{s+q}>P_c^s s^s q^q
+\]
+there is either a loss of two at the first crossing or a loss of at least three from $g$. Finally, if $p_a<p_c<p_b$ and $P_c>0$, the two terminal values sum to $2P_c(p_c-p_a)(p_c-p_b)x<0$. Thus both cannot have full gain.
+
+\newpage
+\section{Splitting the axis and screening the folds}
+The whole-axis calculation can be replaced by one on each side of $r$. For the left side take the ordinary polynomial for the minus chain, or either chain if $X=C$. On the plus side for $X=B$, delete $e$ first to remove its switches. On the right, delete $e,d$ first in both chains so the simultaneous switch argument still applies. Further operators can be used on either side. With $w_L,w_R$ the branches at zero and infinity, respectively, the two costs are
+\[
+ \lev_E+V_E(w_L),\qquad
+ |E'|-\rev_{E'}+V_{E'}(w_R).
+\]
+On the left, an empty list is permitted for a single polynomial. Charge a root at $r$ on the left, using the endpoint comparison or the ordinary polynomial bound. At a coincident switch, a root on the alternative branch uses the switch allowance. Retain $2G+H$ once per block. Each chain may take the smaller of its split and whole costs. The two right operators that control the simultaneous switch stay fixed in either choice. A deduction requiring the whole chain at $r$ is applied only to that whole estimate.
+
+\topic{Implementation}
+The vectorized calculation uses the less favourable endpoint correction of the two four-step orders when applying a loss that requires choosing between them. It also tries the partitions by fifth sign. The rows below give the maximum preliminary score across all $181\,440$ orders per representative. Relabelling the rays gives six copies of each.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Fold & Retained words & Maximum score & Orders above 115\\
+\midrule
+\texttt{ABCABCABA}&29&105&0\\
+\texttt{ABCABACBA}&31&107&0\\
+\texttt{ABCABCACB}&31&113&0\\
+\texttt{ABCABCBAC}&30&114&0\\
+\texttt{ABCACBACB}&29&115&0\\
+\texttt{ABCACBCAB}&27&111&0\\
+\texttt{ABCABCABC}&34&122&811\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Cyclic decomposition}
+For the remaining fold there are three matched blocks. In program order the tails are
+\[
+ T_0=f-\gmon-h+i,\qquad T_1=f-\gmon+h-i,\qquad T_2=f-\gmon+h+i.
+\]
+For $\eta\in\{-1,1\}$ put $U_\eta=f+\gmon-h+\eta i$ and $S_\eta=f-\gmon+h-\eta i$. There is a pair with tail $-U_\eta$ and a triple with tail $U_\eta$. These five groups account for $3\cdot8+2\cdot(2+3)=34$ words. Write $J_{\rm sum}$ for the sum of $16+2G+H+V_{edab}(c+T)+V_{edab}(c-T)$ over matched blocks plus the ordinary grouped pair and triple bounds, keeping pair parity. The largest $J_{\rm sum}$ in these 811 cases is 124. If $p_c>p_b$ and $g$ lacks two simple zeros, the saving of three per block already suffices.
+
+\newpage
+\section{Which zeros can be used?}\label{eligible}
+In the following deductions $X=B$. On the left of the first crossing define
+\[
+ P_\eta=D+e-U_\eta,\qquad Q_\eta=D-e+U_\eta,\qquad
+ R_\eta=D+e-S_\eta .
+\]
+These are the unmatched pair, the unmatched triple and a matched minus chain. The signs at $e$ require $D\le0$ for $P_\eta$ and $D\ge0$ for $Q_\eta$. If $D<0$, assignments to $P_\eta,R_\eta$ require $Z=D+e\ge0$ from the negative sixth sign. With $W_0=Z-f$, the seventh leaf then requires $W_0\ge0$ for $P_\eta$ and $W_0\le0$ for $R_\eta$. All inequalities allow equality.
+
+\topic{Initial deductions}
+Suppose the least power belongs to the tail. Use the basic pair charge before parity for these deductions. If $U_\eta$ starts positive, then $P_\eta<0<Q_\eta$ initially. Their sum is $2D$, so Lemma~\ref{first} saves one occurrence on the left if there is a zero. Otherwise $P_\eta(1)\le0$. Equality makes the pair cut cost at most one. A negative value forbids a two-unit gain because the required middle jump would be upwards. This argument works without any hypothesis on $D(1)$.
+
+For the next two deductions assume $D$ starts negative, has a unique left zero $\ell$ and $D(1)>0$.
+\begin{enumerate}
+\item If $U_\eta$ starts negative then $S_\eta$ starts positive. Apply Lemma~\ref{first} to $R_\eta,P_\eta$ before $\ell$, since their sum is $2W_0$. If neither vanishes, $R_\eta(\ell)\le0$. The plus partner changes from $2e(\ell)-R_\eta(\ell)$ to $-R_\eta(\ell)$. If both values are positive the switch costs zero. At equality, assigning the plus zero wastes a minus zero. Without that assignment the right first comparison is equal, so the switch again costs at most zero.
+\item For every matched $T$ starting negative, use $Z+T,Z-T$ before $\ell$. Their assignments require $Z\le0,Z\ge0$ respectively from the sixth leaf. Either a zero is wasted or the plus value reaches $\ell$ nonpositive and drops by $2e$, saving its switch. A vanishing left value is ineligible since the fifth output at $D=0$ is $+B$, incompatible with the positive sixth sign on $C$.
+\end{enumerate}
+The two partners $S_\eta$ are distinct and start positive when used. Thus the deductions are disjoint and total $2+\#\{T\text{ starting negative}\}$. They concern unused first-entry zeros and fifth-sign switches, so they still apply when the left chain is shortened with $e$ first in the plus chain. The pair parity discount is dropped when the initial deductions are used. The program compares this entire estimate with a separate local estimate and never adds the deductions to a smaller unrelated bound.
+
+\newpage
+\section{The 811 power orders}
+In this table $a,b,c,d,e$ denote powers. Put $l=\min(d,e)$ and $u=\max(d,e)$. The finite calculation checks the listed relative positions, the maximum basic sums and each applicable inequality. For $c>b$, assume henceforth that $g$ has two simple zeros.
+\begin{center}
+\small
+\begin{tabular}{llrrl}
+\toprule
+Code & Order condition & Count & Max.\ $J_{\rm sum}$ & Main reduction\\
+\midrule
+highL &$c<a<b<l$ &22&120&Three $D$ cuts\\
+lowL  &$c<a<b,\ u<a$ &13&119&Small powers of $d,e$\\
+midM  &$a<c<b,\ a<l<u<b$ &38&120&Terminal signs\\
+lowR  &$u<a<b<c$ &103&122&First crossing and initial pair\\
+highR &$a<b<c,\ b<l$ &326&124&Initial and final switches\\
+midR  &$a<l<u<b<c$ &309&122&Joint inequalities\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{The first three rows}
+For highL the left and right words of $D$ are $+-+-$ and $++--$. If $D(1)>0$ at most two left zeros and one right zero are used. Otherwise $c\le d$ from one onward and there are at most three zeros including one. For midM the sum of the separate variations gives four and $P_c>0$ in every case, so the terminal-sign test saves two more per block.
+
+For lowL the five-power strings are $67510,67512,67521$. Full gain in a block forces (1). For $67512$ one obtains $x\ge5/6$ and $3x+y\le1$, impossible. For $67510$ one obtains $x\le3/4,y\ge2$, and for $67521$ one obtains $x\le5/6,y\ge7/3$. In both cases $c<d$ up to one. For $t>1$, dividing $D$ by $t^{p_d}$ gives $t^m(x-t(t-1))-y$ with $m=4,3$, respectively. Each upper estimate is strictly negative. For $m=3$ the negative with $y$ relaxed to 2 expands at $t=1+v$ as $7/6-3v/2+3v^2/2$ plus nonnegative higher terms. For $m=4$ it starts with $5/4-2v+v^2/2+7v^3$ and has nonnegative higher terms. Use $v\le1/2$ and $v\ge1/2$ separately. Thus either full gain fails or $D$ has no cuts.
+
+\topic{High and middle powers on the right}
+In highR and midR, $p_d>p_a$. If $D(1)\le0$ and $p_d>p_c$ there is no later right zero and at most two left zeros including one. For $p_d<p_c$ the right signs are $+--+$ and the left has one variation. With $D(1)<0$ one right zero has already been passed, leaving at most one cut. With $D(1)=0$ there are at most two cuts including one. An isolated choice at one needs separate treatment.
+
+\newpage
+\section{Boundary cases and the last switch}
+If $D(1)=0$, $p_d<p_c$ and a later right zero exists in highR or midR, the two right zeros are simple and $D$ is negative immediately on both sides of one. The only extra choice there in the plus chain uses $-e$ instead of $+e$. An isolated root from this choice forces $T(1)=e(1)$, so the continuous minus chain vanishes at one. Its first comparison drops from unequal to equal. Even allowing an assignment, the four-step gain is at most three. This pays for the isolated choice. Thus use either one effective $D$ cut with no further first-crossing loss or two cuts with the applicable loss from (1). Where necessary the initial unmatched pair argument of Section~\ref{eligible} saves an additional unit.
+
+\topic{The highR case with $D(1)>0$}
+If $p_d>p_c$ the left signs are $-++-$ and there is exactly one left zero. If $p_d<p_c$, the increasing expression on page~7 gives the same conclusion. In all 326 orders a tail term is constant and (1) supplies two units of loss per matched block. The initial deductions settle 312 orders.
+
+For the remaining 14, $f$ is constant, $p_b<p_c<\min(p_d,p_e)$, and the largest exponent belongs to $\gmon,h$ or $i$. If there are fewer than four $D$ cuts, the calculation already suffices. Otherwise one cut is on the left and three on the right. The right word $+-+-$ uses all three variations, so the last zero $h_\ast$ is simple. Before the first zero of $g$, the expression $g/t^{p_a}=1-t^s+xt^{s+q}$ is positive and decreasing. Since $p_d>p_a$, $g/t^{p_d}$ decreases there too. Thus at most one right zero of $D$ precedes the first zero of $g$. Between the two zeros of $g$ one has $D<0$, so $h_\ast$ follows the second zero of $g$.
+
+Choose a matched $T$ negative near infinity. On $(h_\ast,\infty)$, $g>0,D<0$ and the two equations are $Z+T,Z-T$ with $Z=D+e$. Reading from infinity, Lemma~\ref{first} wastes a zero if either vanishes. Otherwise the plus value on the right of $h_\ast$ is nonpositive at the cut. On the left it is lower by $2e$. No first-sign increase is possible. At equality the right zero is ineligible by the fifth and sixth signs, and its first comparison is equal. The switch costs zero, saving one. The initial deductions here used only the two unmatched pairs of equations because all $T$ start positive. This final saving is disjoint.
+
+\topic{The midR case with $D(1)>0$}
+There is a unique left zero of $D$ by the signs $--++$. The initial deductions suffice in 142 orders. In the other 167, use the local unmatched estimates when $a$ is constant and otherwise take the better of these estimates and the complete initial deduction. The resulting bounds range from 116 to 120. Section~\ref{sec:cone} deals with all of them.
+
+
+\newpage
+\section{Low powers and the joint coefficient test}\label{sec:cone}
+\topic{The 103 lowR orders}
+Here $p_d,p_e<p_a<p_b<p_c$. Use three $D$ cuts. For 43 orders the tests of Section~\ref{sec:loss} already force a loss of two per block. In the other 60 the first three powers are consecutive. Two simple zeros of $g$ imply $x<1/4$. Substitution of $x\ge M/P_c$ into the last inequality of (1) gives the following consequences of full gain.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Five-power string & Consequence\\
+\midrule
+$56701,67801,67802,67812$ & Incompatible with $y>0$\\
+$56710,67821$ & $y\ge2/3$\\
+$67810$ & $y\ge5/7$\\
+$67820$ & $y\ge5/12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all compatible cases $D<0$ up to one. On the right $D/t^{p_d}=t^m(1-t+xt^2)-y$, with $m=p_a-p_d=4$ or 5. Before the first quadratic zero the product is at most $t^m(2-t)^2/4$ on $[1,2]$. Its maxima are $256/729<5/12$ for $m=4$ and $(10/7)^5(2/7)^2<5/7$ for $m=5$. Between the zeros the product is nonpositive and after the second it increases strictly. Thus full gain leaves just one $D$ cut, again saving two per block.
+
+This handles 55 orders directly with the endpoint and split estimates. Another 46 use an initial positive $U_\eta$ as in Section~\ref{eligible}. For the last two the prefix is $67853$, with $\gmon$ of degree one and $h$ constant. If $D(1)>0$, use the unique left zero and the complete initial deduction. Otherwise $m=1$ and $y\ge x$. The derivative $1-2t+3xt^2$ is negative before the first quadratic zero on $[1,2]$, since $x<1/4$ and $1-2t+3t^2/4\le0$ there. Allow a zero at one and one after the second quadratic zero. The independent crossing loss of two still applies.
+
+\topic{Active blocks for the remaining midR orders}
+Work with $D(1)>0$. Call a block active if both chains in both orders satisfy the following necessary inequalities at one, with each branch evaluated at that point.
+\[
+ F_0\ge0,\quad F_{1,L}\ge0\ge F_{1,R},\quad
+ F_{2,L},F_{2,R}\ge0,\quad F_{3,L}\ge0\ge F_{3,R},\quad J\ge0.
+\]
+Here $J=L_bL_aL_dL_e(c\pm T)$. Inactive blocks each lose two by the adjusted jump argument. For an active set $\mathcal A$ the program imposes only these weak inequalities, coordinate nonnegativity and $x-y\ge0$ on the shared vector $(a=b,c,d,e,f,\gmon,h,i)$ at one. Strict positivity of every coordinate and of $x-y$ is used when ruling out a set.
+
+\newpage
+\section{A terminal zero and integer certificates}
+\begin{prop}[A zero consumed before the right interval]\label{terminal}
+Suppose a block is active. If its terminal polynomial $J$ starts negative at zero, the terminal count on $(1,\infty)$ is at most $V(J)-1$.
+\end{prop}
+\begin{proof}
+The necessary last sign gives $J(1)\ge0$. Continuity forces a zero in $(0,1]$. Its multiplicity consumes at least one unit of Descartes' allowance. The right interval is open at one.
+\end{proof}
+Thus for a restart on the right one may pay $4-\rev_{edab}+V(J)-1$ under this sign condition. The deduction is made only on the split count. A first-entry zero at one is assigned on the left. No claim about the multiplicity of the terminal zero is needed.
+
+\topic{The left interval}
+For $\epsilon=\pm1$ use $P=c-a+b-d+e+\epsilon T$ on the left. For the plus chain $e$ can switch, so its first deletion must be $e$. Choose $1\le k\le4$ distinct deletions and orient the surviving coefficient of least degree positively. Let $v_j$ be the resulting signed coefficients in degree order and $S_j=\sum_{i=0}^jv_i$. If the $S_j$ are nonnegative, then
+\[
+       \sum_{j=0}^8 v_j t^j
+       =(1-t)\sum_{j=0}^7 S_jt^j+S_8t^8>0\qquad (0<t<1).
+\]
+At least one partial sum is strictly positive. The terminal entry has no interior zero, so the left cost is at most $k$ plus the applicable switches. This includes an assigned root at one. Each partial sum is a linear form on the same eight coordinates. It suffices to test decreases, omitting componentwise nonnegative rows.
+
+\topic{Checking implications}
+Let $A_l$ denote the active constraints, oriented nonnegatively. For every required target $b$ the verifier reconstructs the rows and checks an identity
+\[
+                D_0 b=\sum_l m_l A_l,\qquad
+                D_0\in\mathbb Z_{>0},\quad m_l\in\mathbb Z_{\ge0}.
+\]
+A certificate for the negative of a strictly positive row excludes the entire active set. Otherwise each active chain takes the lesser of its whole charge and the sum of its certified half charges. Inactive blocks receive only their two-unit loss. The switches, unused first zeros and separate groups are charged as in Sections~7--12. More precisely, if $B$ is the estimate just before the active-set test and $L_j,R_j$ are the selected half charges, the checked expression is
+\[
+ B-2(3-|\mathcal A|)-
+ \sum_{j\text{ in active blocks}}\max\{0,W_j-L_j-R_j\}\ \le\ 115 .
+\]
+
+The 167 orders require 356 active subsets after the two-unit test. Five subsets are impossible. The rest use 346 certified left restarts and the direct bounds. The file \file{multipliers.json} supplies 776 integer identities in total. Only the search for multipliers uses numerical optimization. Verification uses exact arithmetic.
+
+\newpage
+\section{An order that reaches the proposed ceiling}
+Consider the power string $478563210$. Thus $a=t^4,b=t^7$ after normalization, and the remaining terms have powers $8,5,6,3,2,1,0$. This is one of the midR orders. Its basic score is 122. For $D(1)>0$ the constant is $i$, so one matched tail starts negative. The two initial unmatched deductions and one further switch deduction reduce the charge to 119. Both unmatched pairs have no parity discount.
+
+In program order the minus chains for $T_0=f-\gmon-h+i$ and $T_2=f-\gmon+h+i$ have the same relevant budgets. The terminal coefficients of $J_-$ start negative since their lowest term is $-i$ multiplied by four negative factors. The two terminal sign lists in increasing degree are
+\[
+                 (-,+,+,-,+),\qquad (-,-,+,-,+).
+\]
+Each list has three variations. For either block when active, Proposition~\ref{terminal} leaves at most two terminal zeros on the right. The endpoint calculation for the two chains is
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Chain & Whole & Left & Right before test & Right after test\\
+\midrule
+$T_0$ minus &11&3&7&6\\
+$T_2$ minus &11&3&7&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, the left minus polynomial for $T_0$ has signs $-,+,+,-,-,-,+,+,+$ in increasing degree. Its three variations give the left charge without any cone identity. Together the two chains save four when both blocks are active. If either block is inactive it already loses two. Thus these two blocks save at least four in all cases. The other charges can be retained and the resulting estimate is $119-4=115$.
+
+\topic{What the calculation establishes}
+Combining the tree partitions, the six noncyclic fold bounds, and the cyclic cases gives the proposed upper bound of 115. The figure 115 is a ceiling from the proof method. No 115-root example is claimed. In particular the 28 integers from 88 through 115 have yet to be excluded to establish $B_8=87$ by this approach.
+
+\topic{Scope of review}
+The enumeration and integer identities can be checked separately from the argument that the tree permits the stated assignments. The most sensitive analytic steps are the choice of witnesses at coincident cuts, the simultaneous two-chain switch bound and the disjointness of initial and terminal savings. These are mathematical arguments, with finite checks of their sign configurations. The programs do not constitute a formal proof of the analytic lemmas. The result is a candidate for independent review.
+
+\newpage
+\section{Reproduction and checks}\label{sec:checks}
+Extract the companion archive. Run \file{python check.py} from the extracted directory with Python 3.10 or later, NumPy and a C++17 compiler. The default compiler is \file{g++}. Use \file{python check.py --serial} without OpenMP. Keep Python assertions enabled. The package includes a recorded run in \file{verification.txt}.
+
+\topic{Lower-bound verification}
+The metric on the tripod is the distance in magnitude within one ray and the sum of magnitudes across rays. Adding a fixed term is nonexpansive. On a ray the translated path has speed at most one, passing through zero if needed. Paths between different rays concatenate at zero. A telescoping comparison bounds total output movement by the sum of all leaf movements.
+
+The program \file{verify\_fold.py} proves strict dominance of an extreme term on each omitted tail. It subdivides the remaining positive interval into cells $[m2^s,(m+1)2^s]$. An output magnitude at the left endpoint greater than the sum of the leaf increases excludes a zero. Otherwise it uses integer interval arithmetic to fix the comparisons before the final addition. On opposite final rays, a strict sign bound for $tP'(t)$ proves monotonicity. Endpoint signs then decide existence and uniqueness. Unresolved cells are bisected. The degree-eight calculation visits 111,984 cells. The 87 isolating intervals are recorded with the lower-degree checks in \file{roots.csv}.
+
+\topic{Upper-bound verification}
+The program \file{trees.cpp} constructs every unordered tree and tests the local partitions. A second traversal in \file{outside.py} reconstructs all 120 residual trees with their assigned powers. The files \file{screen.py} and \file{scalar.py} check the seven folds and the remaining 811 orders. The powers in \file{cyclic.csv} are nine-character strings, including any initial zero. Its final columns concern only the joint-inequality stage.
+
+A separate calculation with 512-bit truth tables in \file{flat.py} checks the raw totals by word count. Including the seven folds and their ray permutations, $27\,482\,055$ orders have raw score above 115. The tests in \file{audit.py} also enumerate the switch signs, reconstruct the 776 identities in degree coordinates and require rejection of an altered multiplier.
+
+\begin{thebibliography}{3}
+\small
+\bibitem{greer} H. Greer, \emph{Pleccatives}. \url{https://www.hgreer.com/Pleccative/}.
+Also published by Hastings as \emph{Let's do the Pleccatives}, 11 December 2026.
+\bibitem{project} S. Kanswal, \emph{Positive, Negative... Pleccative????} Project manuscript, 109 pages, December 2026.
+\bibitem{notes} S. Kanswal, \emph{Root counts for binary pleccative octics}. Research notes and verification files, 28 December 2026.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,60 @@
+pleccative multicore benchmark
+  timestamp              2026-12-26T19:07:22
+  platform               Linux-6.18.64-x86_64-with-glibc2.41
+  python                 CPython 3.12.16
+  numpy                  2.3.5
+  cpu_model              AMD EPYC 9V74 80-Core Processor
+  os_cpu_count           9
+  usable_cpus            9
+  default_start_method   fork
+  start_methods          ['fork', 'spawn', 'forkserver']
+  physical_cores         9
+  ram_gb                 9.7
+  cpu_freq_mhz           2596
+  config                 {'quick': False, 'n_scal': 1000000, 'reps': 5, 'sizes': [10000, 30000, 100000, 300000, 1000000, 3000000, 10000000], 'blocks': [64, 256, 1024, 4096, 16384, 65536, 262144], 'py_tree_max': 4000000, 'procs': [1, 2, 4, 8]}
+
+[1/5] correctness gate: every backend/executor/P must reproduce the single-process reference
+      ALL IDENTICAL  (16 configurations)
+
+[2/5] strong scaling: n = 1,000,000, P in [1, 2, 4, 8], 5 reps
+      sequential balance/python              98.1 ms
+      sequential balance/numpy               17.1 ms
+      sequential canon_tree/python          293.2 ms
+      sequential canon_tree/numpy            23.7 ms
+      sequential chunked_left/python        247.4 ms
+      balance      numpy  process P=1        19.0 ms  x 0.90 (eff 0.90)  imbalance 1.00
+      canon_tree   numpy  process P=1        23.5 ms  x 1.01 (eff 1.01)  imbalance 1.00
+      balance      numpy  process P=2         8.8 ms  x 1.94 (eff 0.97)  imbalance 1.01
+      canon_tree   numpy  process P=2        13.7 ms  x 1.74 (eff 0.87)  imbalance 1.02
+      balance      numpy  process P=4         4.9 ms  x 3.48 (eff 0.87)  imbalance 1.03
+      canon_tree   numpy  process P=4         8.4 ms  x 2.82 (eff 0.71)  imbalance 1.15
+      balance      numpy  process P=8         4.0 ms  x 4.31 (eff 0.54)  imbalance 1.26
+      canon_tree   numpy  process P=8         6.2 ms  x 3.84 (eff 0.48)  imbalance 1.12
+      balance      numpy  thread  P=1        15.9 ms  x 1.08 (eff 1.08)  imbalance 1.00
+      canon_tree   numpy  thread  P=1        26.5 ms  x 0.89 (eff 0.89)  imbalance 1.00
+      balance      numpy  thread  P=2         7.7 ms  x 2.22 (eff 1.11)  imbalance 1.02
+      canon_tree   numpy  thread  P=2        11.7 ms  x 2.03 (eff 1.01)  imbalance 1.02
+      balance      numpy  thread  P=4         4.1 ms  x 4.20 (eff 1.05)  imbalance 1.04
+      canon_tree   numpy  thread  P=4        11.4 ms  x 2.07 (eff 0.52)  imbalance 1.14
+      balance      numpy  thread  P=8         3.4 ms  x 5.04 (eff 0.63)  imbalance 1.16
+      canon_tree   numpy  thread  P=8        30.5 ms  x 0.78 (eff 0.10)  imbalance 1.07
+      balance      python process P=1        97.7 ms  x 1.00 (eff 1.00)  imbalance 1.00
+      canon_tree   python process P=1       317.7 ms  x 0.92 (eff 0.92)  imbalance 1.00
+      chunked_left python process P=1       237.7 ms  x 1.04 (eff 1.04)  imbalance 1.00
+      balance      python process P=2        66.9 ms  x 1.47 (eff 0.73)  imbalance 1.03
+      canon_tree   python process P=2       160.6 ms  x 1.83 (eff 0.91)  imbalance 1.05
+      chunked_left python process P=2       126.1 ms  x 1.96 (eff 0.98)  imbalance 1.03
+      balance      python process P=4        37.3 ms  x 2.63 (eff 0.66)  imbalance 1.09
+      canon_tree   python process P=4        80.1 ms  x 3.66 (eff 0.92)  imbalance 1.07
+      chunked_left python process P=4        72.5 ms  x 3.41 (eff 0.85)  imbalance 1.05
+      balance      python process P=8        19.2 ms  x 5.12 (eff 0.64)  imbalance 1.20
+      canon_tree   python process P=8        59.2 ms  x 4.96 (eff 0.62)  imbalance 1.09
+      chunked_left python process P=8        45.3 ms  x 5.46 (eff 0.68)  imbalance 1.08
+      balance      python thread  P=1        96.8 ms  x 1.01 (eff 1.01)  imbalance 1.00
+      balance      python thread  P=2        99.6 ms  x 0.99 (eff 0.49)  imbalance 1.01
+      balance      python thread  P=4       109.0 ms  x 0.90 (eff 0.23)  imbalance 1.26
+      balance      python thread  P=8       109.7 ms  x 0.89 (eff 0.11)  imbalance 1.49
+
+finished in 21 s; 0 non-fatal error(s)
+results written to ../../evidence/scaling/multicore_f70e872b46a2_20261226_190743.json
+Send this file back, or run:  python analyze_multicore.py ../../evidence/scaling/multicore_f70e872b46a2_20261226_190743.json

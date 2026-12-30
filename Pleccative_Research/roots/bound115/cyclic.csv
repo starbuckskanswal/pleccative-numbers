@@ -1,0 +1,812 @@
+powers_abcdefghi,screen,basic_J,family,method_D_positive,before_active_sets,feasible_or_retained_sets,maximum_on_retained_sets
+035214678,116,121,midR,joint inequalities,116,1,112
+035214768,116,121,midR,joint inequalities,116,1,112
+035214786,116,121,midR,joint inequalities,116,1,112
+035214876,116,121,midR,joint inequalities,116,1,112
+037214568,116,121,midR,joint inequalities,116,1,112
+037214658,116,121,midR,joint inequalities,116,1,112
+037216458,116,121,midR,joint inequalities,116,1,114
+037218456,116,121,midR,joint inequalities,116,1,114
+038214567,117,122,midR,joint inequalities,117,1,113
+038214657,117,122,midR,joint inequalities,117,1,113
+041325678,117,120,midM,terminal signs,,0,
+041325768,117,120,midM,terminal signs,,0,
+048312567,117,122,midR,joint inequalities,117,1,113
+051234786,117,120,midM,terminal signs,,0,
+051234876,117,120,midM,terminal signs,,0,
+051243678,117,120,midM,terminal signs,,0,
+051243768,117,120,midM,terminal signs,,0,
+051248763,116,120,midM,terminal signs,,0,
+051423678,117,120,midM,terminal signs,,0,
+051432786,117,120,midM,terminal signs,,0,
+051432876,117,120,midM,terminal signs,,0,
+051436782,117,120,midM,terminal signs,,0,
+051436872,117,120,midM,terminal signs,,0,
+067235418,116,121,midR,joint inequalities,116,1,112
+067512348,116,121,midR,joint inequalities,116,1,114
+068235417,117,122,midR,joint inequalities,117,1,111
+068237415,117,122,midR,joint inequalities,117,1,111
+068512347,117,122,midR,joint inequalities,117,1,112
+071346528,117,120,midM,terminal signs,,0,
+071348526,116,120,midM,terminal signs,,0,
+071623458,116,120,midM,terminal signs,,0,
+078231456,117,120,midR,joint inequalities,117,1,115
+078236451,117,121,midR,joint inequalities,117,1,115
+078346521,117,121,midR,joint inequalities,117,1,115
+078431256,117,120,midR,joint inequalities,117,1,115
+120453678,117,120,highL,three D cuts,,0,
+120458673,117,120,highL,three D cuts,,0,
+120543678,117,120,highL,three D cuts,,0,
+120543768,117,120,highL,three D cuts,,0,
+120548763,117,120,highL,three D cuts,,0,
+120568743,117,120,highL,three D cuts,,0,
+120653478,117,120,highL,three D cuts,,0,
+120658473,117,120,highL,three D cuts,,0,
+120673458,117,120,highL,three D cuts,,0,
+120678453,117,120,highL,three D cuts,,0,
+120678543,117,120,highL,three D cuts,,0,
+120763548,117,120,highL,three D cuts,,0,
+120768543,117,120,highL,three D cuts,,0,
+123450678,118,124,highR,final switch,,0,
+123450687,116,122,highR,initial zeros,,0,
+123450786,116,122,highR,initial zeros,,0,
+123450876,116,122,highR,initial zeros,,0,
+123456078,116,122,highR,initial zeros,,0,
+123456708,116,122,highR,initial zeros,,0,
+123456780,118,124,highR,initial zeros,,0,
+123456870,118,124,highR,initial zeros,,0,
+123457680,116,122,highR,initial zeros,,0,
+123458670,118,124,highR,initial zeros,,0,
+123460785,116,122,highR,initial zeros,,0,
+123465087,116,122,highR,initial zeros,,0,
+123465780,116,122,highR,initial zeros,,0,
+123465807,116,122,highR,initial zeros,,0,
+123465870,116,122,highR,initial zeros,,0,
+123467085,116,122,highR,initial zeros,,0,
+123467805,116,122,highR,initial zeros,,0,
+123470658,116,122,highR,initial zeros,,0,
+123476058,116,122,highR,initial zeros,,0,
+123476508,116,122,highR,initial zeros,,0,
+123478056,116,122,highR,initial zeros,,0,
+123478506,116,122,highR,initial zeros,,0,
+123478560,116,122,highR,initial zeros,,0,
+123478650,116,122,highR,initial zeros,,0,
+123540768,118,124,highR,final switch,,0,
+123540786,116,122,highR,initial zeros,,0,
+123540867,116,122,highR,initial zeros,,0,
+123540876,116,122,highR,initial zeros,,0,
+123547860,116,122,highR,initial zeros,,0,
+123548760,118,124,highR,initial zeros,,0,
+123560748,118,124,highR,final switch,,0,
+123560784,118,124,highR,final switch,,0,
+123560847,116,122,highR,initial zeros,,0,
+123564708,116,122,highR,initial zeros,,0,
+123564780,118,124,highR,initial zeros,,0,
+123567480,116,122,highR,initial zeros,,0,
+123567840,116,122,highR,initial zeros,,0,
+123568704,116,122,highR,initial zeros,,0,
+123568740,118,124,highR,initial zeros,,0,
+123645870,116,122,highR,initial zeros,,0,
+123650478,118,124,highR,final switch,,0,
+123650487,116,122,highR,initial zeros,,0,
+123650874,118,124,highR,final switch,,0,
+123654078,116,122,highR,initial zeros,,0,
+123654708,116,122,highR,initial zeros,,0,
+123654780,118,124,highR,initial zeros,,0,
+123654870,118,124,highR,initial zeros,,0,
+123657480,116,122,highR,initial zeros,,0,
+123658074,116,122,highR,initial zeros,,0,
+123658470,118,124,highR,initial zeros,,0,
+123670458,118,124,highR,final switch,,0,
+123670845,116,122,highR,initial zeros,,0,
+123670854,118,124,highR,final switch,,0,
+123674058,116,122,highR,initial zeros,,0,
+123674850,118,124,highR,initial zeros,,0,
+123675840,116,122,highR,initial zeros,,0,
+123678054,116,122,highR,initial zeros,,0,
+123678450,118,124,highR,initial zeros,,0,
+123678504,116,122,highR,initial zeros,,0,
+123678540,118,124,highR,initial zeros,,0,
+123740568,116,122,highR,initial zeros,,0,
+123748560,116,122,highR,initial zeros,,0,
+123760485,116,122,highR,initial zeros,,0,
+123760548,118,124,highR,final switch,,0,
+123760584,118,124,highR,final switch,,0,
+123764508,116,122,highR,initial zeros,,0,
+123764580,118,124,highR,initial zeros,,0,
+123765480,116,122,highR,initial zeros,,0,
+123765840,116,122,highR,initial zeros,,0,
+123768504,116,122,highR,initial zeros,,0,
+123768540,118,124,highR,initial zeros,,0,
+124560738,116,122,highR,initial zeros,,0,
+124560783,116,122,highR,initial zeros,,0,
+124563708,116,122,highR,initial zeros,,0,
+124563780,116,122,highR,initial zeros,,0,
+124567038,116,122,highR,initial zeros,,0,
+124567083,116,122,highR,initial zeros,,0,
+124567308,116,122,highR,initial zeros,,0,
+124567380,116,122,highR,initial zeros,,0,
+124567803,116,122,highR,initial zeros,,0,
+124567830,116,122,highR,initial zeros,,0,
+124568703,116,122,highR,initial zeros,,0,
+124568730,116,122,highR,initial zeros,,0,
+124576038,118,124,highR,initial zeros,,0,
+124576308,118,124,highR,initial zeros,,0,
+124578036,118,124,highR,initial zeros,,0,
+124578306,118,124,highR,initial zeros,,0,
+124650378,116,122,highR,initial zeros,,0,
+124650873,116,122,highR,initial zeros,,0,
+124653078,116,122,highR,initial zeros,,0,
+124653870,116,122,highR,initial zeros,,0,
+124658073,116,122,highR,initial zeros,,0,
+124658370,116,122,highR,initial zeros,,0,
+124670358,116,122,highR,initial zeros,,0,
+124670835,116,122,highR,initial zeros,,0,
+124670853,116,122,highR,initial zeros,,0,
+124673058,116,122,highR,initial zeros,,0,
+124673805,116,122,highR,initial zeros,,0,
+124673850,116,122,highR,initial zeros,,0,
+124675803,116,122,highR,initial zeros,,0,
+124675830,116,122,highR,initial zeros,,0,
+124678035,116,122,highR,initial zeros,,0,
+124678053,116,122,highR,initial zeros,,0,
+124678305,116,122,highR,initial zeros,,0,
+124678350,116,122,highR,initial zeros,,0,
+124678503,116,122,highR,initial zeros,,0,
+124678530,116,122,highR,initial zeros,,0,
+124756038,116,122,highR,initial zeros,,0,
+124756308,116,122,highR,initial zeros,,0,
+124760385,116,122,highR,initial zeros,,0,
+124760538,116,122,highR,initial zeros,,0,
+124760583,116,122,highR,initial zeros,,0,
+124763085,116,122,highR,initial zeros,,0,
+124763508,116,122,highR,initial zeros,,0,
+124763580,116,122,highR,initial zeros,,0,
+124765038,116,122,highR,initial zeros,,0,
+124765083,116,122,highR,initial zeros,,0,
+124765308,116,122,highR,initial zeros,,0,
+124765380,116,122,highR,initial zeros,,0,
+124765803,116,122,highR,initial zeros,,0,
+124765830,116,122,highR,initial zeros,,0,
+124768503,116,122,highR,initial zeros,,0,
+124768530,116,122,highR,initial zeros,,0,
+125670348,116,122,highR,initial zeros,,0,
+125670438,116,122,highR,initial zeros,,0,
+125670834,116,122,highR,initial zeros,,0,
+125674038,116,122,highR,initial zeros,,0,
+125674308,116,122,highR,initial zeros,,0,
+125674830,116,122,highR,initial zeros,,0,
+125678034,118,124,highR,initial zeros,,0,
+125678043,116,122,highR,initial zeros,,0,
+125678304,118,124,highR,initial zeros,,0,
+125678340,118,124,highR,initial zeros,,0,
+125678403,116,122,highR,initial zeros,,0,
+125678430,118,124,highR,initial zeros,,0,
+125760348,116,122,highR,initial zeros,,0,
+125760384,116,122,highR,initial zeros,,0,
+125760438,116,122,highR,initial zeros,,0,
+125764038,116,122,highR,initial zeros,,0,
+125764308,116,122,highR,initial zeros,,0,
+125764380,116,122,highR,initial zeros,,0,
+126780345,117,123,highR,initial zeros,,0,
+126780435,117,123,highR,initial zeros,,0,
+126785340,117,123,highR,initial zeros,,0,
+126785430,117,123,highR,initial zeros,,0,
+128340567,116,122,highR,initial zeros,,0,
+128347560,116,122,highR,initial zeros,,0,
+128430567,116,122,highR,initial zeros,,0,
+128430657,116,122,highR,initial zeros,,0,
+128437650,116,122,highR,initial zeros,,0,
+128450637,116,122,highR,initial zeros,,0,
+128457630,116,122,highR,initial zeros,,0,
+128540367,116,122,highR,initial zeros,,0,
+128547360,116,122,highR,initial zeros,,0,
+128560347,116,122,highR,initial zeros,,0,
+128567340,116,122,highR,initial zeros,,0,
+128567430,116,122,highR,initial zeros,,0,
+128650437,116,122,highR,initial zeros,,0,
+128657430,116,122,highR,initial zeros,,0,
+128730564,116,122,highR,initial zeros,,0,
+128730654,116,122,highR,initial zeros,,0,
+128734560,116,122,highR,initial zeros,,0,
+128734650,116,122,highR,initial zeros,,0,
+128754036,116,122,highR,initial zeros,,0,
+128754306,116,122,highR,initial zeros,,0,
+128756034,116,122,highR,initial zeros,,0,
+128756304,116,122,highR,initial zeros,,0,
+128765340,116,122,highR,initial zeros,,0,
+128765430,116,122,highR,initial zeros,,0,
+130762584,116,120,highL,three D cuts,,0,
+130764582,116,120,highL,three D cuts,,0,
+134560782,118,124,highR,final switch,,0,
+134562780,118,124,highR,initial zeros,,0,
+134650872,116,124,highR,final switch,,0,
+134652870,116,124,highR,initial zeros,,0,
+134670852,118,124,highR,final switch,,0,
+134672850,118,124,highR,initial zeros,,0,
+134760582,117,124,highR,final switch,,0,
+134762580,117,124,highR,initial zeros,,0,
+145230768,117,121,midR,joint inequalities,119,4,112
+145230786,116,121,midR,joint inequalities,119,4,112
+145230876,116,121,midR,joint inequalities,119,4,110
+145238760,116,119,midR,joint inequalities,116,1,109
+145320678,117,117,midR,initial zeros,,0,
+145320768,117,117,midR,initial zeros,,0,
+145320786,117,117,midR,initial zeros,,0,
+145320876,117,117,midR,initial zeros,,0,
+145326708,118,119,midR,joint inequalities,116,1,114
+145326780,119,119,midR,joint inequalities,116,1,112
+145326807,116,117,midR,initial zeros,,0,
+145326870,119,119,midR,joint inequalities,116,1,111
+145327608,116,117,midR,initial zeros,,0,
+145327680,117,117,midR,initial zeros,,0,
+145327806,116,117,midR,initial zeros,,0,
+145327860,117,117,midR,initial zeros,,0,
+145328607,116,117,midR,initial zeros,,0,
+145328670,119,119,midR,joint inequalities,116,1,111
+145328706,118,119,midR,joint inequalities,116,1,113
+145328760,119,119,midR,joint inequalities,116,1,112
+145670832,116,122,highR,initial zeros,,0,
+145672830,116,122,highR,initial zeros,,0,
+145678230,116,122,highR,initial zeros,,0,
+145678320,116,122,highR,initial zeros,,0,
+146320578,119,119,midR,joint inequalities,117,1,112
+146320587,119,119,midR,joint inequalities,117,1,111
+146325078,118,119,midR,initial zeros,,0,
+146325087,118,119,midR,initial zeros,,0,
+146325708,118,119,midR,joint inequalities,116,1,112
+146325780,119,119,midR,joint inequalities,116,1,112
+146325807,118,119,midR,joint inequalities,116,1,111
+146325870,119,119,midR,joint inequalities,116,1,111
+146327508,118,119,midR,joint inequalities,116,1,113
+146327580,119,119,midR,joint inequalities,116,1,111
+146327805,118,119,midR,joint inequalities,116,1,111
+146328507,118,119,midR,joint inequalities,116,1,112
+146328570,119,119,midR,joint inequalities,116,1,111
+146328705,118,119,midR,joint inequalities,116,1,111
+147320568,121,121,midR,joint inequalities,119,4,115
+147320586,119,119,midR,joint inequalities,117,1,112
+147325068,118,119,midR,initial zeros,,0,
+147325086,116,117,midR,initial zeros,,0,
+147325608,118,119,midR,joint inequalities,116,1,113
+147325680,117,117,midR,initial zeros,,0,
+147325806,116,117,midR,initial zeros,,0,
+147325860,117,117,midR,initial zeros,,0,
+147326508,120,121,midR,joint inequalities,118,4,114
+147326580,119,119,midR,joint inequalities,116,1,112
+147326805,116,117,midR,initial zeros,,0,
+147328506,120,121,midR,joint inequalities,118,4,114
+147328560,121,121,midR,joint inequalities,118,4,114
+147328605,118,119,midR,joint inequalities,116,1,111
+147328650,117,117,midR,initial zeros,,0,
+148230657,116,122,midR,joint inequalities,120,7,114
+148230675,116,120,midR,joint inequalities,118,4,112
+148320567,122,122,midR,joint inequalities,120,7,114
+148320576,120,120,midR,joint inequalities,118,4,114
+148320675,116,116,midR,initial zeros,,0,
+148320765,116,116,midR,initial zeros,,0,
+148325067,119,120,midR,initial zeros,,0,
+148325076,117,118,midR,initial zeros,,0,
+148325607,119,120,midR,joint inequalities,117,1,114
+148325670,120,120,midR,joint inequalities,117,1,113
+148325706,117,118,midR,initial zeros,,0,
+148325760,120,120,midR,joint inequalities,117,1,113
+148326507,119,120,midR,joint inequalities,117,1,115
+148326570,120,120,midR,joint inequalities,117,1,113
+148326705,117,118,midR,initial zeros,,0,
+148326750,116,116,midR,initial zeros,,0,
+148327506,119,120,midR,joint inequalities,117,1,115
+148327560,122,122,midR,joint inequalities,119,4,115
+148327605,119,120,midR,joint inequalities,117,1,113
+148327650,118,118,midR,initial zeros,,0,
+152340768,116,119,midM,terminal signs,,0,
+152348760,116,119,midM,terminal signs,,0,
+152430678,116,119,midM,terminal signs,,0,
+152436780,116,119,midM,terminal signs,,0,
+152436870,116,119,midM,terminal signs,,0,
+152438670,116,119,midM,terminal signs,,0,
+156328740,116,117,midR,initial zeros,,0,
+156780342,117,123,highR,initial zeros,,0,
+156780432,117,123,highR,initial zeros,,0,
+156782340,117,123,highR,initial zeros,,0,
+156782430,117,123,highR,initial zeros,,0,
+157423608,116,119,midR,joint inequalities,116,1,110
+157426308,116,121,midR,joint inequalities,118,4,108
+157428306,116,119,midR,joint inequalities,116,1,107
+157428603,116,119,midR,joint inequalities,116,1,109
+158423607,118,120,midR,joint inequalities,117,1,112
+158423670,118,120,midR,joint inequalities,117,1,112
+158426703,116,118,midR,initial zeros,,0,
+158427603,118,120,midR,joint inequalities,117,1,112
+158427630,116,118,midR,initial zeros,,0,
+158670432,116,122,highR,initial zeros,,0,
+158672430,116,122,highR,initial zeros,,0,
+158760342,116,122,highR,initial zeros,,0,
+158762340,116,122,highR,initial zeros,,0,
+167230458,116,119,midR,joint inequalities,117,0,
+167320548,118,119,midR,joint inequalities,117,0,
+167328540,118,119,midR,joint inequalities,116,0,
+167430258,118,119,midR,joint inequalities,117,1,110
+167430285,116,117,midR,initial zeros,,0,
+167438250,117,119,midR,joint inequalities,116,1,108
+167520348,118,121,midR,joint inequalities,119,4,114
+167524308,116,117,midR,initial zeros,,0,
+167528304,117,119,midR,joint inequalities,116,1,110
+167528340,119,121,midR,joint inequalities,118,4,113
+168347520,116,118,midR,initial zeros,,0,
+168430257,116,118,midR,joint inequalities,116,1,109
+168520347,118,122,midR,joint inequalities,120,7,114
+168523407,117,118,midR,initial zeros,,0,
+168523740,116,120,midR,joint inequalities,117,1,108
+168524307,117,118,midR,initial zeros,,0,
+168527304,117,120,midR,joint inequalities,117,1,112
+168527340,119,122,midR,joint inequalities,119,4,115
+168527403,116,120,midR,joint inequalities,117,1,106
+176524308,116,119,midM,terminal signs,,0,
+178265430,116,122,midR,joint inequalities,119,4,113
+178340526,116,120,midR,joint inequalities,118,4,110
+178340562,118,122,midR,joint inequalities,120,7,114
+178342560,118,122,midR,joint inequalities,119,4,113
+178345620,116,118,midR,initial zeros,,0,
+178346502,116,118,midR,initial zeros,,0,
+178346520,118,120,midR,joint inequalities,117,1,111
+178430256,118,120,midR,joint inequalities,118,4,112
+178430265,116,118,midR,joint inequalities,116,1,110
+178430652,117,122,midR,joint inequalities,120,7,114
+178432056,116,118,midR,initial zeros,,0,
+178432560,116,122,midR,joint inequalities,119,4,113
+178432650,118,122,midR,joint inequalities,119,4,113
+178436250,116,120,midR,joint inequalities,117,1,107
+178524306,118,120,midR,joint inequalities,117,1,111
+178524360,116,118,midR,initial zeros,,0,
+178526304,116,120,midR,joint inequalities,117,1,108
+178526340,116,120,midR,joint inequalities,117,1,109
+178540362,116,122,midR,initial zeros,,0,
+178542360,116,122,midR,initial zeros,,0,
+178620345,118,120,midR,joint inequalities,118,4,112
+178620354,118,120,midR,joint inequalities,118,4,112
+178623405,118,118,midR,initial zeros,,0,
+178623450,120,120,midR,joint inequalities,117,1,115
+178624305,117,118,midR,initial zeros,,0,
+178624350,119,120,midR,joint inequalities,117,1,111
+178625340,116,118,midR,initial zeros,,0,
+178650432,116,122,midR,initial zeros,,0,
+178652430,116,122,midR,initial zeros,,0,
+187540362,117,120,midM,terminal signs,,0,
+187542360,117,120,midM,terminal signs,,0,
+187620345,117,120,midM,terminal signs,,0,
+187625340,117,120,midM,terminal signs,,0,
+231568740,116,119,highL,three D cuts,,0,
+231650478,116,119,highL,three D cuts,,0,
+231658470,116,119,highL,three D cuts,,0,
+231760548,116,119,highL,three D cuts,,0,
+231760584,116,119,highL,three D cuts,,0,
+231764580,116,119,highL,three D cuts,,0,
+231768540,116,119,highL,three D cuts,,0,
+234560718,116,122,highR,initial zeros,,0,
+234560781,116,122,highR,initial zeros,,0,
+234561708,116,122,highR,initial zeros,,0,
+234561780,116,122,highR,initial zeros,,0,
+234567018,116,122,highR,initial zeros,,0,
+234567081,116,122,highR,initial zeros,,0,
+234567108,116,122,highR,initial zeros,,0,
+234567180,116,122,highR,initial zeros,,0,
+234567801,116,122,highR,initial zeros,,0,
+234567810,116,122,highR,initial zeros,,0,
+234568701,116,122,highR,initial zeros,,0,
+234568710,116,122,highR,initial zeros,,0,
+234576018,118,124,highR,initial zeros,,0,
+234576108,118,124,highR,initial zeros,,0,
+234578016,118,124,highR,initial zeros,,0,
+234578106,118,124,highR,initial zeros,,0,
+234650178,116,122,highR,initial zeros,,0,
+234650871,116,122,highR,initial zeros,,0,
+234651078,116,122,highR,initial zeros,,0,
+234651870,116,122,highR,initial zeros,,0,
+234658071,116,122,highR,initial zeros,,0,
+234658170,116,122,highR,initial zeros,,0,
+234670158,116,122,highR,initial zeros,,0,
+234670815,116,122,highR,initial zeros,,0,
+234670851,116,122,highR,initial zeros,,0,
+234671058,116,122,highR,initial zeros,,0,
+234671805,116,122,highR,initial zeros,,0,
+234671850,116,122,highR,initial zeros,,0,
+234675801,116,122,highR,initial zeros,,0,
+234675810,116,122,highR,initial zeros,,0,
+234678015,116,122,highR,initial zeros,,0,
+234678051,116,122,highR,initial zeros,,0,
+234678105,116,122,highR,initial zeros,,0,
+234678150,116,122,highR,initial zeros,,0,
+234678501,116,122,highR,initial zeros,,0,
+234678510,116,122,highR,initial zeros,,0,
+234756018,116,122,highR,initial zeros,,0,
+234756108,116,122,highR,initial zeros,,0,
+234760185,116,122,highR,initial zeros,,0,
+234760518,116,122,highR,initial zeros,,0,
+234760581,116,122,highR,initial zeros,,0,
+234761085,116,122,highR,initial zeros,,0,
+234761508,116,122,highR,initial zeros,,0,
+234761580,116,122,highR,initial zeros,,0,
+234765018,116,122,highR,initial zeros,,0,
+234765081,116,122,highR,initial zeros,,0,
+234765108,116,122,highR,initial zeros,,0,
+234765180,116,122,highR,initial zeros,,0,
+234765801,116,122,highR,initial zeros,,0,
+234765810,116,122,highR,initial zeros,,0,
+234768501,116,122,highR,initial zeros,,0,
+234768510,116,122,highR,initial zeros,,0,
+235670148,116,122,highR,initial zeros,,0,
+235670418,116,122,highR,initial zeros,,0,
+235670814,116,122,highR,initial zeros,,0,
+235674018,116,122,highR,initial zeros,,0,
+235674108,116,122,highR,initial zeros,,0,
+235674810,116,122,highR,initial zeros,,0,
+235678014,118,124,highR,initial zeros,,0,
+235678041,116,122,highR,initial zeros,,0,
+235678104,118,124,highR,initial zeros,,0,
+235678140,118,124,highR,initial zeros,,0,
+235678401,116,122,highR,initial zeros,,0,
+235678410,118,124,highR,initial zeros,,0,
+235760148,116,122,highR,initial zeros,,0,
+235760184,116,122,highR,initial zeros,,0,
+235760418,116,122,highR,initial zeros,,0,
+235764018,116,122,highR,initial zeros,,0,
+235764108,116,122,highR,initial zeros,,0,
+235764180,116,122,highR,initial zeros,,0,
+236780145,117,123,highR,initial zeros,,0,
+236780415,117,123,highR,initial zeros,,0,
+236785140,117,123,highR,initial zeros,,0,
+236785410,117,123,highR,initial zeros,,0,
+238450617,116,122,highR,initial zeros,,0,
+238457610,116,122,highR,initial zeros,,0,
+238540167,116,122,highR,initial zeros,,0,
+238560147,116,122,highR,initial zeros,,0,
+238567140,116,122,highR,initial zeros,,0,
+238567410,116,122,highR,initial zeros,,0,
+238650417,116,122,highR,initial zeros,,0,
+238657410,116,122,highR,initial zeros,,0,
+238754016,116,122,highR,initial zeros,,0,
+238754106,116,122,highR,initial zeros,,0,
+238756014,116,122,highR,initial zeros,,0,
+238756104,116,122,highR,initial zeros,,0,
+238765140,116,122,highR,initial zeros,,0,
+238765410,116,122,highR,initial zeros,,0,
+245671803,116,122,highR,initial zeros,,0,
+245673801,116,122,highR,initial zeros,,0,
+245678013,116,122,highR,initial zeros,,0,
+245678103,116,122,highR,initial zeros,,0,
+256430718,118,119,midR,joint inequalities,117,1,112
+256430781,116,117,midR,initial zeros,,0,
+256430817,118,119,midR,joint inequalities,117,1,113
+256430871,116,117,midR,initial zeros,,0,
+256437018,118,119,midR,initial zeros,,0,
+256437081,116,117,midR,initial zeros,,0,
+256437801,116,117,midR,initial zeros,,0,
+256437810,118,119,midR,joint inequalities,116,1,114
+256438017,118,119,midR,initial zeros,,0,
+256438071,116,117,midR,initial zeros,,0,
+256438701,116,117,midR,initial zeros,,0,
+256438710,118,119,midR,joint inequalities,116,1,113
+257430618,120,121,midR,joint inequalities,119,4,114
+257430681,116,117,midR,initial zeros,,0,
+257430816,118,119,midR,joint inequalities,117,1,112
+257431608,118,119,midR,joint inequalities,116,1,111
+257431680,116,117,midR,initial zeros,,0,
+257436018,120,121,midR,joint inequalities,116,1,110
+257436081,116,117,midR,initial zeros,,0,
+257436108,120,121,midR,joint inequalities,118,4,113
+257436180,118,119,midR,joint inequalities,116,1,111
+257436801,116,117,midR,initial zeros,,0,
+257436810,118,119,midR,joint inequalities,116,1,113
+257438016,120,121,midR,joint inequalities,116,1,110
+257438106,116,117,midR,initial zeros,,0,
+257438601,118,119,midR,joint inequalities,116,1,113
+257438610,120,121,midR,joint inequalities,118,4,114
+258430176,116,116,midR,initial zeros,,0,
+258430617,121,122,midR,joint inequalities,120,7,114
+258430671,119,120,midR,joint inequalities,118,4,114
+258430716,119,120,midR,joint inequalities,118,4,114
+258431607,119,120,midR,joint inequalities,117,1,113
+258431670,119,120,midR,joint inequalities,117,1,113
+258436017,119,120,midR,initial zeros,,0,
+258436071,117,118,midR,initial zeros,,0,
+258436107,119,120,midR,joint inequalities,117,1,111
+258436170,119,120,midR,joint inequalities,117,1,112
+258436701,117,118,midR,initial zeros,,0,
+258436710,119,120,midR,joint inequalities,117,1,115
+258437016,119,120,midR,initial zeros,,0,
+258437601,119,120,midR,joint inequalities,117,1,115
+258437610,121,122,midR,joint inequalities,119,4,115
+267431058,116,117,midR,initial zeros,,0,
+267435018,117,119,midR,initial zeros,,0,
+267438015,117,119,midR,initial zeros,,0,
+267538014,116,119,midR,initial zeros,,0,
+268435017,118,120,midR,initial zeros,,0,
+268437015,118,120,midR,initial zeros,,0,
+268530417,116,120,midR,joint inequalities,118,4,111
+268530714,117,120,midR,joint inequalities,118,4,113
+268534017,117,118,midR,initial zeros,,0,
+268534107,116,118,midR,initial zeros,,0,
+268534701,116,118,midR,initial zeros,,0,
+268534710,118,120,midR,joint inequalities,117,1,110
+268537014,118,120,midR,initial zeros,,0,
+268537401,116,120,midR,joint inequalities,117,1,109
+268537410,118,122,midR,joint inequalities,119,4,113
+278430156,116,116,midR,initial zeros,,0,
+278430615,116,118,midR,joint inequalities,116,0,
+278430651,116,118,midR,joint inequalities,116,0,
+278431056,117,118,midR,initial zeros,,0,
+278431650,116,118,midR,initial zeros,,0,
+278435016,116,118,midR,initial zeros,,0,
+278435610,116,118,midR,initial zeros,,0,
+278436015,116,118,midR,initial zeros,,0,
+278436051,116,118,midR,initial zeros,,0,
+278534016,117,120,midR,initial zeros,,0,
+278536014,116,120,midR,initial zeros,,0,
+278540163,117,118,midR,joint inequalities,116,1,113
+278541063,118,120,midR,initial zeros,,0,
+278541306,116,118,midR,initial zeros,,0,
+278541360,116,118,midR,initial zeros,,0,
+278543061,117,120,midR,initial zeros,,0,
+278543106,117,118,midR,initial zeros,,0,
+278543160,117,118,midR,initial zeros,,0,
+278543601,116,120,midR,joint inequalities,117,1,110
+278546301,116,118,midR,initial zeros,,0,
+278630415,116,120,midR,joint inequalities,118,4,114
+278630451,116,120,midR,joint inequalities,118,4,114
+278631450,116,120,midR,joint inequalities,117,1,109
+278634150,116,120,midR,joint inequalities,117,1,111
+278634510,116,116,midR,initial zeros,,0,
+278635410,117,118,midR,initial zeros,,0,
+287635410,117,120,midM,terminal signs,,0,
+345670128,116,122,highR,initial zeros,,0,
+345670218,116,122,highR,initial zeros,,0,
+345670812,116,122,highR,initial zeros,,0,
+345672018,116,122,highR,initial zeros,,0,
+345672108,116,122,highR,initial zeros,,0,
+345672810,116,122,highR,initial zeros,,0,
+345678012,118,124,highR,initial zeros,,0,
+345678021,116,122,highR,initial zeros,,0,
+345678102,118,124,highR,initial zeros,,0,
+345678120,118,124,highR,initial zeros,,0,
+345678201,116,122,highR,initial zeros,,0,
+345678210,118,124,highR,initial zeros,,0,
+345760128,116,122,highR,initial zeros,,0,
+345760182,116,122,highR,initial zeros,,0,
+345760218,116,122,highR,initial zeros,,0,
+345762018,116,122,highR,initial zeros,,0,
+345762108,116,122,highR,initial zeros,,0,
+345762180,116,122,highR,initial zeros,,0,
+346780125,117,123,highR,initial zeros,,0,
+346780215,117,123,highR,initial zeros,,0,
+346785120,117,123,highR,initial zeros,,0,
+346785210,117,123,highR,initial zeros,,0,
+348120567,116,122,lowR,initial pair,,0,
+348127560,116,122,lowR,initial pair,,0,
+348210567,116,122,lowR,initial pair,,0,
+348210657,116,122,lowR,initial pair,,0,
+348560127,116,122,highR,initial zeros,,0,
+348567120,116,122,highR,initial zeros,,0,
+348567210,116,122,highR,initial zeros,,0,
+348650217,116,122,highR,initial zeros,,0,
+348657210,116,122,highR,initial zeros,,0,
+348752016,116,122,highR,initial zeros,,0,
+348752106,116,122,highR,initial zeros,,0,
+348756012,116,122,highR,initial zeros,,0,
+348756102,116,122,highR,initial zeros,,0,
+348765120,116,122,highR,initial zeros,,0,
+348765210,116,122,highR,initial zeros,,0,
+356782014,117,123,highR,initial zeros,,0,
+356782104,117,123,highR,initial zeros,,0,
+356784012,117,123,highR,initial zeros,,0,
+356784102,117,123,highR,initial zeros,,0,
+358674012,116,122,highR,initial zeros,,0,
+358674102,116,122,highR,initial zeros,,0,
+367452108,117,121,midR,joint inequalities,118,4,113
+367540128,121,121,midR,joint inequalities,119,4,115
+367540182,117,117,midR,initial zeros,,0,
+367540218,117,117,midR,initial zeros,,0,
+367540812,116,117,midR,initial zeros,,0,
+367540821,116,117,midR,initial zeros,,0,
+367541028,119,119,midR,initial zeros,,0,
+367541820,116,117,midR,initial zeros,,0,
+367542018,117,117,midR,initial zeros,,0,
+367542108,117,117,midR,initial zeros,,0,
+367548012,119,119,midR,initial zeros,,0,
+367548021,119,119,midR,initial zeros,,0,
+367548102,119,119,midR,joint inequalities,116,1,114
+367548120,121,121,midR,joint inequalities,118,4,114
+367548210,117,117,midR,initial zeros,,0,
+368452107,116,120,midR,joint inequalities,117,1,111
+368540127,122,122,midR,joint inequalities,120,7,115
+368540172,116,116,midR,initial zeros,,0,
+368540217,118,118,midR,joint inequalities,116,1,113
+368540712,119,120,midR,joint inequalities,118,4,114
+368540721,119,120,midR,joint inequalities,118,4,114
+368541027,120,120,midR,initial zeros,,0,
+368541207,116,116,midR,initial zeros,,0,
+368541702,117,118,midR,initial zeros,,0,
+368541720,119,120,midR,joint inequalities,117,1,113
+368542017,116,116,midR,initial zeros,,0,
+368542107,116,116,midR,initial zeros,,0,
+368542701,117,118,midR,initial zeros,,0,
+368542710,119,120,midR,joint inequalities,117,1,113
+368547012,120,120,midR,initial zeros,,0,
+368547021,120,120,midR,initial zeros,,0,
+368547102,120,120,midR,joint inequalities,117,1,115
+368547120,122,122,midR,joint inequalities,119,4,115
+368547201,120,120,midR,joint inequalities,117,1,115
+368547210,122,122,midR,joint inequalities,119,4,115
+374658012,116,119,midM,terminal signs,,0,
+374658102,116,119,midM,terminal signs,,0,
+374658120,116,119,midM,terminal signs,,0,
+374658210,116,119,midM,terminal signs,,0,
+376540128,116,119,midM,terminal signs,,0,
+376548120,116,119,midM,terminal signs,,0,
+378540126,120,120,midR,joint inequalities,118,4,115
+378540162,118,118,midR,joint inequalities,116,1,114
+378541026,117,118,midR,initial zeros,,0,
+378542016,116,118,midR,initial zeros,,0,
+378542106,117,118,midR,initial zeros,,0,
+378542160,117,118,midR,initial zeros,,0,
+378546012,116,118,midR,initial zeros,,0,
+378546021,116,118,midR,initial zeros,,0,
+378546102,117,118,midR,initial zeros,,0,
+378546120,119,120,midR,joint inequalities,117,1,113
+378640125,119,120,midR,joint inequalities,118,4,115
+378641025,117,118,midR,initial zeros,,0,
+378645012,116,116,midR,initial zeros,,0,
+378645021,116,116,midR,initial zeros,,0,
+378645120,117,118,midR,initial zeros,,0,
+378645210,116,118,midR,initial zeros,,0,
+378654012,116,122,midR,initial zeros,,0,
+378654102,116,122,midR,initial zeros,,0,
+387640125,117,120,midM,terminal signs,,0,
+387645120,117,120,midM,terminal signs,,0,
+387645210,117,120,midM,terminal signs,,0,
+387654012,117,120,midM,terminal signs,,0,
+387654102,117,120,midM,terminal signs,,0,
+456780123,117,123,highR,initial zeros,,0,
+456780213,117,123,highR,initial zeros,,0,
+456783120,117,123,highR,initial zeros,,0,
+456783210,117,123,highR,initial zeros,,0,
+458120367,116,122,lowR,initial pair,,0,
+458127360,116,122,lowR,initial pair,,0,
+458210367,116,122,lowR,initial pair,,0,
+458210637,116,122,lowR,initial pair,,0,
+458230617,116,122,lowR,initial pair,,0,
+458320167,116,122,lowR,initial pair,,0,
+458763120,116,122,highR,initial zeros,,0,
+458763210,116,122,highR,initial zeros,,0,
+478560123,118,120,midR,joint inequalities,118,4,114
+478563120,117,122,midR,joint inequalities,119,4,113
+478563201,116,120,midR,joint inequalities,117,1,113
+478563210,119,122,midR,joint inequalities,119,4,115
+478650123,120,120,midR,joint inequalities,118,4,114
+478650132,120,120,midR,joint inequalities,118,4,114
+478650213,120,120,midR,joint inequalities,118,4,114
+478650231,120,120,midR,joint inequalities,118,4,114
+478650312,116,116,midR,initial zeros,,0,
+478650321,116,116,midR,initial zeros,,0,
+478651023,118,118,midR,initial zeros,,0,
+478651032,118,118,midR,initial zeros,,0,
+478651203,118,118,midR,initial zeros,,0,
+478651230,120,120,midR,joint inequalities,117,1,115
+478651320,116,116,midR,initial zeros,,0,
+478652013,118,118,midR,initial zeros,,0,
+478652031,118,118,midR,initial zeros,,0,
+478652103,118,118,midR,initial zeros,,0,
+478652130,120,120,midR,joint inequalities,117,1,115
+478652310,116,116,midR,initial zeros,,0,
+478653012,116,116,midR,initial zeros,,0,
+478653021,116,116,midR,initial zeros,,0,
+478653102,116,116,midR,initial zeros,,0,
+478653120,118,118,midR,initial zeros,,0,
+478653201,116,116,midR,initial zeros,,0,
+478653210,118,118,midR,initial zeros,,0,
+567012348,116,121,lowR,two per block,,0,
+567012438,116,121,lowR,two per block,,0,
+567014238,116,121,lowR,two per block,,0,
+567018234,116,121,lowR,two per block,,0,
+567103428,116,119,lowR,two per block,,0,
+567104328,118,121,lowR,two per block,,0,
+567108324,118,121,lowR,two per block,,0,
+567108342,116,119,lowR,two per block,,0,
+567108423,116,119,lowR,two per block,,0,
+567108432,116,119,lowR,two per block,,0,
+568120347,116,122,lowR,initial pair,,0,
+568127340,116,122,lowR,initial pair,,0,
+568210347,116,122,lowR,initial pair,,0,
+568210437,116,122,lowR,initial pair,,0,
+568217430,116,122,lowR,initial pair,,0,
+568230417,116,122,lowR,initial pair,,0,
+568237410,116,122,lowR,initial pair,,0,
+568320147,116,122,lowR,initial pair,,0,
+568327140,116,122,lowR,initial pair,,0,
+568340127,116,122,lowR,initial pair,,0,
+568347120,116,122,lowR,initial pair,,0,
+568347210,116,122,lowR,initial pair,,0,
+568430217,116,122,lowR,initial pair,,0,
+568437210,116,122,lowR,initial pair,,0,
+675104328,116,119,lowL,small d and e,,0,
+675108324,116,119,lowL,small d and e,,0,
+675120348,117,119,lowL,small d and e,,0,
+675123408,117,117,lowL,small d and e,,0,
+675124308,119,119,lowL,small d and e,,0,
+675124380,117,117,lowL,small d and e,,0,
+675128304,117,119,lowL,small d and e,,0,
+675128340,117,119,lowL,small d and e,,0,
+675210348,116,119,lowL,small d and e,,0,
+675210438,117,119,lowL,small d and e,,0,
+675214038,117,119,lowL,small d and e,,0,
+675218034,116,119,lowL,small d and e,,0,
+675218430,116,119,lowL,small d and e,,0,
+678012345,117,122,lowR,two per block,,0,
+678012435,117,122,lowR,two per block,,0,
+678021453,117,120,lowR,two per block,,0,
+678021543,117,120,lowR,two per block,,0,
+678023451,117,121,lowR,two per block,,0,
+678023541,117,121,lowR,two per block,,0,
+678103425,117,120,lowR,two per block,,0,
+678104325,117,120,lowR,two per block,,0,
+678105324,117,120,lowR,two per block,,0,
+678105342,117,120,lowR,two per block,,0,
+678105423,117,120,lowR,two per block,,0,
+678105432,117,120,lowR,two per block,,0,
+678120345,120,122,lowR,initial pair,,0,
+678120354,118,120,lowR,two per block,,0,
+678120543,116,116,lowR,two per block,,0,
+678123045,118,120,lowR,two per block,,0,
+678123054,116,118,lowR,two per block,,0,
+678123405,120,120,lowR,two per block,,0,
+678123450,120,120,lowR,two per block,,0,
+678123504,117,118,lowR,two per block,,0,
+678123540,119,120,lowR,two per block,,0,
+678124305,119,120,lowR,two per block,,0,
+678124350,119,120,lowR,two per block,,0,
+678124503,117,118,lowR,two per block,,0,
+678125304,118,120,lowR,two per block,,0,
+678125340,120,122,lowR,initial pair,,0,
+678125403,119,120,lowR,two per block,,0,
+678125430,117,118,lowR,two per block,,0,
+678201435,117,120,lowR,two per block,,0,
+678201453,117,120,lowR,two per block,,0,
+678201543,117,120,lowR,two per block,,0,
+678210345,122,122,lowR,initial pair,,0,
+678210354,120,120,lowR,two per block,,0,
+678210435,122,122,lowR,initial pair,,0,
+678210453,120,120,lowR,two per block,,0,
+678210534,120,120,lowR,two per block,,0,
+678210543,120,120,lowR,two per block,,0,
+678213045,118,120,lowR,two per block,,0,
+678213054,116,118,lowR,two per block,,0,
+678213450,116,116,lowR,two per block,,0,
+678213540,116,116,lowR,two per block,,0,
+678214035,118,120,lowR,two per block,,0,
+678214053,116,118,lowR,two per block,,0,
+678214350,116,116,lowR,two per block,,0,
+678214530,120,120,lowR,two per block,,0,
+678215034,118,120,lowR,two per block,,0,
+678215043,118,120,lowR,two per block,,0,
+678215340,118,118,lowR,two per block,,0,
+678215403,116,116,lowR,two per block,,0,
+678215430,122,122,lowR,initial pair,,0,
+678230415,116,122,lowR,initial pair,,0,
+678235410,116,122,lowR,initial pair,,0,
+678320145,116,122,lowR,initial pair,,0,
+678325140,116,122,lowR,initial pair,,0,
+678340125,116,122,lowR,initial pair,,0,
+678345120,116,122,lowR,initial pair,,0,
+678345210,116,122,lowR,initial pair,,0,
+678430215,116,122,lowR,initial pair,,0,
+678435210,116,122,lowR,initial pair,,0,
+678510342,116,122,lowR,initial pair,,0,
+678510432,116,122,lowR,initial pair,,0,
+678512340,116,122,lowR,initial pair,,0,
+678512430,116,122,lowR,initial pair,,0,
+678532014,116,122,lowR,initial pair,,0,
+678532104,116,122,lowR,short right interval,,0,
+678534012,116,122,lowR,initial pair,,0,
+678534102,116,122,lowR,short right interval,,0,
+678543120,116,122,lowR,initial pair,,0,
+678543210,116,122,lowR,initial pair,,0,

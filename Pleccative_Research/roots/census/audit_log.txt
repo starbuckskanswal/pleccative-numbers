@@ -1,0 +1,5 @@
+All 256 signed polynomials checked by Sturm counts. All 768 gcds are constant.
+All flat zeros and lower ties verified.
+C++ enumeration matches the complete histogram and all 358 unrestricted counts.
+All 511,940 ordered tree and candidate decisions match.
+The two folds, one-root example, separation, overlaps and incidences agree.

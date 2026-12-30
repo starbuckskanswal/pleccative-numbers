@@ -1,0 +1,11 @@
+{
+  "catalan_cutoff": 1024,
+  "exact_cutoff": 64,
+  "max_mass_error": 2.5979218776228663e-14,
+  "max_probability_error_through_64": 1.2212453270876722e-15,
+  "unit_words": 88573,
+  "unit_zero_witnesses": 50887,
+  "seed": 20261223,
+  "draws_per_size": 20000,
+  "tent_depth": 12
+}

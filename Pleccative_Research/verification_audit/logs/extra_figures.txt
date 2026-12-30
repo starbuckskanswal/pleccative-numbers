@@ -1,0 +1,4 @@
+Figures 16 and 17, both grid traces, all 33 gap markers and Table 55 agree.
+Tables 27-28 and 30, 39 prior deductions and all 1223 cyclic upper estimates agree.
+Counts by method {'D_variations': 566, 'separate': 189, 'first_zero': 133, 'Descartes': 6, 'one_operator': 1, 'crossing': 304, 'three_operators': 1, 'first_derivative': 23}
+The six startup figures, two differences and four seven-call medians match the records.

@@ -1,0 +1,13 @@
+family,added_power,bits,polynomials,root_occurrences,distinct_cuts,monotone_pieces,bound_A,bound_B,bound_C,runs_in_increasing_radius
+symmetric,5,96,46,81,80,23,16,11,19,A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B-
+symmetric,6,96,94,209,208,39,32,27,19,A- C+ C- B+ B- C+ C- B+ B- C+ C- A+ A- C+ C- B+ B- C+ C- A+ A- C+ C- B+ B- C+ C- B+ B- C+ C- A+ A- C+ C- B+ B- C+ C-
+symmetric,7,96,190,513,512,65,32,53,45,A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A-
+symmetric,8,96,382,1217,1216,107,74,53,87,A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B-
+sparse_scale,5,560,46,75,75,23,16,11,19,A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B-
+sparse_scale,6,560,94,187,187,39,32,27,19,A- C+ C- B+ B- C+ C- B+ B- C+ C- A+ A- C+ C- B+ B- C+ C- A+ A- C+ C- B+ B- C+ C- B+ B- C+ C- A+ A- C+ C- B+ B- C+ C-
+sparse_scale,7,560,190,467,467,65,32,53,45,A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A-
+sparse_scale,8,560,382,1123,1123,107,74,53,87,A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B-
+quartic,5,560,46,79,79,23,16,11,19,A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B-
+quartic,6,560,94,199,199,39,32,27,19,A- C+ C- B+ B- C+ C- B+ B- C+ C- A+ A- C+ C- B+ B- C+ C- A+ A- C+ C- B+ B- C+ C- B+ B- C+ C- A+ A- C+ C- B+ B- C+ C-
+quartic,7,560,190,491,491,65,32,53,45,A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A- C+ C- A+ A- B+ B- A+ A- C+ C- A+ A-
+quartic,8,560,382,1171,1171,107,74,53,87,A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B- A+ A- B+ B- C+ C- B+ B- A+ A- B+ B-

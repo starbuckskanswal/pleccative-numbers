@@ -1,0 +1,2 @@
+words=1093 seed_interval_pairs=433024 suffixes=7108
+weighted_words=512 weighted_seed_interval_pairs=16384 all matched

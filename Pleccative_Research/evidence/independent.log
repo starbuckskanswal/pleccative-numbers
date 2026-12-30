@@ -1,0 +1,15 @@
+42 binary entries agree with archived transcription. Triples: [['+10 −1 |1', '+9', '+8', '+10'], ['+10 −2 |5', '+5', '+3', '+7'], ['+4 −7 |9', '|2', '|6', '+2'], ['+5 −5 |5', '0', '|5', '+5'], ['+10 −2 +3', '+11', '+11', '+11'], ['|4 |6 −3', '|7', '|7', '|7'], ['+9 −16 |16', '0', '|9', '+9']]
+All nonempty unit multisets through mass 14: 679
+Extrema on all multisets of 1 to 6 terms with radii in {1,2,3}: 5004
+Ordered n= 0: 1 of 1 attain zero
+Ordered n= 1: 0 of 3 attain zero
+Ordered n= 2: 6 of 9 attain zero
+Ordered n= 3: 0 of 27 attain zero
+Ordered n= 4: 54 of 81 attain zero
+Ordered n= 5: 0 of 243 attain zero
+Ordered n= 6: 510 of 729 attain zero
+Ordered n= 7: 0 of 2187 attain zero
+Ordered n= 8: 4830 of 6561 attain zero
+Ordered n= 9: 0 of 19683 attain zero
+Ordered n=10: 45486 of 59049 attain zero
+Ordered totals including empty word: 88573 50887

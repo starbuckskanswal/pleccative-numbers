@@ -1,0 +1,8 @@
+Wed Dec 30 04:50:05 UTC 2026
+Verified all 19,896,828 orders above 119. Local tests leave 509,928 in five folds and 204 extra cases.
+Verified the additional 48, 36 and 120 cases with respective bounds 116, 118 and 107.
+Fresh C++ run agrees on the screen and all five complete score distributions at 119.
+Verified 1,223 cyclic orders. Six final cases use Descartes and two use scaled derivatives.
+Final upper bound 119.
+Wed Dec 30 04:52:21 UTC 2026
+COMPLETE screen119

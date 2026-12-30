@@ -1,0 +1,24 @@
+python  left     260.372 ms     1.00x vs Python
+python  tree     338.710 ms     1.00x vs Python
+python  totals   103.314 ms     1.00x vs Python
+numpy   tree      27.454 ms    12.34x vs Python
+numpy   totals    18.332 ms     5.64x vs Python
+native  left       5.937 ms    43.86x vs Python
+native  tree       8.723 ms    38.83x vs Python
+native  totals     0.871 ms   118.62x vs Python
+numpy   tree    P=1     22.676 ms    1.21x same backend
+numpy   balance P=1     16.482 ms    1.11x same backend
+numpy   tree    P=2     15.723 ms    1.75x same backend
+numpy   balance P=2      9.032 ms    2.03x same backend
+numpy   tree    P=4     16.344 ms    1.68x same backend
+numpy   balance P=4      5.445 ms    3.36x same backend
+numpy   tree    P=8     43.438 ms    0.63x same backend
+numpy   balance P=8      6.059 ms    3.02x same backend
+native  tree    P=1      9.025 ms    0.97x same backend
+native  balance P=1      1.233 ms    0.85x same backend
+native  tree    P=2      5.325 ms    1.64x same backend
+native  balance P=2      1.051 ms    1.00x same backend
+native  tree    P=4      3.173 ms    2.75x same backend
+native  balance P=4      0.718 ms    1.46x same backend
+native  tree    P=8      2.151 ms    4.06x same backend
+native  balance P=8      0.847 ms    1.23x same backend

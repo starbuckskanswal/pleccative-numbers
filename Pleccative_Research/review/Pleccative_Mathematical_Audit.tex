@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,fancyhdr,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdftitle={Mathematical audit of Positive, Negative... Pleccative????}]{hyperref}
+\definecolor{pine}{RGB}{0,92,82}
+\definecolor{ink}{RGB}{22,45,57}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{pine} PLECCATIVE NUMBERS\quad / \quad MATHEMATICAL AUDIT}
+\fancyhead[R]{\small\sffamily 30 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Sarthak Kanswal\quad / \quad Manuscript under review}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\heading}[2]{\noindent{\sffamily\bfseries\large\color{pine}#1}\par\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#2}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\raggedbottom
+\heading{Scope and findings}{Positive, Negative... Pleccative????}
+The audit examines the mathematics and the numerical evidence in the manuscript dated 30 December 2026. The author of the paper is Sarthak Kanswal. References below use its theorem, table and section numbers.
+
+\topic{The correction that affects a numeric entry}
+Table 19 on page 40 gave the same maximum for two different optimization problems when $N=27$. Here $N$ is the number of signed forms retained by an oriented tree. For each of the 36 trees in this class, the new calculation tested all $9!/2=181{,}440$ exponent orders up to reversal. It also maximized the spanning-tree weight separately.
+
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}Xrr@{}}
+\toprule
+Quantity for $N=27$ & Original table & Verified value\\
+\midrule
+Maximum weight of a path visiting each leaf once & 165 & \textbf{163}\\
+Maximum weight of a spanning tree & 165 & 165\\
+\bottomrule
+\end{tabularx}
+\end{center}
+A spanning tree can branch. A path cannot. The later screens already used the correct path weight of 163. The correction does not change their counts or the bound in Theorem 12.1. A new test compares the typeset entries with both columns of the stored certificate.
+
+\topic{Which conclusions survived the checks?}
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+Question & Finding and scope\\
+\midrule
+Flat octic & Twelve roots for the displayed coefficients. A separate interlacing calculation excludes thirteen under the reduction in Sections 7 and 8.\\
+One fixed binary octic & Maximum 21 in either order convention. Both computations agree on every root set and its frequency.\\
+Varying binary octics & Three explicit folds have 87 roots. The sharp value under weak dominance is 87. The unrestricted upper argument uses both finite enumeration and analytic inequalities.\\
+Weighted left folds & Direct interval replay and minimum partitions agree with the new counting method. Exact arithmetic reproduces the stated block density enclosure.\\
+\bottomrule
+\end{tabularx}
+
+\topic{Limits of the review}
+The unrestricted equality $B_8=87$ remains open. The paper retains the computer-assisted bound $87\le B_8\le119$. The proposed 116 bound stays separate. The checks distinguish fresh derivations, reruns with archived programs and tests on finite domains. They do not constitute formal proof checking, external peer review or a determination of publication priority.
+
+\newpage
+\heading{Steps 1 and 2}{Tripod arithmetic and probability}
+\topic{1\quad Test the algebra before using it}
+Equal rays add lengths. On different rays the smaller length cancels and the excess remains on the longer ray. Equal lengths on different rays give the shared origin. Only a permutation of ray labels is used for the additive tests. The cyclic multiplication convention is fixed in Section 2 of the paper.
+
+The proof of Theorem 2.6 can recover the radius classes without assuming continuity. For any nonzero point, its two annihilators and the point itself form its radius class. Combining a point with all three members of a second class singles out the one on the same ray by its unique output radius. An automorphism thus permutes the rays globally. Its common positive additive radius map is monotone and hence linear.
+
+For the bracketing ball, define $\phi_i$ to be minus the radius on ray $i$ and plus the radius elsewhere. The triangle inequality on the two other rays gives subadditivity. Summation along a tree bounds $\phi_i$ by $S-2t_i$. Unit outputs also have the parity of $S$. Reserving the desired output units leaves a balanced matching problem. In fixed order, deleting adjacent unlike units preserves the half-mass condition until one ray reaches half, when a two-colour matching finishes the construction.
+
+\begin{center}
+\begin{tabularx}{.98\linewidth}{@{}Xr@{}}
+\toprule
+Fresh enumeration in \code{review/words.py} & Cases\\
+\midrule
+Nonempty unit multisets of total mass at most 16 & 968\\
+Multisets of at most six steps with radii 1 through 3 & 5,004\\
+Ordered, nonempty unit words of lengths 1 through 10 & 88,572\\
+Partition instances of sizes 1 through 6 with weights 1 through 4 & 209\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The appendix counts the empty ordered word as well, giving 88,573. In the reduction of Theorem 3.7, the lowest common ancestor of the two special leaves isolates disjoint ordinary masses $u,v$. The last cancellation is equivalent to $W-u-v=|u-v|$, hence to a half-sum. The finite tests check this construction. The proof supplies the complexity conclusion.
+
+\topic{2\quad Separate the limiting argument from the certificate}
+For the critical tree, the generating-function bound gives integrability before taking the small-angle limit, which yields $\E M=\sqrt{3/2}$. The conditioning argument uses coalescence within each parity class. The stationary mass at the origin is doubled for even inputs. Omitting this factor would give the wrong probability.
+
+The new rational check multiplied the drive polynomial by itself and by its reversal to check all 253 lower masses. It then bounded the stationary test function for radii 0 through 421 and bounded the infinite tail together from 422 onward. The resulting enclosure implies
+\[
+                       0.2674346277<p_*<0.2674346281.
+\]
+Independently, the two live counters $x,y$ of Theorem 9.3 evolve, up to permutation, to $(x,y),(x+y,x),(x+y,y)$ with equal probabilities. Expanding homogeneous polynomials of degrees one through three recovers limiting moments $7/12$ and $143/12$ for orders one and two, and the third-moment pole coefficient $243/28672$ at $z=15/64$.
+
+\newpage
+\heading{Steps 3 and 4}{What the octic counts measure}
+\topic{3\quad Separate a top tie from a binary zero}
+The fixed weights, in increasing powers, are
+\[
+ (401,1632,4477,7534,9490,8255,5374,2186,577).
+\]
+The three pair differences have 15 distinct simple positive zeros. At three of them the third total is larger. The remaining 12 tie for the lead. As a direct check, at $t=1$ the totals are $(13309,13308,13309)$ and the least binary radius is 18.
+
+A 13th flat root would require 15 pair events and exactly two lower ties. With all three pair projections alternating, only the periodic colouring survives up to relabelling. The program \code{flat.py} enumerated adjacent swaps and merged the old and new events by testing both possible next events. The surviving event words numbered $1,5,1,0$ under the identity and the successive operators $L_0,L_2,L_3$. This checks the contradiction in Theorem 8.1. The reduction of contacts to strict winner changes is a separate argument in Lemma 7.2.
+
+\topic{4\quad Reconstruct whole binary root sets}
+The new method isolates 358 distinct positive candidates of the 256 signed octics. Each octic is irreducible over the rationals. None of the candidate intervals meets a flat tie interval. The program decided all $358\cdot510$ proper nonempty subset signs by rational bounds. A zero of the full expression has a unique signed equation up to reversal, so the signs impose a necessary and sufficient test at each internal node for this list.
+
+The fresh program groups subtrees by the sets of candidates that survive on each ray. The archived method uses error-bounded leaf values and assigns indices to individual trees. A separate comparison collected the accepted indices for every candidate, then compared the two frequency tables of complete root sets.
+
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}Xrr@{}}
+\toprule
+Count & Increasing powers & Arbitrary order\\
+\midrule
+Trees & 1,430 & 2,027,025\\
+Distinct radii in the union & 76 & 286\\
+Distinct sets of radii & 334 & 135,853\\
+Tree--root incidences & 5,350 & 8,022,315\\
+Largest number on one tree & 21 & 21\\
+Trees attaining that maximum & 4 & 48\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Every frequency agreed, including the zero entries in Table 11. The count 286 permits different trees at different radii. It therefore cannot serve as a lower bound on the number of roots of a single expression.
+
+\topic{Precision check}
+For the symmetric 87-root example the smallest gap is approximately $2.24785\cdot10^{-23}$. Comparing rational endpoints with both binary64 rounding midpoints shows that 87 exact roots occupy 74 distinct rounded values. A list of floating-point radii loses information even when the root solver has found every root.
+\newpage
+\heading{Steps 5 and 6}{The unrestricted root question}
+\topic{5\quad Check the 87-root constructions}
+The new program \code{folds.py} follows the actual ray and the polynomial giving its radius on each open piece. When a new ray differs, it isolates every positive zero of the difference of lengths inside the piece. It checks simplicity and strict separation from every inherited boundary. Equal rays require only addition. A surviving boundary where the two rays differ gives a zero by continuity.
+
+\begin{center}
+\begin{tabularx}{.99\linewidth}{@{}Xrrrrrrrr@{}}
+\toprule
+Number of leaves & 2&3&4&5&6&7&8&9\\
+\midrule
+Each cyclic fold $S,T,U$ completed as in Section 12.17 &1&3&6&11&19&32&53&87\\
+Even powers first &1&3&6&11&18&29&47&76\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For each prefix in Proposition 11.7, the derivative sign on a piece with length $P$ is the sign of $tP'-dP$ after division of the length by $t^d$. Splitting at its zeros and checking both sides of the inherited cuts reproduces 345 maxima and all 36 choices of prefix, added power and final ray. In the symmetric case with $d=8$ and final ray $C$, the first critical coefficient satisfies
+\[
+ 1.411335916499348<\lambda_*<1.411335916499349.
+\]
+Under weak dominance, the one-sided crossing argument in Theorem 11.3 limits each representation to one root on its gap. Counting a shared endpoint in both gaps can only increase an upper bound. The equality restriction leaves endpoint folds. A fresh enumeration using lists of successive rays found 16 maximizing assignments among $128\cdot3^7=279{,}936$ normalized choices. Direct rational evaluation verified 1,392 disjoint brackets within their respective examples. The other examples show why dominance cannot be assumed for every maximizer.
+
+\topic{6\quad Trace the upper bound back to its inputs}
+Sign masks rebuilt 232,947 nine-leaf coloured trees. For the 1,452 trees with at least 19 retained words, the raw path calculation reproduced the following counts modulo reversal. Identical distance matrices were evaluated once with their multiplicity.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Strict cutoff on $W$ & 131 & 124 & 120 & 119\\
+\midrule
+Orders above cutoff &6,920,673&12,995,817&18,280,515&19,896,828\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full project run rebuilt all five C++ enumerations. At 119 the local tests leave 509,928 orders in five folds and 204 others. The latter split into 48, 36 and 120 cases with bounds 116, 118 and 107. The cyclic calculation tests 1,223 orders. For the final eight, the fresh check recomputed 24 sign variations and both transformed polynomials. The next page records the analytic steps needed to interpret those numbers.
+
+\newpage
+\heading{Step 6 continued}{Where the proof needs judgment}
+Theorem 12.1 uses necessary sign equations. A signed root can fail the comparisons that select its physical ray. The upper argument may include extra candidate roots, but every actual root must receive at least one valid assignment, including when a child vanishes.
+
+\topic{Three points in the argument}
+\textbf{Cuts and multiplicities.} In Lemmas 12.3 and 12.4, differentiating $t^{-q}P$ and multiplying by $t^{q+1}$ removes the degree-$q$ term. Rolle zeros lie strictly between counted zeros, allowing the two intervals to share an endpoint. At a tangency of $g$, a permitted sign can occur only at the cut. Counting that point separately uses the spare interval allowance. The endpoint-variation argument in Lemma 12.8 must also include multiplicities of terminal zeros when it sums over open pieces.
+
+\textbf{Shared deductions.} At a simple zero in Lemma 12.10 the middle entries of both chains jump in the same direction. Opposite strict sign reversals cannot both occur. At common zeros an assigned root counts once even if two formulas vanish. Proposition 12.23 needs its two deductions to use disjoint groups. For the last eight orders the constant is $f$ and both deductions use the unmatched groups. This leaves a matched block available for Lemma 12.26.
+
+\textbf{The two derivative cases.} With the normalization $r=a(1)=1$, the sign calculations in rows 3 and 8 of the last eight cases give, respectively,
+\begin{align*}
+ L_2 A_T &=2f+a-d+2b+3g+4h-5i+6c,\\
+ L_0L_1L_4 A_T &=4h+6a-20d+60b+126i+224c .
+\end{align*}
+In row 3, conditional on retaining the block estimates, the coefficient inequalities give $d(1)<1/35$ and $i(1)\le1/20$. Thus $d+5i\le(1/35+1/4)t<a$ on $(0,1]$. In row 8, $20d\le 2t^3=2a$. Positivity after one or three operators gives the required saving by Rolle's theorem. The other six rows need only the variation test. The final arithmetic is $122-2-1=119$.
+
+\topic{What the tests do and do not certify}
+The fresh programs check the raw counts and the last polynomial calculations. The intermediate grouping and allocation of losses rely on the manuscript's reasoning and the rerun of the supplied implementations. A separate formal derivation of every branch and boundary convention remains outstanding. Theorem 12.1 is retained as a computer-assisted argument with that dependency.
+
+The proposed improvement to 116 is a different calculation. Its 448 integer identities for 195 systems on 105 orders passed. Those identities prove the corresponding linear implications. They cannot establish by themselves that the hypotheses cover every tree, that simultaneous ties cost the stated amount, or that a chain restart preserves each previously claimed deduction. Appendix E.3 therefore retains the proposal separately.
+
+\newpage
+\heading{Steps 7 and 8}{Ordered computation and reproducibility}
+\topic{7\quad Compare formulas with direct evaluation}
+A signed scan can fail at a change to a third distinct ray when the current signed residual is negative. A residual of $-x$ and an incoming length $a$ then give a predicted $x+a$ versus the true $|x-a|$. Equality at zero causes no failure. For queries starting at any boundary one must test all suffixes, which reduces to the running extrema of the signed walk. Validity is inherited by subintervals, so removing a maximal valid prefix from any optimal partition establishes the greedy bound.
+
+The check in Appendix F.3 recomputes the distribution using range endpoints and counts resets directly. Exhaustive replay compared it with a separate minimum-partition calculation. The four rows include the empty word once per alphabet.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Maximum integer length $M$&1&2&3&4\\
+\midrule
+Largest word length tested &7&6&5&4\\
+Words tested &3,280&55,987&66,430&22,621\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 148,318 cases agreed in aggregate at each length. For $M=16$ every recorded count agreed, with prefix totals through 128 steps and all-interval and optimal-block totals through 48. Writing $S=\sum_{k=1}^{48}q_k$, exact fractions give
+\[
+ 0.15087752< (1-q_{48})/S\le\lambda_{16}\le1/S <0.15087786.
+\]
+A separate calculation inverted all future zero targets and compared the resulting cuts with direct forward replay on 66,429 nonempty words. It recovered 26 cells for the five-step extremizer and 317,784 for the 24-step extremizer of Theorem 16.5. Replacing a required strict inequality by equality in the tested examples reduced the count.
+
+\topic{8\quad Reproduce the results}
+Run these commands from the extracted project directory with Python assertions enabled. The full project suite regenerates files, so use a disposable copy for that run.
+\begin{flushleft}\small\ttfamily
+python -m pip install -r requirements.txt\\
+python -B review/run.py\\
+python -B verify.py --full\\
+python -B compare\_versions.py\\
+python -B verify\_extensions.py
+\end{flushleft}
+The full runs used Python 3.12.16, NumPy 2.3.5, SymPy 1.14.0 and native compilers with OpenMP. The source checks, fresh calculations and original suite outputs are in \code{review/} and \code{review/results/}. The base test runner uses one replacement graph check alongside 263 ordinary passes. A deliberately invalid reassociation is an expected negative control.
+
+The timing review compared archived observations with their summaries, including the 12 root-census timings and the weighted timing ratios. These checks support the reported measurements on the stated hosts. No performance result for a different processor is inferred.
+\end{document}

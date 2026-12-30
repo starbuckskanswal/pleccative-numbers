@@ -1,0 +1,58 @@
+Exact bounds and integrated tables agree with the archived counts.
+
+Checking roots/dominance witnesses.py
+Direct endpoint verification: 16 folds, 87 disjoint brackets in each, 1392 roots certified.
+
+Checking roots/fiveterm quick_check.py
+symmetric 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+weak_dominance_fails 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+quartic_extension 87 disjoint intervals with different end rays. Missing rays {'B': 33, 'A': 54}
+even_seed 76 disjoint intervals with different end rays. Missing rays {'B': 29, 'A': 47}
+
+Checking roots/octics verify_fold.py
+degree 3: 6 simple roots, 198 cells, missing A/B/C: [0, 4, 2]
+degree 4: 11 simple roots, 2001 cells, missing A/B/C: [4, 0, 7]
+degree 5: 19 simple roots, 7234 cells, missing A/B/C: [12, 7, 0]
+degree 6: 32 simple roots, 20396 cells, missing A/B/C: [0, 20, 12]
+degree 7: 53 simple roots, 50220 cells, missing A/B/C: [20, 0, 33]
+degree 8: 87 simple roots, 111984 cells, missing A/B/C: [54, 33, 0]
+All endpoint signs and exact counts agree with roots.csv.
+
+Checking weighted plec_index.py
+Mode index cells 7 grid bound 21
+[0,5) from (None, 0) gives ('B', 3)
+[1,5) from ('C', Fraction(3, 2)) gives ('B', Fraction(5, 2))
+[0,3) from ('A', 2) gives ('C', 3)
+Boundary 1 right endpoints [4, 7]
+Boundary 2 right endpoints [4]
+Boundary 3 right endpoints [3, 8]
+Boundary 4 right endpoints [3]
+Boundary 5 right endpoints [5]
+
+Checking weighted turn_check.py
+Turn criterion versus direct intervals and optimal partitions {'words': 18663, 'valid': 11983, 'valid_with_drop': 8730}
+
+Checking weighted summarize.py
+Times in milliseconds; all ratios compare the same number of query workers.
+bounded  random n=32768, Q=16384, workers=4, reps=8, cells=279371, payload=23.70 MiB
+  build 17.7594 | single replay 265.9031, index 11.7883, incl. build 32.3715 | parallel replay 82.1023, index 2.1807, incl. build 21.7879
+  replay / (build + index): single 8.214, parallel 3.768 | parallel replay / parallel lookup only 37.649 | single index / parallel index 5.406
+bounded  short  n=32768, Q=16384, workers=4, reps=8, cells=279371, payload=23.70 MiB
+  build 15.5775 | single replay 1.3907, index 4.5768, incl. build 20.4362 | parallel replay 0.4299, index 1.2136, incl. build 16.7595
+  replay / (build + index): single 0.068, parallel 0.026 | parallel replay / parallel lookup only 0.354 | single index / parallel index 3.771
+mixed    random n=1536, Q=16384, workers=4, reps=8, cells=297639, payload=19.57 MiB
+  build 13.0480 | single replay 11.8806, index 4.9029, incl. build 17.6846 | parallel replay 3.8420, index 1.4036, incl. build 14.3905
+  replay / (build + index): single 0.672, parallel 0.267 | parallel replay / parallel lookup only 2.737 | single index / parallel index 3.493
+rising   random n=32768, Q=16384, workers=4, reps=8, cells=32768, payload=6.88 MiB
+  build 2.0142 | single replay 196.6614, index 6.3660, incl. build 8.4362 | parallel replay 84.3704, index 1.4070, incl. build 3.5913
+  replay / (build + index): single 23.312, parallel 23.493 | parallel replay / parallel lookup only 59.964 | single index / parallel index 4.524
+sharp    random n=24, Q=16384, workers=4, reps=8, cells=317784, payload=19.64 MiB
+  build 12.4617 | single replay 0.3318, index 0.4168, incl. build 12.8986 | parallel replay 0.1352, index 0.2199, incl. build 12.7340
+  replay / (build + index): single 0.026, parallel 0.011 | parallel replay / parallel lookup only 0.615 | single index / parallel index 1.895
+prefixes: n=24576, workers=4, reps=10
+  serial_ms 0.050251 | scan1_ms 0.659989 | scan_p_ms 0.278525 | turn1_ms 0.119355 | turn_p_ms 0.039895
+  serial / checked parallel 1.260
+prefixes: n=393216, workers=4, reps=10
+  serial_ms 0.826199 | scan1_ms 10.426290 | scan_p_ms 5.484882 | turn1_ms 1.640872 | turn_p_ms 0.663660
+  serial / checked parallel 1.245
+All requested extension checks passed.
