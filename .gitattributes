@@ -1,4 +1,3 @@
-# The research archive verifies exact bytes, including line endings.
-Pleccative_Research/** -text
+# Treat the manuscript and supporting documents as binary files.
 *.pdf binary
 *.docx binary
